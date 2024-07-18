@@ -1,8 +1,8 @@
 package com.odgi.broker.wsdl;
 
+import jakarta.xml.ws.Holder;
 import md.rcaapi.generated.AuthorizationInfo;
 import md.rcaapi.generated.RcaExportServiceSoap;
-import javax.xml.ws.Holder;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;

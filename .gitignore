@@ -1,6 +1,6 @@
 HELP.md
 target/
-generate-sources/
+generated-sources/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

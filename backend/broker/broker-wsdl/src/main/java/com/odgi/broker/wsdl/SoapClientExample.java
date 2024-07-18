@@ -1,10 +1,6 @@
 package com.odgi.broker.wsdl;
 
-import md.rcaapi.generated.AuthorizationInfo;
-import md.rcaapi.generated.RcaExportService;
-import md.rcaapi.generated.RcaExportServiceSoap;
 
-import javax.xml.ws.Holder;
 import java.util.logging.Logger;
 
 public class SoapClientExample {
