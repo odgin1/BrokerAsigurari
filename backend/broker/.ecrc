@@ -1,0 +1,22 @@
+{
+  "Verbose": true,
+  "Debug": false,
+  "IgnoreDefaults": false,
+  "Exclude": [
+    ".*/target/.*",
+    "target/.*",
+    "\\.idea/.*",
+    "\\.editorconfig$",
+    "dependencies_.*\\.txt",
+    "docker/.*",
+    "*.xml"
+  ],
+  "Disable": {
+      "EndOfLine": false,
+      "Indentation": false,
+      "IndentSize": false,
+      "InsertFinalNewline": false,
+      "TrimTrailingWhitespace": false,
+      "MaxLineLength": true
+    }
+}
