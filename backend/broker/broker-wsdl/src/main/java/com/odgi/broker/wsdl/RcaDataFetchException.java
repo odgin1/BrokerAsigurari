@@ -5,4 +5,8 @@ public class RcaDataFetchException extends RuntimeException {
   public RcaDataFetchException(String message) {
     super(message);
   }
+
+  public RcaDataFetchException(String message, Exception e) {
+    super(message, e);
+  }
 }
