@@ -2817,15 +2817,15 @@
          <rca:EndDate>?</rca:EndDate>\r
       </rca:GetRcaCompensationDocumentsList>\r
    </soapenv:Body>\r
-</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentsList"/></con:call></con:operation><con:operation id="d9142e88-c4ad-432e-b4e4-fda69d4e5e49" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey" name="GetRcaDocumentByKey" bindingOperationName="GetRcaDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="b7b7a877-12ef-426c-ad89-774213d3c11b" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentsList"/></con:call></con:operation><con:operation id="d9142e88-c4ad-432e-b4e4-fda69d4e5e49" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey" name="GetRcaDocumentByKey" bindingOperationName="GetRcaDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="b7b7a877-12ef-426c-ad89-774213d3c11b" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
    <soapenv:Header/>\r
    <soapenv:Body>\r
       <rca:GetRcaDocumentByKey>\r
-         <rca:SecurityToken>?</rca:SecurityToken>\r
-         <rca:rcaDocumentId>?</rca:rcaDocumentId>\r
+         <rca:SecurityToken>0e2e241d-5ad3-4fbd-aab5-1d4fed5907d5</rca:SecurityToken>\r
+         <rca:rcaDocumentId>8767341</rca:rcaDocumentId>\r
       </rca:GetRcaDocumentByKey>\r
    </soapenv:Body>\r
-</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey"/></con:call></con:operation><con:operation id="bf8623ff-b3a7-41cc-9830-91d05c7d8b74" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentKeysList" name="GetRcaDocumentKeysList" bindingOperationName="GetRcaDocumentKeysList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="158d2ef9-ff26-49b2-8840-494f74b50037" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="bf8623ff-b3a7-41cc-9830-91d05c7d8b74" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentKeysList" name="GetRcaDocumentKeysList" bindingOperationName="GetRcaDocumentKeysList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="158d2ef9-ff26-49b2-8840-494f74b50037" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
    <soapenv:Header/>\r
    <soapenv:Body>\r
       <rca:GetRcaDocumentKeysList>\r
@@ -3179,150 +3179,319 @@
          </rca:record>\r
       </rca:SaveRcaCompensation>\r
    </soapenv:Body>\r
-</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation"/></con:call></con:operation><con:operation id="9cfa5eca-3bc7-4ffd-9809-08c441fc7fc6" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument" name="SaveRcaDocument" bindingOperationName="SaveRcaDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="2adbc989-ae3c-4981-835a-02f57aa9d41a" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
-   <soapenv:Header/>\r
-   <soapenv:Body>\r
-      <rca:SaveRcaDocument>\r
-         <rca:SecurityToken>?</rca:SecurityToken>\r
-         <!--Optional:-->\r
-         <rca:request>\r
-            <!--Optional:-->\r
-            <rca:Employee>\r
-               <!--Optional:-->\r
-               <rca:IDNP>?</rca:IDNP>\r
-            </rca:Employee>\r
-            <!--Optional:-->\r
-            <rca:Company>\r
-               <!--Optional:-->\r
-               <rca:IDNO>?</rca:IDNO>\r
-            </rca:Company>\r
-            <!--Optional:-->\r
-            <rca:Broker>\r
-               <!--Optional:-->\r
-               <rca:IDNO>?</rca:IDNO>\r
-            </rca:Broker>\r
-            <!--Optional:-->\r
-            <rca:InsuredPhysicalPerson>\r
-               <!--Optional:-->\r
-               <rca:IdentificationCode>?</rca:IdentificationCode>\r
-               <!--Optional:-->\r
-               <rca:LastName>?</rca:LastName>\r
-               <!--Optional:-->\r
-               <rca:FirstName>?</rca:FirstName>\r
-               <!--Optional:-->\r
-               <rca:MiddleName>?</rca:MiddleName>\r
-               <rca:BirthDate>?</rca:BirthDate>\r
-               <!--Optional:-->\r
-               <rca:Phone>?</rca:Phone>\r
-               <!--Optional:-->\r
-               <rca:Address>\r
-                  <!--Optional:-->\r
-                  <rca:RegionName>?</rca:RegionName>\r
-                  <!--Optional:-->\r
-                  <rca:Locality>?</rca:Locality>\r
-                  <!--Optional:-->\r
-                  <rca:Street>?</rca:Street>\r
-                  <!--Optional:-->\r
-                  <rca:House>?</rca:House>\r
-                  <!--Optional:-->\r
-                  <rca:Block>?</rca:Block>\r
-                  <!--Optional:-->\r
-                  <rca:Flat>?</rca:Flat>\r
-               </rca:Address>\r
-               <rca:IsFromTransnistria>?</rca:IsFromTransnistria>\r
-               <rca:PersonIsExternal>?</rca:PersonIsExternal>\r
-            </rca:InsuredPhysicalPerson>\r
-            <!--Optional:-->\r
-            <rca:InsuredJuridicalPerson>\r
-               <!--Optional:-->\r
-               <rca:IdentificationCode>?</rca:IdentificationCode>\r
-               <!--Optional:-->\r
-               <rca:Name>?</rca:Name>\r
-               <!--Optional:-->\r
-               <rca:Phone>?</rca:Phone>\r
-               <!--Optional:-->\r
-               <rca:Address>\r
-                  <!--Optional:-->\r
-                  <rca:RegionName>?</rca:RegionName>\r
-                  <!--Optional:-->\r
-                  <rca:Locality>?</rca:Locality>\r
-                  <!--Optional:-->\r
-                  <rca:Street>?</rca:Street>\r
-                  <!--Optional:-->\r
-                  <rca:House>?</rca:House>\r
-                  <!--Optional:-->\r
-                  <rca:Block>?</rca:Block>\r
-                  <!--Optional:-->\r
-                  <rca:Flat>?</rca:Flat>\r
-               </rca:Address>\r
-            </rca:InsuredJuridicalPerson>\r
-            <!--Optional:-->\r
-            <rca:InsuredVehicle>\r
-               <!--Optional:-->\r
-               <rca:MarkName>?</rca:MarkName>\r
-               <!--Optional:-->\r
-               <rca:Model>?</rca:Model>\r
-               <rca:ProductionYear>?</rca:ProductionYear>\r
-               <!--Optional:-->\r
-               <rca:RegistrationNumber>?</rca:RegistrationNumber>\r
-               <!--Optional:-->\r
-               <rca:RegistrationCertificateNumber>?</rca:RegistrationCertificateNumber>\r
-               <rca:CilinderVolume>?</rca:CilinderVolume>\r
-               <rca:TotalWeight>?</rca:TotalWeight>\r
-               <rca:EnginePower>?</rca:EnginePower>\r
-               <rca:Seats>?</rca:Seats>\r
-               <!--Optional:-->\r
-               <rca:VinCode>?</rca:VinCode>\r
-               <!--Optional:-->\r
-               <rca:IDNV>?</rca:IDNV>\r
-               <!--Optional:-->\r
-               <rca:EngineNr>?</rca:EngineNr>\r
-               <!--Optional:-->\r
-               <rca:OwnerPersonalCode>?</rca:OwnerPersonalCode>\r
-            </rca:InsuredVehicle>\r
-            <!--Optional:-->\r
-            <rca:InsuredTrailer>\r
-               <!--Optional:-->\r
-               <rca:MarkName>?</rca:MarkName>\r
-               <!--Optional:-->\r
-               <rca:Model>?</rca:Model>\r
-               <rca:ProductionYear>?</rca:ProductionYear>\r
-               <!--Optional:-->\r
-               <rca:RegistrationNumber>?</rca:RegistrationNumber>\r
-               <!--Optional:-->\r
-               <rca:RegistrationCertificateNumber>?</rca:RegistrationCertificateNumber>\r
-               <rca:CilinderVolume>?</rca:CilinderVolume>\r
-               <rca:TotalWeight>?</rca:TotalWeight>\r
-               <rca:EnginePower>?</rca:EnginePower>\r
-               <rca:Seats>?</rca:Seats>\r
-               <!--Optional:-->\r
-               <rca:VinCode>?</rca:VinCode>\r
-               <!--Optional:-->\r
-               <rca:IDNV>?</rca:IDNV>\r
-               <!--Optional:-->\r
-               <rca:EngineNr>?</rca:EngineNr>\r
-               <!--Optional:-->\r
-               <rca:OwnerPersonalCode>?</rca:OwnerPersonalCode>\r
-            </rca:InsuredTrailer>\r
-            <rca:StartDate>?</rca:StartDate>\r
-            <rca:PaymentDate>?</rca:PaymentDate>\r
-            <rca:TermInsurance>?</rca:TermInsurance>\r
-            <rca:PaymentMode>?</rca:PaymentMode>\r
-            <!--Optional:-->\r
-            <rca:FiscalDocumentNumber>?</rca:FiscalDocumentNumber>\r
-            <rca:PossessionBase>?</rca:PossessionBase>\r
-            <!--Optional:-->\r
-            <rca:DocumentPossessionBaseNumber>?</rca:DocumentPossessionBaseNumber>\r
-            <rca:DocumentPossessionBaseDate>?</rca:DocumentPossessionBaseDate>\r
-            <!--Optional:-->\r
-            <rca:DocumentPossessionBaseOtherTitle>?</rca:DocumentPossessionBaseOtherTitle>\r
-            <!--Optional:-->\r
-            <rca:DocumentPossessionBaseNote>?</rca:DocumentPossessionBaseNote>\r
-            <rca:OperatingMode>?</rca:OperatingMode>\r
-         </rca:request>\r
-      </rca:SaveRcaDocument>\r
-   </soapenv:Body>\r
-</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument"/></con:call></con:operation></con:interface><con:mockService id="82fdf8a0-5bea-4541-8e6e-416bbabae603" port="8080" path="/" host="RDP" name="MockService 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.mock.WsdlMockService@require-soap-action">false</con:setting></con:settings><con:properties/><con:mockOperation name="Authenticate" id="f4c4d8db-cb73-4026-a63a-17264814b5b3" interface="RcaExportServiceSoap" operation="Authenticate"><con:settings/><con:defaultResponse>Response 1</con:defaultResponse><con:dispatchStyle>SEQUENCE</con:dispatchStyle><con:response name="Response 1" id="d8432ee9-9d51-44eb-ac6f-e2a1ae2d2006" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation"/></con:call></con:operation><con:operation id="9cfa5eca-3bc7-4ffd-9809-08c441fc7fc6" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument" name="SaveRcaDocument" bindingOperationName="SaveRcaDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="2adbc989-ae3c-4981-835a-02f57aa9d41a" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <rca:SaveRcaDocument>
+         <rca:SecurityToken>0e2e241d-5ad3-4fbd-aab5-1d4fed5907d5</rca:SecurityToken>
+         <rca:request>
+            <rca:Employee>
+               <!--Optional: Sveta -->
+               <rca:IDNP>0971710032310</rca:IDNP>
+            </rca:Employee>
+            <rca:Company>
+               <!--Optional: Astera-->
+               <rca:IDNO>1006600032750</rca:IDNO>
+            </rca:Company>
+            <rca:Broker>
+               <rca:IDNO>1013600029529</rca:IDNO>
+            </rca:Broker>
+            <rca:InsuredPhysicalPerson>
+               <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
+               <rca:LastName>Dragomir</rca:LastName>
+               <rca:FirstName>Oleg</rca:FirstName>
+               <rca:BirthDate>1986-08-19T00:00:00.000</rca:BirthDate>
+               <rca:Address>
+                  <rca:RegionName>Mun. Chisinau</rca:RegionName>
+                  <rca:Locality>Chisinau</rca:Locality>
+               </rca:Address>
+               <rca:IsFromTransnistria>false</rca:IsFromTransnistria>
+               <rca:PersonIsExternal>false</rca:PersonIsExternal>
+            </rca:InsuredPhysicalPerson>
+            <rca:InsuredVehicle>
+               <rca:MarkName>Opel</rca:MarkName>
+               <rca:Model>Astra</rca:Model>
+               <rca:ProductionYear>2010</rca:ProductionYear>
+               <rca:RegistrationNumber>JYL937</rca:RegistrationNumber>
+               <rca:RegistrationCertificateNumber>167105645</rca:RegistrationCertificateNumber>
+               <rca:CilinderVolume>1248</rca:CilinderVolume>
+               <rca:TotalWeight>1393</rca:TotalWeight>
+               <rca:EnginePower>89</rca:EnginePower>
+               <rca:Seats>5</rca:Seats>
+               <rca:VinCode>W0L0AHL35B5012722</rca:VinCode>
+               <rca:IDNV>3016071008967</rca:IDNV>
+               <rca:EngineNr>Z13DTH3730689</rca:EngineNr>
+               <rca:OwnerPersonalCode>2002003108639</rca:OwnerPersonalCode>
+            </rca:InsuredVehicle>
+            <rca:StartDate>2024-09-19T00:00:00.000</rca:StartDate>
+            <rca:PaymentDate>2024-09-11T00:00:00.000</rca:PaymentDate>
+            <rca:TermInsurance>m12</rca:TermInsurance>
+            <rca:PaymentMode>Transfer</rca:PaymentMode>
+            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
+            <rca:PossessionBase>Property</rca:PossessionBase>
+            <rca:OperatingMode>Usual</rca:OperatingMode>
+         </rca:request>
+      </rca:SaveRcaDocument>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument"/><con:wsrmConfig version="1.2"/></con:call></con:operation></con:interface><con:testSuite id="ffe244f7-3325-4cae-a44c-f0c3f88067e7" name="TestSuite 1"><con:settings/><con:runType>SEQUENTIAL</con:runType><con:testCase id="af57e9cb-ec44-4cf3-8cda-1f496f2fa000" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="TestCase 1" searchProperties="true"><con:settings/><con:testStep type="mockresponse" name="SaveRcaDocument" id="c1400057-8006-4430-a110-cf95f2d9f9c9"><con:settings/><con:config xsi:type="con:MockResponseStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:interface>RcaExportServiceSoap</con:interface><con:operation>SaveRcaDocument</con:operation><con:path>/SaveRcaDocument</con:path><con:port>8181</con:port><con:response id="37271928-0fb4-416a-89c8-9279f7e6f820"><con:settings/><con:responseContent><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <soap:Body>
+      <SaveRcaDocumentResponse xmlns="http://172.30.255.11:5368/RcaExportService.asmx">
+         <SaveRcaDocumentResult>
+            <Success>true</Success>
+            <Response>
+               <Id>8767341</Id>
+               <ContractNumber>TEST-008767341</ContractNumber>
+               <EmployeeId>30575</EmployeeId>
+               <CompanyId>80</CompanyId>
+               <BrokerAgentId>0</BrokerAgentId>
+               <CompanyPopId>0</CompanyPopId>
+               <PersonId>220905</PersonId>
+               <VehicleId>1370025</VehicleId>
+               <MaintenanceStateId>1</MaintenanceStateId>
+               <OperatingModeId>7</OperatingModeId>
+               <PossessionBaseId>1</PossessionBaseId>
+               <RcaDocumentPossessionBaseDate xsi:nil="true"/>
+               <TerritoryId>1</TerritoryId>
+               <StartDate>2024-09-19T00:00:00</StartDate>
+               <ExpiryDate>2025-09-18T23:59:59</ExpiryDate>
+               <DiscountDocumentDate xsi:nil="true"/>
+               <PremiumDate>2024-09-11T21:16:07.43</PremiumDate>
+               <PaymentDate>2024-09-11T00:00:00</PaymentDate>
+               <DemandDate>2024-09-11T21:16:07.43</DemandDate>
+               <UnlimitedPersons>true</UnlimitedPersons>
+               <WithTrailer>0</WithTrailer>
+               <FiscalDocumentNumber>0014</FiscalDocumentNumber>
+               <IsValidated>true</IsValidated>
+               <PaymentModeId>4</PaymentModeId>
+               <Discount>0</Discount>
+               <DiscountType>0</DiscountType>
+               <IsCanceled>false</IsCanceled>
+               <PrimeSum>1020.60</PrimeSum>
+               <TrailerPrimeSum>0.00</TrailerPrimeSum>
+               <TotalPrimeSum>1020.60</TotalPrimeSum>
+               <DiscountPrimeSum>0.00</DiscountPrimeSum>
+               <TotalWidthDiscountPrimeSum>1020.60</TotalWidthDiscountPrimeSum>
+               <BonusMalusClass>17</BonusMalusClass>
+               <CanceledDate xsi:nil="true"/>
+               <CanceledSum xsi:nil="true"/>
+               <TrailerId xsi:nil="true"/>
+               <TermInsuranceId>14</TermInsuranceId>
+               <ParentId xsi:nil="true"/>
+               <K1VehicleTypeRectificationCoefficient>1.00</K1VehicleTypeRectificationCoefficient>
+               <K2TerritoryRectificationCoefficient>1.40</K2TerritoryRectificationCoefficient>
+               <K3YearsExperienceRectificationCoefficient>1.00</K3YearsExperienceRectificationCoefficient>
+               <K4ContractTypeRectificationCoefficient>1.20</K4ContractTypeRectificationCoefficient>
+               <K5LegalStatusRectificationCoefficient>0.90</K5LegalStatusRectificationCoefficient>
+               <K6RegistrationPlaceRectificationCoefficient>1.00</K6RegistrationPlaceRectificationCoefficient>
+               <K7TermInsuranceRectificationCoefficient>1.00</K7TermInsuranceRectificationCoefficient>
+               <Kgc>1.00</Kgc>
+               <Kmp>1.00</Kmp>
+               <CanceledCoefficient xsi:nil="true"/>
+               <LastModificationDate>2024-09-11T21:16:15.2289643+03:00</LastModificationDate>
+               <BrokerId xsi:nil="true"/>
+               <ValidationDate>2024-09-11T21:16:15.2289643+03:00</ValidationDate>
+               <Company>
+                  <Id>80</Id>
+                  <Name>ASTERRA GRUP S.A.</Name>
+                  <CompanyIDNO>1006600032750</CompanyIDNO>
+                  <Address>mun. Chisinau, str. Bucuresti, 81</Address>
+                  <Phone>(373 22) 211 758</Phone>
+                  <Fax>(373 22) 211 759</Fax>
+                  <WebPage>www.asterra.md</WebPage>
+                  <Email>office@asterra.md</Email>
+                  <FullName>Compania de Asigurari „ASTERRA GRUP” S.A.</FullName>
+               </Company>
+               <BrokerAgent>
+                  <Id>474</Id>
+                  <Name>DESTINE ASIG S.R.L.</Name>
+                  <CompanyIDNO>1013600029529</CompanyIDNO>
+                  <Address>mun. Chisianu, bl. Grigore Vieru, 16, ap.1</Address>
+                  <Phone>(373 22) 235 500 (373) 794 05 605</Phone>
+                  <Fax>(373 22) 235 055</Fax>
+                  <Email>ion.cislaru@destine.md</Email>
+                  <FullName>BROKER DE ASIGURARE-REASIGURARE DESTINE ASIG SOCIETATE CU RASPUNDERE LIMITATA</FullName>
+               </BrokerAgent>
+               <OperatingMode>
+                  <Id>7</Id>
+                  <Name>Mod obisnuit</Name>
+                  <Description>Alte moduri decat microbuz pe ruta, taxi autorizat si transport de pasageri</Description>
+               </OperatingMode>
+               <PaymentMode>
+                  <Id>4</Id>
+                  <Name>Virament</Name>
+                  <Description>Plata efectuata prin virament</Description>
+               </PaymentMode>
+               <Person>
+                  <Id>220905</Id>
+                  <LastName>VARSILOVSCHI</LastName>
+                  <FirstName>IULIAN</FirstName>
+                  <MiddleName>GH</MiddleName>
+                  <BirthDate>1986-08-12T00:00:00</BirthDate>
+                  <PersonalCode>2002003108639</PersonalCode>
+                  <DrivingLicense>085402186</DrivingLicense>
+                  <DrivingLicenseExpiration xsi:nil="true"/>
+                  <DrivingLicenseRelease>2008-01-24T00:00:00</DrivingLicenseRelease>
+                  <IsExternal>false</IsExternal>
+                  <IsJuridical>false</IsJuridical>
+                  <Phone>238289</Phone>
+                  <ResidenceLocalityId>0</ResidenceLocalityId>
+                  <FirstDrivingLicenseRelease>2004-08-19T00:00:00</FirstDrivingLicenseRelease>
+                  <AddressId xsi:nil="true"/>
+                  <AlternativePersonalCode/>
+                  <IsFromTransnistria>false</IsFromTransnistria>
+                  <IsFromRegistru>false</IsFromRegistru>
+                  <Address>
+                     <Id>0</Id>
+                     <RegionId xsi:nil="true"/>
+                     <RegionName>mun. Chișinău</RegionName>
+                     <Locality/>
+                     <Street>MELESTIU</Street>
+                     <House>1</House>
+                     <Block>1</Block>
+                     <Flat>45</Flat>
+                  </Address>
+                  <BonusMalusClass>17</BonusMalusClass>
+                  <DrivingExperience>20</DrivingExperience>
+                  <DrivingLicenseNumberAndDate>nr. 085402186 din 19.08.2004</DrivingLicenseNumberAndDate>
+                  <FullName>VARSILOVSCHI IULIAN GH</FullName>
+                  <IsUnlimitedPeriod>true</IsUnlimitedPeriod>
+               </Person>
+               <PossessionsBase>
+                  <Id>1</Id>
+                  <Name>Proprietate</Name>
+                  <Description>Certificat de inmatriculare pe numele proprietarului (fara mentiuni)</Description>
+               </PossessionsBase>
+               <PersonsDriving>
+                  <RcaPersonDriving>
+                     <Id>21475759</Id>
+                     <RcaDocumentId>8767341</RcaDocumentId>
+                     <PersonId>220905</PersonId>
+                     <PersonLastName>VARSILOVSCHI</PersonLastName>
+                     <PersonFirstName>IULIAN</PersonFirstName>
+                     <PersonMiddleName>GH</PersonMiddleName>
+                     <PersonBirthDate>1986-08-12T00:00:00</PersonBirthDate>
+                     <PersonPersonalCode>2002003108639</PersonPersonalCode>
+                     <PersonDrivingLicense>085402186</PersonDrivingLicense>
+                     <PersonIsExternal>false</PersonIsExternal>
+                     <IsJuridical>false</IsJuridical>
+                     <PersonFirstDrivingLicenseRelease>2004-08-19T00:00:00</PersonFirstDrivingLicenseRelease>
+                     <PersonDrivingLicenseRelease>2008-01-24T00:00:00</PersonDrivingLicenseRelease>
+                     <IsFromTransnistria>false</IsFromTransnistria>
+                     <RegionName>mun. Chișinău</RegionName>
+                     <Locality/>
+                     <Street>MELESTIU</Street>
+                     <House>1</House>
+                     <Block>1</Block>
+                     <Flat>45</Flat>
+                     <BonusMalusClass>17</BonusMalusClass>
+                     <DrivingExperience>20</DrivingExperience>
+                  </RcaPersonDriving>
+               </PersonsDriving>
+               <Territory>
+                  <Id>1</Id>
+                  <Name>Municipiul Chisinau</Name>
+                  <TerritoryRectificationCoefficient>1.40</TerritoryRectificationCoefficient>
+               </Territory>
+               <Vehicle>
+                  <Id>1370025</Id>
+                  <Model>ASTRA</Model>
+                  <ProductionYear>2010</ProductionYear>
+                  <RegistrationNumber>JYL937</RegistrationNumber>
+                  <RegistrationCertificateNumber>167105645</RegistrationCertificateNumber>
+                  <CountryId>1</CountryId>
+                  <VehicleTypeId>7</VehicleTypeId>
+                  <VehicleIsExternal>false</VehicleIsExternal>
+                  <CilinderVolume>1248</CilinderVolume>
+                  <TotalWeight>1920</TotalWeight>
+                  <EnginePower xsi:nil="true"/>
+                  <Seats>5</Seats>
+                  <VinCode>W0L0AHL35B5012722</VinCode>
+                  <IDNV>3016071008967</IDNV>
+                  <EngineNr>Z13DTH3730689</EngineNr>
+                  <VehicleSubtypeId>2</VehicleSubtypeId>
+                  <MarkId>0</MarkId>
+                  <MarkName>OPEL</MarkName>
+                  <OwnerPersonalCode>2002003108639</OwnerPersonalCode>
+                  <IsFromRegistru>false</IsFromRegistru>
+                  <Country>
+                     <Id>1</Id>
+                     <Name>Republica Moldova</Name>
+                  </Country>
+                  <VehicleType>
+                     <Id>7</Id>
+                     <Name>Autoturism</Name>
+                  </VehicleType>
+                  <VehicleSubtype>
+                     <Id>2</Id>
+                     <Name>intre 1201-1600 cm3</Name>
+                     <ValueFrom xsi:nil="true"/>
+                     <ValueTo xsi:nil="true"/>
+                     <VehicleSubtypeRectificationCoefficient>1.00</VehicleSubtypeRectificationCoefficient>
+                  </VehicleSubtype>
+               </Vehicle>
+               <TermInsuranceCoefficient>
+                  <TermInsuranceId>14</TermInsuranceId>
+                  <TermInsurancePeriod>12 luni</TermInsurancePeriod>
+                  <DaysMonthsNumber>12</DaysMonthsNumber>
+                  <IsDays>false</IsDays>
+                  <RcaTermInsuranceRectificationCoefficient>1.00</RcaTermInsuranceRectificationCoefficient>
+                  <GreenCardTermInsuranceRectificationCoefficient>1.00</GreenCardTermInsuranceRectificationCoefficient>
+               </TermInsuranceCoefficient>
+               <Childs/>
+               <Employee>
+                  <Id>30575</Id>
+                  <LastName>CRISTEA</LastName>
+                  <FirstName>SVETLANA</FirstName>
+                  <IDNP>0971710032310</IDNP>
+                  <FullName>CRISTEA SVETLANA</FullName>
+               </Employee>
+               <PersonName>VARSILOVSCHI IULIAN GH</PersonName>
+               <EmployeeName>CRISTEA SVETLANA</EmployeeName>
+               <DrivingExperiencePreviousContract>0</DrivingExperiencePreviousContract>
+               <Persons>
+                  <Person>
+                     <Id>220905</Id>
+                     <LastName>VARSILOVSCHI</LastName>
+                     <FirstName>IULIAN</FirstName>
+                     <MiddleName>GH</MiddleName>
+                     <BirthDate>1986-08-12T00:00:00</BirthDate>
+                     <PersonalCode>2002003108639</PersonalCode>
+                     <DrivingLicense>085402186</DrivingLicense>
+                     <DrivingLicenseExpiration xsi:nil="true"/>
+                     <DrivingLicenseRelease>2008-01-24T00:00:00</DrivingLicenseRelease>
+                     <IsExternal>false</IsExternal>
+                     <IsJuridical>false</IsJuridical>
+                     <Phone>238289</Phone>
+                     <ResidenceLocalityId>0</ResidenceLocalityId>
+                     <FirstDrivingLicenseRelease>2004-08-19T00:00:00</FirstDrivingLicenseRelease>
+                     <AddressId xsi:nil="true"/>
+                     <AlternativePersonalCode/>
+                     <IsFromTransnistria>false</IsFromTransnistria>
+                     <IsFromRegistru>false</IsFromRegistru>
+                     <Address>
+                        <Id>0</Id>
+                        <RegionId xsi:nil="true"/>
+                        <RegionName>mun. Chișinău</RegionName>
+                        <Locality/>
+                        <Street>MELESTIU</Street>
+                        <House>1</House>
+                        <Block>1</Block>
+                        <Flat>45</Flat>
+                     </Address>
+                     <BonusMalusClass>17</BonusMalusClass>
+                     <DrivingExperience>20</DrivingExperience>
+                     <DrivingLicenseNumberAndDate>nr. 085402186 din 19.08.2004</DrivingLicenseNumberAndDate>
+                     <FullName>VARSILOVSCHI IULIAN GH</FullName>
+                     <IsUnlimitedPeriod>true</IsUnlimitedPeriod>
+                  </Person>
+               </Persons>
+               <TrailerStatus>WithoutTrailer</TrailerStatus>
+            </Response>
+         </SaveRcaDocumentResult>
+      </SaveRcaDocumentResponse>
+   </soap:Body>
+</soap:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508"/></con:response></con:config></con:testStep><con:properties/></con:testCase><con:properties/></con:testSuite><con:mockService id="82fdf8a0-5bea-4541-8e6e-416bbabae603" port="8080" path="/" host="RDP" name="MockService 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.mock.WsdlMockService@require-soap-action">false</con:setting></con:settings><con:properties/><con:mockOperation name="Authenticate" id="f4c4d8db-cb73-4026-a63a-17264814b5b3" interface="RcaExportServiceSoap" operation="Authenticate"><con:settings/><con:defaultResponse>Response 1</con:defaultResponse><con:dispatchStyle>SEQUENCE</con:dispatchStyle><con:response name="Response 1" id="d8432ee9-9d51-44eb-ac6f-e2a1ae2d2006" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
    <soap:Body>
       <AuthenticateResponse xmlns="http://172.30.255.11:5368/RcaExportService.asmx">
          <AuthenticateResult>2d1d1488-3343-4ce4-af05-e21ea19b1ce9</AuthenticateResult>
@@ -3380,4 +3549,261 @@
          </CalculateRCAIPremiumResult>
       </CalculateRCAIPremiumResponse>
    </soap:Body>
-</soap:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium"/></con:response><con:dispatchConfig/></con:mockOperation></con:mockService><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>
+</soap:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium"/></con:response><con:dispatchConfig/></con:mockOperation><con:mockOperation name="SaveRcaDocument" id="dce562f1-e8c9-4f6a-a812-10acf1a51e32" interface="RcaExportServiceSoap" operation="SaveRcaDocument"><con:settings/><con:defaultResponse>Response 1</con:defaultResponse><con:dispatchStyle>SEQUENCE</con:dispatchStyle><con:response name="Response 1" id="7f657823-65a2-402b-9890-238446040a46" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <soap:Body>
+      <SaveRcaDocumentResponse xmlns="http://172.30.255.11:5368/RcaExportService.asmx">
+         <SaveRcaDocumentResult>
+            <Success>true</Success>
+            <Response>
+               <Id>8767341</Id>
+               <ContractNumber>TEST-008767341</ContractNumber>
+               <EmployeeId>30575</EmployeeId>
+               <CompanyId>80</CompanyId>
+               <BrokerAgentId>0</BrokerAgentId>
+               <CompanyPopId>0</CompanyPopId>
+               <PersonId>220905</PersonId>
+               <VehicleId>1370025</VehicleId>
+               <MaintenanceStateId>1</MaintenanceStateId>
+               <OperatingModeId>7</OperatingModeId>
+               <PossessionBaseId>1</PossessionBaseId>
+               <RcaDocumentPossessionBaseDate xsi:nil="true"/>
+               <TerritoryId>1</TerritoryId>
+               <StartDate>2024-09-19T00:00:00</StartDate>
+               <ExpiryDate>2025-09-18T23:59:59</ExpiryDate>
+               <DiscountDocumentDate xsi:nil="true"/>
+               <PremiumDate>2024-09-11T21:16:07.43</PremiumDate>
+               <PaymentDate>2024-09-11T00:00:00</PaymentDate>
+               <DemandDate>2024-09-11T21:16:07.43</DemandDate>
+               <UnlimitedPersons>true</UnlimitedPersons>
+               <WithTrailer>0</WithTrailer>
+               <FiscalDocumentNumber>0014</FiscalDocumentNumber>
+               <IsValidated>true</IsValidated>
+               <PaymentModeId>4</PaymentModeId>
+               <Discount>0</Discount>
+               <DiscountType>0</DiscountType>
+               <IsCanceled>false</IsCanceled>
+               <PrimeSum>1020.60</PrimeSum>
+               <TrailerPrimeSum>0.00</TrailerPrimeSum>
+               <TotalPrimeSum>1020.60</TotalPrimeSum>
+               <DiscountPrimeSum>0.00</DiscountPrimeSum>
+               <TotalWidthDiscountPrimeSum>1020.60</TotalWidthDiscountPrimeSum>
+               <BonusMalusClass>17</BonusMalusClass>
+               <CanceledDate xsi:nil="true"/>
+               <CanceledSum xsi:nil="true"/>
+               <TrailerId xsi:nil="true"/>
+               <TermInsuranceId>14</TermInsuranceId>
+               <ParentId xsi:nil="true"/>
+               <K1VehicleTypeRectificationCoefficient>1.00</K1VehicleTypeRectificationCoefficient>
+               <K2TerritoryRectificationCoefficient>1.40</K2TerritoryRectificationCoefficient>
+               <K3YearsExperienceRectificationCoefficient>1.00</K3YearsExperienceRectificationCoefficient>
+               <K4ContractTypeRectificationCoefficient>1.20</K4ContractTypeRectificationCoefficient>
+               <K5LegalStatusRectificationCoefficient>0.90</K5LegalStatusRectificationCoefficient>
+               <K6RegistrationPlaceRectificationCoefficient>1.00</K6RegistrationPlaceRectificationCoefficient>
+               <K7TermInsuranceRectificationCoefficient>1.00</K7TermInsuranceRectificationCoefficient>
+               <Kgc>1.00</Kgc>
+               <Kmp>1.00</Kmp>
+               <CanceledCoefficient xsi:nil="true"/>
+               <LastModificationDate>2024-09-11T21:16:15.2289643+03:00</LastModificationDate>
+               <BrokerId xsi:nil="true"/>
+               <ValidationDate>2024-09-11T21:16:15.2289643+03:00</ValidationDate>
+               <Company>
+                  <Id>80</Id>
+                  <Name>ASTERRA GRUP S.A.</Name>
+                  <CompanyIDNO>1006600032750</CompanyIDNO>
+                  <Address>mun. Chisinau, str. Bucuresti, 81</Address>
+                  <Phone>(373 22) 211 758</Phone>
+                  <Fax>(373 22) 211 759</Fax>
+                  <WebPage>www.asterra.md</WebPage>
+                  <Email>office@asterra.md</Email>
+                  <FullName>Compania de Asigurari „ASTERRA GRUP” S.A.</FullName>
+               </Company>
+               <BrokerAgent>
+                  <Id>474</Id>
+                  <Name>DESTINE ASIG S.R.L.</Name>
+                  <CompanyIDNO>1013600029529</CompanyIDNO>
+                  <Address>mun. Chisianu, bl. Grigore Vieru, 16, ap.1</Address>
+                  <Phone>(373 22) 235 500 (373) 794 05 605</Phone>
+                  <Fax>(373 22) 235 055</Fax>
+                  <Email>ion.cislaru@destine.md</Email>
+                  <FullName>BROKER DE ASIGURARE-REASIGURARE DESTINE ASIG SOCIETATE CU RASPUNDERE LIMITATA</FullName>
+               </BrokerAgent>
+               <OperatingMode>
+                  <Id>7</Id>
+                  <Name>Mod obisnuit</Name>
+                  <Description>Alte moduri decat microbuz pe ruta, taxi autorizat si transport de pasageri</Description>
+               </OperatingMode>
+               <PaymentMode>
+                  <Id>4</Id>
+                  <Name>Virament</Name>
+                  <Description>Plata efectuata prin virament</Description>
+               </PaymentMode>
+               <Person>
+                  <Id>220905</Id>
+                  <LastName>VARSILOVSCHI</LastName>
+                  <FirstName>IULIAN</FirstName>
+                  <MiddleName>GH</MiddleName>
+                  <BirthDate>1986-08-12T00:00:00</BirthDate>
+                  <PersonalCode>2002003108639</PersonalCode>
+                  <DrivingLicense>085402186</DrivingLicense>
+                  <DrivingLicenseExpiration xsi:nil="true"/>
+                  <DrivingLicenseRelease>2008-01-24T00:00:00</DrivingLicenseRelease>
+                  <IsExternal>false</IsExternal>
+                  <IsJuridical>false</IsJuridical>
+                  <Phone>238289</Phone>
+                  <ResidenceLocalityId>0</ResidenceLocalityId>
+                  <FirstDrivingLicenseRelease>2004-08-19T00:00:00</FirstDrivingLicenseRelease>
+                  <AddressId xsi:nil="true"/>
+                  <AlternativePersonalCode/>
+                  <IsFromTransnistria>false</IsFromTransnistria>
+                  <IsFromRegistru>false</IsFromRegistru>
+                  <Address>
+                     <Id>0</Id>
+                     <RegionId xsi:nil="true"/>
+                     <RegionName>mun. Chișinău</RegionName>
+                     <Locality/>
+                     <Street>MELESTIU</Street>
+                     <House>1</House>
+                     <Block>1</Block>
+                     <Flat>45</Flat>
+                  </Address>
+                  <BonusMalusClass>17</BonusMalusClass>
+                  <DrivingExperience>20</DrivingExperience>
+                  <DrivingLicenseNumberAndDate>nr. 085402186 din 19.08.2004</DrivingLicenseNumberAndDate>
+                  <FullName>VARSILOVSCHI IULIAN GH</FullName>
+                  <IsUnlimitedPeriod>true</IsUnlimitedPeriod>
+               </Person>
+               <PossessionsBase>
+                  <Id>1</Id>
+                  <Name>Proprietate</Name>
+                  <Description>Certificat de inmatriculare pe numele proprietarului (fara mentiuni)</Description>
+               </PossessionsBase>
+               <PersonsDriving>
+                  <RcaPersonDriving>
+                     <Id>21475759</Id>
+                     <RcaDocumentId>8767341</RcaDocumentId>
+                     <PersonId>220905</PersonId>
+                     <PersonLastName>VARSILOVSCHI</PersonLastName>
+                     <PersonFirstName>IULIAN</PersonFirstName>
+                     <PersonMiddleName>GH</PersonMiddleName>
+                     <PersonBirthDate>1986-08-12T00:00:00</PersonBirthDate>
+                     <PersonPersonalCode>2002003108639</PersonPersonalCode>
+                     <PersonDrivingLicense>085402186</PersonDrivingLicense>
+                     <PersonIsExternal>false</PersonIsExternal>
+                     <IsJuridical>false</IsJuridical>
+                     <PersonFirstDrivingLicenseRelease>2004-08-19T00:00:00</PersonFirstDrivingLicenseRelease>
+                     <PersonDrivingLicenseRelease>2008-01-24T00:00:00</PersonDrivingLicenseRelease>
+                     <IsFromTransnistria>false</IsFromTransnistria>
+                     <RegionName>mun. Chișinău</RegionName>
+                     <Locality/>
+                     <Street>MELESTIU</Street>
+                     <House>1</House>
+                     <Block>1</Block>
+                     <Flat>45</Flat>
+                     <BonusMalusClass>17</BonusMalusClass>
+                     <DrivingExperience>20</DrivingExperience>
+                  </RcaPersonDriving>
+               </PersonsDriving>
+               <Territory>
+                  <Id>1</Id>
+                  <Name>Municipiul Chisinau</Name>
+                  <TerritoryRectificationCoefficient>1.40</TerritoryRectificationCoefficient>
+               </Territory>
+               <Vehicle>
+                  <Id>1370025</Id>
+                  <Model>ASTRA</Model>
+                  <ProductionYear>2010</ProductionYear>
+                  <RegistrationNumber>JYL937</RegistrationNumber>
+                  <RegistrationCertificateNumber>167105645</RegistrationCertificateNumber>
+                  <CountryId>1</CountryId>
+                  <VehicleTypeId>7</VehicleTypeId>
+                  <VehicleIsExternal>false</VehicleIsExternal>
+                  <CilinderVolume>1248</CilinderVolume>
+                  <TotalWeight>1920</TotalWeight>
+                  <EnginePower xsi:nil="true"/>
+                  <Seats>5</Seats>
+                  <VinCode>W0L0AHL35B5012722</VinCode>
+                  <IDNV>3016071008967</IDNV>
+                  <EngineNr>Z13DTH3730689</EngineNr>
+                  <VehicleSubtypeId>2</VehicleSubtypeId>
+                  <MarkId>0</MarkId>
+                  <MarkName>OPEL</MarkName>
+                  <OwnerPersonalCode>2002003108639</OwnerPersonalCode>
+                  <IsFromRegistru>false</IsFromRegistru>
+                  <Country>
+                     <Id>1</Id>
+                     <Name>Republica Moldova</Name>
+                  </Country>
+                  <VehicleType>
+                     <Id>7</Id>
+                     <Name>Autoturism</Name>
+                  </VehicleType>
+                  <VehicleSubtype>
+                     <Id>2</Id>
+                     <Name>intre 1201-1600 cm3</Name>
+                     <ValueFrom xsi:nil="true"/>
+                     <ValueTo xsi:nil="true"/>
+                     <VehicleSubtypeRectificationCoefficient>1.00</VehicleSubtypeRectificationCoefficient>
+                  </VehicleSubtype>
+               </Vehicle>
+               <TermInsuranceCoefficient>
+                  <TermInsuranceId>14</TermInsuranceId>
+                  <TermInsurancePeriod>12 luni</TermInsurancePeriod>
+                  <DaysMonthsNumber>12</DaysMonthsNumber>
+                  <IsDays>false</IsDays>
+                  <RcaTermInsuranceRectificationCoefficient>1.00</RcaTermInsuranceRectificationCoefficient>
+                  <GreenCardTermInsuranceRectificationCoefficient>1.00</GreenCardTermInsuranceRectificationCoefficient>
+               </TermInsuranceCoefficient>
+               <Childs/>
+               <Employee>
+                  <Id>30575</Id>
+                  <LastName>CRISTEA</LastName>
+                  <FirstName>SVETLANA</FirstName>
+                  <IDNP>0971710032310</IDNP>
+                  <FullName>CRISTEA SVETLANA</FullName>
+               </Employee>
+               <PersonName>VARSILOVSCHI IULIAN GH</PersonName>
+               <EmployeeName>CRISTEA SVETLANA</EmployeeName>
+               <DrivingExperiencePreviousContract>0</DrivingExperiencePreviousContract>
+               <Persons>
+                  <Person>
+                     <Id>220905</Id>
+                     <LastName>VARSILOVSCHI</LastName>
+                     <FirstName>IULIAN</FirstName>
+                     <MiddleName>GH</MiddleName>
+                     <BirthDate>1986-08-12T00:00:00</BirthDate>
+                     <PersonalCode>2002003108639</PersonalCode>
+                     <DrivingLicense>085402186</DrivingLicense>
+                     <DrivingLicenseExpiration xsi:nil="true"/>
+                     <DrivingLicenseRelease>2008-01-24T00:00:00</DrivingLicenseRelease>
+                     <IsExternal>false</IsExternal>
+                     <IsJuridical>false</IsJuridical>
+                     <Phone>238289</Phone>
+                     <ResidenceLocalityId>0</ResidenceLocalityId>
+                     <FirstDrivingLicenseRelease>2004-08-19T00:00:00</FirstDrivingLicenseRelease>
+                     <AddressId xsi:nil="true"/>
+                     <AlternativePersonalCode/>
+                     <IsFromTransnistria>false</IsFromTransnistria>
+                     <IsFromRegistru>false</IsFromRegistru>
+                     <Address>
+                        <Id>0</Id>
+                        <RegionId xsi:nil="true"/>
+                        <RegionName>mun. Chișinău</RegionName>
+                        <Locality/>
+                        <Street>MELESTIU</Street>
+                        <House>1</House>
+                        <Block>1</Block>
+                        <Flat>45</Flat>
+                     </Address>
+                     <BonusMalusClass>17</BonusMalusClass>
+                     <DrivingExperience>20</DrivingExperience>
+                     <DrivingLicenseNumberAndDate>nr. 085402186 din 19.08.2004</DrivingLicenseNumberAndDate>
+                     <FullName>VARSILOVSCHI IULIAN GH</FullName>
+                     <IsUnlimitedPeriod>true</IsUnlimitedPeriod>
+                  </Person>
+               </Persons>
+               <TrailerStatus>WithoutTrailer</TrailerStatus>
+            </Response>
+         </SaveRcaDocumentResult>
+      </SaveRcaDocumentResponse>
+   </soap:Body>
+</soap:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument"/></con:response><con:dispatchConfig/></con:mockOperation></con:mockService><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

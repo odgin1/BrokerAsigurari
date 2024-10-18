@@ -10,7 +10,7 @@ public record Person(
   @NotNull String name,
   @NotNull String surname,
   @Size(min = 13, max = 13) String civilNumber,
-  @NotNull LocalDate birthDate
+  LocalDate birthDate
 ) {
 
   public static Person createPerson(
