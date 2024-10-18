@@ -16,7 +16,7 @@
 
     <modules>
         <module>broker-web</module>
-        <module>broker-wsdl</module>
+        <module>broker-rca-adapter</module>
         <module>broker-application-services</module>
     </modules>
 

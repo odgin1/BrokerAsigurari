@@ -10,7 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>broker-wsdl</artifactId>
+    <artifactId>broker-rca-adapter</artifactId>
 
 
   <dependencies>
