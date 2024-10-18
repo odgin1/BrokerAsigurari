@@ -35,7 +35,7 @@
          </rca:request>\r
       </rca:CalculateRCAI>\r
    </soap:Body>\r
-</soap:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAIRequest"/></con:call></con:operation><con:operation id="0b350f06-431e-4568-ae4f-e1ad1ef51f38" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium" name="CalculateRCAIPremium" bindingOperationName="CalculateRCAIPremium" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="f8a7305c-4c8d-4176-8f53-38c78b58e28c" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+</soap:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAIRequest"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="0b350f06-431e-4568-ae4f-e1ad1ef51f38" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium" name="CalculateRCAIPremium" bindingOperationName="CalculateRCAIPremium" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="f8a7305c-4c8d-4176-8f53-38c78b58e28c" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
    <soap:Header/>\r
    <soap:Body>\r
       <rca:CalculateRCAIPremium>\r
@@ -2941,151 +2941,68 @@
          </rca:record>\r
       </rca:SaveGreenCardCompensation>\r
    </soapenv:Body>\r
-</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardCompensation"/></con:call></con:operation><con:operation id="6c35e39d-8e81-48e2-a3fd-db6a353f8e57" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument" name="SaveGreenCardDocument" bindingOperationName="SaveGreenCardDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="53d6d1cb-0080-40c4-8f4b-2d0b39a1e750" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardCompensation"/></con:call></con:operation><con:operation id="6c35e39d-8e81-48e2-a3fd-db6a353f8e57" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument" name="SaveGreenCardDocument" bindingOperationName="SaveGreenCardDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="53d6d1cb-0080-40c4-8f4b-2d0b39a1e750" name="Request 1"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
    <soapenv:Header/>\r
    <soapenv:Body>\r
       <rca:SaveGreenCardDocument>\r
-         <rca:SecurityToken>?</rca:SecurityToken>\r
-         <!--Optional:-->\r
+         <rca:SecurityToken>900c553b-2204-4c29-b985-80b84f6b6d7b</rca:SecurityToken>\r
          <rca:request>\r
-            <!--Optional:-->\r
+         
             <rca:Employee>\r
-               <!--Optional:-->\r
-               <rca:IDNP>?</rca:IDNP>\r
+               <!--Optional: Sveta -->
+               <rca:IDNP>0971710032310</rca:IDNP>\r
             </rca:Employee>\r
-            <!--Optional:-->\r
+            
             <rca:Company>\r
-               <!--Optional:-->\r
-               <rca:IDNO>?</rca:IDNO>\r
+               <!--Optional: Astera-->
+               <rca:IDNO>1006600032750</rca:IDNO>\r
             </rca:Company>\r
-            <!--Optional:-->\r
+            
             <rca:Broker>\r
-               <!--Optional:-->\r
-               <rca:IDNO>?</rca:IDNO>\r
+               <rca:IDNO>1006600032750</rca:IDNO>\r
             </rca:Broker>\r
-            <!--Optional:-->\r
-            <rca:InsuredPhysicalPerson>\r
-               <!--Optional:-->\r
-               <rca:IdentificationCode>?</rca:IdentificationCode>\r
-               <!--Optional:-->\r
-               <rca:LastName>?</rca:LastName>\r
-               <!--Optional:-->\r
-               <rca:FirstName>?</rca:FirstName>\r
-               <!--Optional:-->\r
-               <rca:MiddleName>?</rca:MiddleName>\r
-               <rca:BirthDate>?</rca:BirthDate>\r
-               <!--Optional:-->\r
-               <rca:Phone>?</rca:Phone>\r
-               <!--Optional:-->\r
-               <rca:Address>\r
-                  <!--Optional:-->\r
-                  <rca:RegionName>?</rca:RegionName>\r
-                  <!--Optional:-->\r
-                  <rca:Locality>?</rca:Locality>\r
-                  <!--Optional:-->\r
-                  <rca:Street>?</rca:Street>\r
-                  <!--Optional:-->\r
-                  <rca:House>?</rca:House>\r
-                  <!--Optional:-->\r
-                  <rca:Block>?</rca:Block>\r
-                  <!--Optional:-->\r
-                  <rca:Flat>?</rca:Flat>\r
-               </rca:Address>\r
-               <rca:IsFromTransnistria>?</rca:IsFromTransnistria>\r
-               <rca:PersonIsExternal>?</rca:PersonIsExternal>\r
-            </rca:InsuredPhysicalPerson>\r
-            <!--Optional:-->\r
-            <rca:InsuredJuridicalPerson>\r
-               <!--Optional:-->\r
-               <rca:IdentificationCode>?</rca:IdentificationCode>\r
-               <!--Optional:-->\r
-               <rca:Name>?</rca:Name>\r
-               <!--Optional:-->\r
-               <rca:Phone>?</rca:Phone>\r
-               <!--Optional:-->\r
-               <rca:Address>\r
-                  <!--Optional:-->\r
-                  <rca:RegionName>?</rca:RegionName>\r
-                  <!--Optional:-->\r
-                  <rca:Locality>?</rca:Locality>\r
-                  <!--Optional:-->\r
-                  <rca:Street>?</rca:Street>\r
-                  <!--Optional:-->\r
-                  <rca:House>?</rca:House>\r
-                  <!--Optional:-->\r
-                  <rca:Block>?</rca:Block>\r
-                  <!--Optional:-->\r
-                  <rca:Flat>?</rca:Flat>\r
-               </rca:Address>\r
-            </rca:InsuredJuridicalPerson>\r
-            <!--Optional:-->\r
-            <rca:InsuredVehicle>\r
-               <!--Optional:-->\r
-               <rca:MarkName>?</rca:MarkName>\r
-               <!--Optional:-->\r
-               <rca:Model>?</rca:Model>\r
-               <rca:ProductionYear>?</rca:ProductionYear>\r
-               <!--Optional:-->\r
-               <rca:RegistrationNumber>?</rca:RegistrationNumber>\r
-               <!--Optional:-->\r
-               <rca:RegistrationCertificateNumber>?</rca:RegistrationCertificateNumber>\r
-               <rca:CilinderVolume>?</rca:CilinderVolume>\r
-               <rca:TotalWeight>?</rca:TotalWeight>\r
-               <rca:EnginePower>?</rca:EnginePower>\r
-               <rca:Seats>?</rca:Seats>\r
-               <!--Optional:-->\r
-               <rca:VinCode>?</rca:VinCode>\r
-               <!--Optional:-->\r
-               <rca:IDNV>?</rca:IDNV>\r
-               <!--Optional:-->\r
-               <rca:EngineNr>?</rca:EngineNr>\r
-               <!--Optional:-->\r
-               <rca:OwnerPersonalCode>?</rca:OwnerPersonalCode>\r
-            </rca:InsuredVehicle>\r
-            <!--Optional:-->\r
-            <rca:InsuredTrailer>\r
-               <!--Optional:-->\r
-               <rca:MarkName>?</rca:MarkName>\r
-               <!--Optional:-->\r
-               <rca:Model>?</rca:Model>\r
-               <rca:ProductionYear>?</rca:ProductionYear>\r
-               <!--Optional:-->\r
-               <rca:RegistrationNumber>?</rca:RegistrationNumber>\r
-               <!--Optional:-->\r
-               <rca:RegistrationCertificateNumber>?</rca:RegistrationCertificateNumber>\r
-               <rca:CilinderVolume>?</rca:CilinderVolume>\r
-               <rca:TotalWeight>?</rca:TotalWeight>\r
-               <rca:EnginePower>?</rca:EnginePower>\r
-               <rca:Seats>?</rca:Seats>\r
-               <!--Optional:-->\r
-               <rca:VinCode>?</rca:VinCode>\r
-               <!--Optional:-->\r
-               <rca:IDNV>?</rca:IDNV>\r
-               <!--Optional:-->\r
-               <rca:EngineNr>?</rca:EngineNr>\r
-               <!--Optional:-->\r
-               <rca:OwnerPersonalCode>?</rca:OwnerPersonalCode>\r
-            </rca:InsuredTrailer>\r
-            <rca:StartDate>?</rca:StartDate>\r
-            <rca:PaymentDate>?</rca:PaymentDate>\r
-            <rca:TermInsurance>?</rca:TermInsurance>\r
-            <rca:PaymentMode>?</rca:PaymentMode>\r
-            <!--Optional:-->\r
-            <rca:FiscalDocumentNumber>?</rca:FiscalDocumentNumber>\r
-            <rca:PossessionBase>?</rca:PossessionBase>\r
-            <!--Optional:-->\r
-            <rca:DocumentPossessionBaseNumber>?</rca:DocumentPossessionBaseNumber>\r
-            <rca:DocumentPossessionBaseDate>?</rca:DocumentPossessionBaseDate>\r
-            <!--Optional:-->\r
-            <rca:DocumentPossessionBaseOtherTitle>?</rca:DocumentPossessionBaseOtherTitle>\r
-            <!--Optional:-->\r
-            <rca:DocumentPossessionBaseNote>?</rca:DocumentPossessionBaseNote>\r
-            <rca:GreenCardZone>?</rca:GreenCardZone>\r
-            <rca:PolicyNumber>?</rca:PolicyNumber>\r
+            
+            <rca:InsuredPhysicalPerson>
+               <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
+               <rca:LastName>Dragomir</rca:LastName>
+               <rca:FirstName>Oleg</rca:FirstName>
+               <rca:BirthDate>1986-08-19T00:00:00.000</rca:BirthDate>
+               <rca:Address>
+                  <rca:RegionName>Mun. Chisinau</rca:RegionName>
+                  <rca:Locality>Chisinau</rca:Locality>
+               </rca:Address>
+               <rca:IsFromTransnistria>false</rca:IsFromTransnistria>
+               <rca:PersonIsExternal>false</rca:PersonIsExternal>
+            </rca:InsuredPhysicalPerson>
+            \r
+            <rca:InsuredVehicle>
+               <rca:MarkName>Opel</rca:MarkName>
+               <rca:Model>Astra</rca:Model>
+               <rca:ProductionYear>2010</rca:ProductionYear>
+               <rca:RegistrationNumber>JYL937</rca:RegistrationNumber>
+               <rca:RegistrationCertificateNumber>167105645</rca:RegistrationCertificateNumber>
+               <rca:CilinderVolume>1248</rca:CilinderVolume>
+               <rca:TotalWeight>1393</rca:TotalWeight>
+               <rca:EnginePower>89</rca:EnginePower>
+               <rca:Seats>5</rca:Seats>
+               <rca:VinCode>W0L0AHL35B5012722</rca:VinCode>
+               <rca:IDNV>3016071008967</rca:IDNV>
+               <rca:EngineNr>Z13DTH3730689</rca:EngineNr>
+               <rca:OwnerPersonalCode>2002003108639</rca:OwnerPersonalCode>
+            </rca:InsuredVehicle>
+            
+            <rca:StartDate>2024-10-18T00:00:00.000</rca:StartDate>
+            <rca:PaymentDate>2024-09-11T00:00:00.000</rca:PaymentDate>
+            <rca:TermInsurance>d15</rca:TermInsurance>
+            <rca:PaymentMode>Cash</rca:PaymentMode>
+            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
+            <rca:PossessionBase>Property</rca:PossessionBase>
+            
+            <rca:GreenCardZone>Z3</rca:GreenCardZone>\r
          </rca:request>\r
       </rca:SaveGreenCardDocument>\r
    </soapenv:Body>\r
-</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument"/></con:call></con:operation><con:operation id="8cb172b0-147c-4233-b13d-f11e0e618939" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation" name="SaveRcaCompensation" bindingOperationName="SaveRcaCompensation" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="757ed6ed-b0c6-4e85-8cc6-9aaacacbb5c3" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument"/><con:wsrmConfig version="1.2"/></con:call></con:operation><con:operation id="8cb172b0-147c-4233-b13d-f11e0e618939" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation" name="SaveRcaCompensation" bindingOperationName="SaveRcaCompensation" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="757ed6ed-b0c6-4e85-8cc6-9aaacacbb5c3" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
    <soapenv:Header/>\r
    <soapenv:Body>\r
       <rca:SaveRcaCompensation>\r
@@ -3184,19 +3101,23 @@
    <soapenv:Header/>
    <soapenv:Body>
       <rca:SaveRcaDocument>
-         <rca:SecurityToken>0e2e241d-5ad3-4fbd-aab5-1d4fed5907d5</rca:SecurityToken>
+         <rca:SecurityToken>900c553b-2204-4c29-b985-80b84f6b6d7b</rca:SecurityToken>
          <rca:request>
+      
             <rca:Employee>
                <!--Optional: Sveta -->
                <rca:IDNP>0971710032310</rca:IDNP>
             </rca:Employee>
+     
             <rca:Company>
                <!--Optional: Astera-->
                <rca:IDNO>1006600032750</rca:IDNO>
             </rca:Company>
+    
             <rca:Broker>
                <rca:IDNO>1013600029529</rca:IDNO>
             </rca:Broker>
+   
             <rca:InsuredPhysicalPerson>
                <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
                <rca:LastName>Dragomir</rca:LastName>
@@ -3209,6 +3130,7 @@
                <rca:IsFromTransnistria>false</rca:IsFromTransnistria>
                <rca:PersonIsExternal>false</rca:PersonIsExternal>
             </rca:InsuredPhysicalPerson>
+  
             <rca:InsuredVehicle>
                <rca:MarkName>Opel</rca:MarkName>
                <rca:Model>Astra</rca:Model>
@@ -3224,12 +3146,14 @@
                <rca:EngineNr>Z13DTH3730689</rca:EngineNr>
                <rca:OwnerPersonalCode>2002003108639</rca:OwnerPersonalCode>
             </rca:InsuredVehicle>
-            <rca:StartDate>2024-09-19T00:00:00.000</rca:StartDate>
+ 
+            <rca:StartDate>2024-10-19T00:00:00.000</rca:StartDate>
             <rca:PaymentDate>2024-09-11T00:00:00.000</rca:PaymentDate>
             <rca:TermInsurance>m12</rca:TermInsurance>
             <rca:PaymentMode>Transfer</rca:PaymentMode>
             <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
             <rca:PossessionBase>Property</rca:PossessionBase>
+
             <rca:OperatingMode>Usual</rca:OperatingMode>
          </rca:request>
       </rca:SaveRcaDocument>
