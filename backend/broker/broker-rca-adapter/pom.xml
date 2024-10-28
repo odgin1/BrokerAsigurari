@@ -57,14 +57,18 @@
           </execution>
         </executions>
         <configuration>
-          <wsdlUrls>
-            <wsdlUrl>https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL</wsdlUrl>
-          </wsdlUrls>
+          <wsdlFiles>
+            <wsdlFile>${project.basedir}/src/main/resources/ws-resources/RcaExportService_28_10_24.wsdl</wsdlFile>
+          </wsdlFiles>
+<!--          <wsdlUrls>-->
+<!--            <wsdlUrl>https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL</wsdlUrl>-->
+<!--          </wsdlUrls>-->
           <packageName>md.rcaapi.generated</packageName>
           <sourceDestDir>src/main/generated-sources</sourceDestDir>
           <bindingFiles>
             <bindingFile>${project.basedir}/src/main/resources/jaxws/bindings.xml</bindingFile>
           </bindingFiles>
+          <extension>true</extension>
         </configuration>
       </plugin>
     </plugins>

@@ -9,7 +9,7 @@ public final class RcaServiceHolder {
   private static final RcaExportService rcaExportService;
   static {
     rcaExportService = new RcaExportService();
-    port = rcaExportService.getRcaExportServiceSoap();
+    port = rcaExportService.getRcaExportServiceSoap12();
   }
 
   private RcaServiceHolder() {
@@ -17,7 +17,7 @@ public final class RcaServiceHolder {
 
   public static synchronized RcaExportServiceSoap getPort() {
     if (port == null) {
-      port = rcaExportService.getRcaExportServiceSoap();
+      port = rcaExportService.getRcaExportServiceSoap12();
     }
     return port;
   }

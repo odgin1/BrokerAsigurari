@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="5ebd7ac5-ff91-44e0-bdc5-9094e032ce4e" activeEnvironment="Default" name="RcaExportService" resourceRoot="${projectDir}" soapui-version="5.7.2" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
+  <con:settings/>
+  <con:interface xsi:type="con:WsdlInterface" id="ef6b57ae-445b-45e3-b988-4ea63bea9ec5" wsaVersion="NONE" name="RcaExportServiceSoap12" type="wsdl" bindingName="{http://172.30.255.11:5368/RcaExportService.asmx}RcaExportServiceSoap12" soapVersion="1_2" anonymous="optional" definition="https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:settings/>
+    <con:definitionCache/>
+    <con:endpoints>
+      <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+    </con:endpoints>
+    <con:operation id="28c0467a-fd60-4783-891f-e2de08da0083" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/Authenticate" name="Authenticate" bindingOperationName="Authenticate" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="f040bdd1-17e0-4e17-9025-ec841d96f1a4" name="Request 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:Authenticate>
+         <rca:author>
+            <rca:UserName>USER474TEST6927</rca:UserName>
+            <rca:UserPassword>gbdkEPEs8k32Zj</rca:UserPassword>
+         </rca:author>
+      </rca:Authenticate>
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/AuthenticateRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="29bb5732-1456-45a4-8171-1975e03c80be" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAEPremium" name="CalculateRCAEPremium" bindingOperationName="CalculateRCAEPremium" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="64b8ec9b-cc25-4a00-ae43-e265c075046f" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:CalculateRCAEPremium>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:request>\r
+            
+            <rca:Employee>\r
+               
+               <!--type: string-->\r
+               <rca:IDNP>sonoras imperio</rca:IDNP>\r
+            </rca:Employee>\r
+            <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->\r
+            <rca:GreenCardZone>Z1</rca:GreenCardZone>\r
+            
+            <!--type: string-->\r
+            <rca:IDNX>ventos tempestatesque</rca:IDNX>\r
+            
+            <!--type: string-->\r
+            <rca:VehicleRegistrationCertificateNumber>temperat iras</rca:VehicleRegistrationCertificateNumber>\r
+            <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->\r
+            <rca:TermInsurance>m10</rca:TermInsurance>\r
+         </rca:request>\r
+      </rca:CalculateRCAEPremium>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAEPremiumRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="cde56c88-8010-426d-befd-b517effa3d6c" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAI" name="CalculateRCAI" bindingOperationName="CalculateRCAI" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="46138f2a-877e-46f0-8ab5-d4d85f068c5e" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:CalculateRCAI>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:request>\r
+            <!--type: boolean-->\r
+            <rca:UnlimitedPersons>true</rca:UnlimitedPersons>\r
+            <!--type: short-->\r
+            <rca:OperatingModes>1</rca:OperatingModes>\r
+            <!--type: boolean-->\r
+            <rca:PersonIsJuridical>true</rca:PersonIsJuridical>\r
+            
+            <!--type: string-->\r
+            <rca:IDNX>quae divum incedo</rca:IDNX>\r
+            
+            <!--type: string-->\r
+            <rca:VehicleRegistrationCertificateNumber>verrantque per auras</rca:VehicleRegistrationCertificateNumber>\r
+            
+            <rca:DrivingPersons>\r
+               <!--Zero or more repetitions:-->\r
+               <!--type: string-->\r
+               <rca:string>per auras</rca:string>\r
+            </rca:DrivingPersons>\r
+         </rca:request>\r
+      </rca:CalculateRCAI>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAIRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="e1fed95d-c440-468d-8bfc-b202f962466f" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium" name="CalculateRCAIPremium" bindingOperationName="CalculateRCAIPremium" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="b9c68444-962e-444c-b93a-c100dfb393b3" name="Request 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:CalculateRCAIPremium>\r
+         <rca:SecurityToken>2d1d1488-3343-4ce4-af05-e21ea19b1ce9</rca:SecurityToken>
+         <rca:request>
+            <rca:Employee>
+               <rca:IDNP>0971710032310</rca:IDNP>
+            </rca:Employee>
+            <rca:OperatingModes>1</rca:OperatingModes>
+            <rca:PersonIsJuridical>false</rca:PersonIsJuridical>
+            <rca:IDNX>2002003108639</rca:IDNX>
+            <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
+            <rca:Territory>OTHER</rca:Territory>
+         </rca:request>\r
+      </rca:CalculateRCAIPremium>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAIPremiumRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="cfca6d6e-b654-479b-85a3-5ea8cdf34a6d" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CheckAccess" name="CheckAccess" bindingOperationName="CheckAccess" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="72cfa416-9175-4cbc-a08b-556748bd1df8" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:CheckAccess>\r
+         
+         <!--type: string-->\r
+         <rca:login>gero et</rca:login>\r
+         
+         <!--type: string-->\r
+         <rca:password>sonoras imperio</rca:password>\r
+      </rca:CheckAccess>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CheckAccessRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="002a944a-89e9-4521-bdfc-6bb92c47d20d" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetFile" name="GetFile" bindingOperationName="GetFile" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="8174e054-f63e-4473-8203-48d7ea15c318" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetFile>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:fileRequest>\r
+            <!--type: long-->\r
+            <rca:DocumentId>10</rca:DocumentId>\r
+            <!--type: DocumentType - enumeration: [Contract,Demand,InsurancePolicy]-->\r
+            <rca:DocumentType>Demand</rca:DocumentType>\r
+            <!--type: ContractType - enumeration: [RCAI,CV]-->\r
+            <rca:ContractType>RCAI</rca:ContractType>\r
+         </rca:fileRequest>\r
+      </rca:GetFile>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetFileRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="b59eef6b-c55e-473e-a2c7-d8d16ea9fcdb" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentByKey" name="GetGreenCardCompensationDocumentByKey" bindingOperationName="GetGreenCardCompensationDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="21a79f6d-9cf6-4fb6-82f5-8b3cdd172345" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetGreenCardCompensationDocumentByKey>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: long-->\r
+         <rca:GreenCardCompensationId>10</rca:GreenCardCompensationId>\r
+      </rca:GetGreenCardCompensationDocumentByKey>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardCompensationDocumentByKeyRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="61ec53e2-a2e9-4294-bdcf-1aa61ae7eaca" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentsList" name="GetGreenCardCompensationDocumentsList" bindingOperationName="GetGreenCardCompensationDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="cf83d284-d8ac-42b0-8fef-29daafc56b2c" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetGreenCardCompensationDocumentsList>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: dateTime-->\r
+         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <!--type: dateTime-->\r
+         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+      </rca:GetGreenCardCompensationDocumentsList>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardCompensationDocumentsListRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="e298d1e6-3630-4d4c-b6ab-5ed6faf57a10" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentByKey" name="GetGreenCardDocumentByKey" bindingOperationName="GetGreenCardDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="87f35e82-ac0c-450c-890b-ee41e502cd1d" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetGreenCardDocumentByKey>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: long-->\r
+         <rca:greenCardId>10</rca:greenCardId>\r
+      </rca:GetGreenCardDocumentByKey>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardDocumentByKeyRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="3efeb249-78a8-4d42-8b60-0eed68a5a955" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentKeysList" name="GetGreenCardDocumentKeysList" bindingOperationName="GetGreenCardDocumentKeysList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="37e6ebd2-0c0a-4373-a4a5-70f337775aae" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetGreenCardDocumentKeysList>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: dateTime-->\r
+         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <!--type: dateTime-->\r
+         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+      </rca:GetGreenCardDocumentKeysList>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardDocumentKeysListRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="73a5d406-d0a6-4303-8d7d-6b0fd276e05e" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentsList" name="GetGreenCardDocumentsList" bindingOperationName="GetGreenCardDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="2361fd7f-680a-42dc-a152-ed769490a60a" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetGreenCardDocumentsList>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: dateTime-->\r
+         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <!--type: dateTime-->\r
+         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+      </rca:GetGreenCardDocumentsList>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardDocumentsListRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="f3e62719-cc54-4578-9188-2b82acb30dc1" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetLastContractExpirationDate" name="GetLastContractExpirationDate" bindingOperationName="GetLastContractExpirationDate" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="4e99eae2-51b7-4162-90c1-ad634840c533" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetLastContractExpirationDate>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:request>\r
+            
+            <!--type: string-->\r
+            <rca:IDNX>sonoras imperio</rca:IDNX>\r
+            
+            <!--type: string-->\r
+            <rca:VehicleRegistrationCertificateNumber>quae divum incedo</rca:VehicleRegistrationCertificateNumber>\r
+            <!--type: ContractType - enumeration: [RCAI,CV]-->\r
+            <rca:ContractType>RCAI</rca:ContractType>\r
+            <!--type: int-->\r
+            <rca:GreenCardAreaId>3</rca:GreenCardAreaId>\r
+         </rca:request>\r
+      </rca:GetLastContractExpirationDate>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetLastContractExpirationDateRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="4ba5b4fb-0f4a-45f9-aad6-126fd57573cf" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentByKey" name="GetRcaCompensationDocumentByKey" bindingOperationName="GetRcaCompensationDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="297596dd-998d-49b6-909f-fe4bba78aed7" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetRcaCompensationDocumentByKey>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: long-->\r
+         <rca:RcaCompensationId>10</rca:RcaCompensationId>\r
+      </rca:GetRcaCompensationDocumentByKey>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaCompensationDocumentByKeyRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="0b66dec9-8e97-4459-b806-1b9fea910138" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentsList" name="GetRcaCompensationDocumentsList" bindingOperationName="GetRcaCompensationDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="981cccdc-c2f8-47b9-880f-358c8e2ac702" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetRcaCompensationDocumentsList>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: dateTime-->\r
+         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <!--type: dateTime-->\r
+         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+      </rca:GetRcaCompensationDocumentsList>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaCompensationDocumentsListRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="7375361b-3552-428a-a609-936d4c95504a" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey" name="GetRcaDocumentByKey" bindingOperationName="GetRcaDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="f24971bc-7598-4b42-8098-df8a418befc7" name="Request 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetRcaDocumentByKey>\r
+         <rca:SecurityToken>0e2e241d-5ad3-4fbd-aab5-1d4fed5907d5</rca:SecurityToken>
+         <rca:rcaDocumentId>8767341</rca:rcaDocumentId>
+      </rca:GetRcaDocumentByKey>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaDocumentByKeyRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="5c68fa29-97dd-4d09-b825-00d3bb05ac01" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentKeysList" name="GetRcaDocumentKeysList" bindingOperationName="GetRcaDocumentKeysList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="10923f49-13c5-492c-8fdd-043cd78e160c" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetRcaDocumentKeysList>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: dateTime-->\r
+         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <!--type: dateTime-->\r
+         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+      </rca:GetRcaDocumentKeysList>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaDocumentKeysListRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="a5e72228-d395-49c3-9cd4-b30084c150b8" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentsList" name="GetRcaDocumentsList" bindingOperationName="GetRcaDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="179fa577-4a38-4877-8d47-2cfffe61204c" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:GetRcaDocumentsList>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <!--type: dateTime-->\r
+         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <!--type: dateTime-->\r
+         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+      </rca:GetRcaDocumentsList>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaDocumentsListRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="c7c9f242-4529-44f8-a376-f26c13db8752" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardCompensation" name="SaveGreenCardCompensation" bindingOperationName="SaveGreenCardCompensation" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="7b71595f-e4ce-4e6a-8d85-f861b68edd59" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:SaveGreenCardCompensation>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:record>\r
+            <!--type: long-->\r
+            <rca:Id>10</rca:Id>\r
+            <!--type: long-->\r
+            <rca:GreenCardDocumentId>10</rca:GreenCardDocumentId>\r
+            <!--type: dateTime-->\r
+            <rca:AccidentDate>2013-11-23T16:44:07</rca:AccidentDate>\r
+            <!--type: long-->\r
+            <rca:CountryId>10</rca:CountryId>\r
+            <!--type: long-->\r
+            <rca:CurrencyId>10</rca:CurrencyId>\r
+            
+            <!--type: string-->\r
+            <rca:ContractNumber>ventos tempestatesque</rca:ContractNumber>\r
+            <!--type: dateTime-->\r
+            <rca:ContractStartDate>2018-11-01T07:36:46+02:00</rca:ContractStartDate>\r
+            <!--type: dateTime-->\r
+            <rca:ContractExpiryDate>2013-05-22T04:02:49+03:00</rca:ContractExpiryDate>\r
+            <!--type: dateTime-->\r
+            <rca:PreparationDate>2002-11-05T10:01:03+02:00</rca:PreparationDate>\r
+            <!--type: dateTime-->\r
+            <rca:DemandDate>2002-06-24T18:46:32+03:00</rca:DemandDate>\r
+            <!--type: boolean-->\r
+            <rca:IsSolved>true</rca:IsSolved>\r
+            <!--type: decimal-->\r
+            <rca:ExchangeRate>1000.00</rca:ExchangeRate>\r
+            <!--type: decimal-->\r
+            <rca:PreliminaryDamageSum>1000.00</rca:PreliminaryDamageSum>\r
+            <!--type: decimal-->\r
+            <rca:PreliminaryDamageSumLei>1000.00</rca:PreliminaryDamageSumLei>\r
+            
+            <!--type: string-->\r
+            <rca:ReferenceNumberInternal>iovis rapidum iaculata</rca:ReferenceNumberInternal>\r
+            
+            <!--type: string-->\r
+            <rca:ReferenceNumberExternal>speluncis abdidit</rca:ReferenceNumberExternal>\r
+            <!--type: boolean-->\r
+            <rca:HasAccidentTime>true</rca:HasAccidentTime>\r
+            
+            <rca:DamageModifications>\r
+               <!--Zero or more repetitions:-->\r
+               <rca:GreenCardDamageModificationInput>\r
+                  <!--type: long-->\r
+                  <rca:CurrencyId>10</rca:CurrencyId>\r
+                  <!--type: decimal-->\r
+                  <rca:ExchangeRate>1000.00</rca:ExchangeRate>\r
+                  <!--type: decimal-->\r
+                  <rca:SumCurrency>1000.00</rca:SumCurrency>\r
+                  <!--type: decimal-->\r
+                  <rca:SumLei>1000.00</rca:SumLei>\r
+                  <!--type: dateTime-->\r
+                  <rca:Date>2018-02-04T16:35:59+02:00</rca:Date>\r
+               </rca:GreenCardDamageModificationInput>\r
+            </rca:DamageModifications>\r
+            
+            <rca:LegitimatePersons>\r
+               <!--Zero or more repetitions:-->\r
+               <rca:GCCompensationLegitimatePersonInput>\r
+                  <!--type: boolean-->\r
+                  <rca:IsRefused>true</rca:IsRefused>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Description>rapidum iaculata e</rca:Description>\r
+                  <!--type: dateTime-->\r
+                  <rca:RefusalDate>2000-09-14T11:07:34</rca:RefusalDate>\r
+                  <!--type: dateTime-->\r
+                  <rca:PaymentDate>2015-08-24T02:09:23</rca:PaymentDate>\r
+                  <!--type: dateTime-->\r
+                  <rca:DecisionDate>2015-06-18T01:07:00+03:00</rca:DecisionDate>\r
+                  
+                  <rca:Person>\r
+                     
+                     <!--type: string-->\r
+                     <rca:PersonalCode>imperio premit</rca:PersonalCode>\r
+                     
+                     <!--type: string-->\r
+                     <rca:AlternativePersonalCode>quisquam numen</rca:AlternativePersonalCode>\r
+                  </rca:Person>\r
+                  
+                  <rca:Vehicle>\r
+                     
+                     <!--type: string-->\r
+                     <rca:RegistrationCertificateNumber>ac vinclis</rca:RegistrationCertificateNumber>\r
+                     
+                     <!--type: string-->\r
+                     <rca:RegistrationNumber>ac vinclis</rca:RegistrationNumber>\r
+                  </rca:Vehicle>\r
+                  
+                  <rca:DamageSums>\r
+                     <!--Zero or more repetitions:-->\r
+                     <rca:GreenCardDamageSumInput>\r
+                        <!--type: long-->\r
+                        <rca:CurrencyId>10</rca:CurrencyId>\r
+                        <!--type: int-->\r
+                        <rca:DamageTypeId>3</rca:DamageTypeId>\r
+                        <!--type: dateTime-->\r
+                        <rca:DamageDate>2017-08-18T23:01:40</rca:DamageDate>\r
+                        <!--type: decimal-->\r
+                        <rca:DamageSum>1000.00</rca:DamageSum>\r
+                        <!--type: decimal-->\r
+                        <rca:DamageSumLei>1000.00</rca:DamageSumLei>\r
+                        <!--type: decimal-->\r
+                        <rca:ExchangeRate>1000.00</rca:ExchangeRate>\r
+                     </rca:GreenCardDamageSumInput>\r
+                  </rca:DamageSums>\r
+               </rca:GCCompensationLegitimatePersonInput>\r
+            </rca:LegitimatePersons>\r
+            
+            <rca:InsuredPerson>\r
+               
+               <!--type: string-->\r
+               <rca:PersonalCode>austris aeoliam</rca:PersonalCode>\r
+               
+               <!--type: string-->\r
+               <rca:AlternativePersonalCode>sciret dare</rca:AlternativePersonalCode>\r
+            </rca:InsuredPerson>\r
+            
+            <rca:InsuredVehicle>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationCertificateNumber>dare iussus</rca:RegistrationCertificateNumber>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationNumber>bella gero</rca:RegistrationNumber>\r
+            </rca:InsuredVehicle>\r
+            
+            <rca:Employee>\r
+               
+               <!--type: string-->\r
+               <rca:IDNP>dedit qui foedere</rca:IDNP>\r
+            </rca:Employee>\r
+         </rca:record>\r
+      </rca:SaveGreenCardCompensation>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/SaveGreenCardCompensationRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="3303e7b1-75be-4615-8cb8-2eb3fdef017e" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument" name="SaveGreenCardDocument" bindingOperationName="SaveGreenCardDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="62c5014f-b9f8-465b-a778-e8301cad9cb8" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:SaveGreenCardDocument>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:request>\r
+            
+            <rca:Employee>\r
+               
+               <!--type: string-->\r
+               <rca:IDNP>sonoras imperio</rca:IDNP>\r
+            </rca:Employee>\r
+            
+            <rca:Company>\r
+               
+               <!--type: string-->\r
+               <rca:IDNO>quae divum incedo</rca:IDNO>\r
+            </rca:Company>\r
+            
+            <rca:Broker>\r
+               
+               <!--type: string-->\r
+               <rca:IDNO>verrantque per auras</rca:IDNO>\r
+            </rca:Broker>\r
+            
+            <rca:InsuredPhysicalPerson>\r
+               
+               <!--type: string-->\r
+               <rca:IdentificationCode>per auras</rca:IdentificationCode>\r
+               
+               <!--type: string-->\r
+               <rca:LastName>circum claustra</rca:LastName>\r
+               
+               <!--type: string-->\r
+               <rca:FirstName>nimborum in</rca:FirstName>\r
+               
+               <!--type: string-->\r
+               <rca:MiddleName>foedere certo</rca:MiddleName>\r
+               <!--type: dateTime-->\r
+               <rca:BirthDate>2002-06-24T18:46:32+03:00</rca:BirthDate>\r
+               
+               <!--type: string-->\r
+               <rca:Phone>turbine corripuit scopuloque</rca:Phone>\r
+               
+               <rca:Address>\r
+                  
+                  <!--type: string-->\r
+                  <rca:RegionName>flammato secum dea</rca:RegionName>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Locality>profundum quippe ferant</rca:Locality>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Street>nubibus ignem disiecitque</rca:Street>\r
+                  
+                  <!--type: string-->\r
+                  <rca:House>ac vinclis et</rca:House>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Block>rapidum iaculata e</rca:Block>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Flat>caelumque profundum</rca:Flat>\r
+               </rca:Address>\r
+               <!--type: boolean-->\r
+               <rca:IsFromTransnistria>true</rca:IsFromTransnistria>\r
+               <!--type: boolean-->\r
+               <rca:PersonIsExternal>true</rca:PersonIsExternal>\r
+            </rca:InsuredPhysicalPerson>\r
+            
+            <rca:InsuredJuridicalPerson>\r
+               
+               <!--type: string-->\r
+               <rca:IdentificationCode>coniunx una</rca:IdentificationCode>\r
+               
+               <!--type: string-->\r
+               <rca:Name>arce sceptra</rca:Name>\r
+               
+               <!--type: string-->\r
+               <rca:Phone>circum claustra fremunt</rca:Phone>\r
+               
+               <rca:Address>\r
+                  
+                  <!--type: string-->\r
+                  <rca:RegionName>certo et premere</rca:RegionName>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Locality>et montis</rca:Locality>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Street>feta furentibus</rca:Street>\r
+                  
+                  <!--type: string-->\r
+                  <rca:House>sed pater</rca:House>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Block>talia flammato secum</rca:Block>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Flat>austris aeoliam</rca:Flat>\r
+               </rca:Address>\r
+            </rca:InsuredJuridicalPerson>\r
+            
+            <rca:InsuredVehicle>\r
+               
+               <!--type: string-->\r
+               <rca:MarkName>sciret dare</rca:MarkName>\r
+               
+               <!--type: string-->\r
+               <rca:Model>dare iussus</rca:Model>\r
+               <!--type: int-->\r
+               <rca:ProductionYear>3</rca:ProductionYear>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationNumber>bella gero</rca:RegistrationNumber>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationCertificateNumber>dedit qui foedere</rca:RegistrationCertificateNumber>\r
+               <!--type: int-->\r
+               <rca:CilinderVolume>3</rca:CilinderVolume>\r
+               <!--type: int-->\r
+               <rca:TotalWeight>3</rca:TotalWeight>\r
+               <!--type: int-->\r
+               <rca:EnginePower>3</rca:EnginePower>\r
+               <!--type: int-->\r
+               <rca:Seats>3</rca:Seats>\r
+               
+               <!--type: string-->\r
+               <rca:VinCode>magno cum</rca:VinCode>\r
+               
+               <!--type: string-->\r
+               <rca:IDNV>ac terras</rca:IDNV>\r
+               
+               <!--type: string-->\r
+               <rca:EngineNr>regemque dedit</rca:EngineNr>\r
+               
+               <!--type: string-->\r
+               <rca:OwnerPersonalCode>infixit acuto</rca:OwnerPersonalCode>\r
+            </rca:InsuredVehicle>\r
+            
+            <rca:InsuredTrailer>\r
+               
+               <!--type: string-->\r
+               <rca:MarkName>tenens mollitque animos</rca:MarkName>\r
+               
+               <!--type: string-->\r
+               <rca:Model>montis insuper</rca:Model>\r
+               <!--type: int-->\r
+               <rca:ProductionYear>3</rca:ProductionYear>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationNumber>habenas ipsa</rca:RegistrationNumber>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationCertificateNumber>mollitque animos</rca:RegistrationCertificateNumber>\r
+               <!--type: int-->\r
+               <rca:CilinderVolume>3</rca:CilinderVolume>\r
+               <!--type: int-->\r
+               <rca:TotalWeight>3</rca:TotalWeight>\r
+               <!--type: int-->\r
+               <rca:EnginePower>3</rca:EnginePower>\r
+               <!--type: int-->\r
+               <rca:Seats>3</rca:Seats>\r
+               
+               <!--type: string-->\r
+               <rca:VinCode>iovisque et</rca:VinCode>\r
+               
+               <!--type: string-->\r
+               <rca:IDNV>soror et coniunx</rca:IDNV>\r
+               
+               <!--type: string-->\r
+               <rca:EngineNr>iunonis adorat</rca:EngineNr>\r
+               
+               <!--type: string-->\r
+               <rca:OwnerPersonalCode>adorat praeterea</rca:OwnerPersonalCode>\r
+            </rca:InsuredTrailer>\r
+            <!--type: dateTime-->\r
+            <rca:StartDate>2019-05-04T06:54:29</rca:StartDate>\r
+            <!--type: dateTime-->\r
+            <rca:PaymentDate>2010-04-24T18:59:19+03:00</rca:PaymentDate>\r
+            <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->\r
+            <rca:TermInsurance>m6</rca:TermInsurance>\r
+            <!--type: PaymentModeEnum - enumeration: [Cash,Transfer]-->\r
+            <rca:PaymentMode>Cash</rca:PaymentMode>\r
+            
+            <!--type: string-->\r
+            <rca:FiscalDocumentNumber>insuper altos</rca:FiscalDocumentNumber>\r
+            <!--type: PossessionBaseEnum - enumeration: [Property,Lease,Leasing,PowerOfAttorney]-->\r
+            <rca:PossessionBase>Leasing</rca:PossessionBase>\r
+            
+            <!--type: string-->\r
+            <rca:DocumentPossessionBaseNumber>gero et</rca:DocumentPossessionBaseNumber>\r
+            <!--type: dateTime-->\r
+            <rca:DocumentPossessionBaseDate>2010-01-19T13:43:56</rca:DocumentPossessionBaseDate>\r
+            
+            <!--type: string-->\r
+            <rca:DocumentPossessionBaseOtherTitle>flammato secum</rca:DocumentPossessionBaseOtherTitle>\r
+            
+            <!--type: string-->\r
+            <rca:DocumentPossessionBaseNote>tempestatesque sonoras</rca:DocumentPossessionBaseNote>\r
+            <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->\r
+            <rca:GreenCardZone>Z1</rca:GreenCardZone>\r
+         </rca:request>\r
+      </rca:SaveGreenCardDocument>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/SaveGreenCardDocumentRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="cbf2a7fc-8eae-41af-b23d-6950582a756b" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation" name="SaveRcaCompensation" bindingOperationName="SaveRcaCompensation" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="92f43725-f34e-4b5a-b858-2e289c8923b8" name="Request 1">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:SaveRcaCompensation>\r
+         <!--type: guid-->\r
+         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         
+         <rca:record>\r
+            <!--type: long-->\r
+            <rca:Id>10</rca:Id>\r
+            <!--type: long-->\r
+            <rca:RcaDocumentId>10</rca:RcaDocumentId>\r
+            <!--type: dateTime-->\r
+            <rca:AccidentDate>2013-11-23T16:44:07</rca:AccidentDate>\r
+            <!--type: long-->\r
+            <rca:RegionId>10</rca:RegionId>\r
+            
+            <!--type: string-->\r
+            <rca:ContractNumber>ventos tempestatesque</rca:ContractNumber>\r
+            <!--type: dateTime-->\r
+            <rca:ContractStartDate>2018-11-01T07:36:46+02:00</rca:ContractStartDate>\r
+            <!--type: dateTime-->\r
+            <rca:ContractExpiryDate>2013-05-22T04:02:49+03:00</rca:ContractExpiryDate>\r
+            <!--type: dateTime-->\r
+            <rca:PreparationDate>2002-11-05T10:01:03+02:00</rca:PreparationDate>\r
+            <!--type: dateTime-->\r
+            <rca:DemandDate>2002-06-24T18:46:32+03:00</rca:DemandDate>\r
+            <!--type: boolean-->\r
+            <rca:IsSolved>true</rca:IsSolved>\r
+            
+            <!--type: string-->\r
+            <rca:ReferenceNumberInternal>iovis rapidum iaculata</rca:ReferenceNumberInternal>\r
+            <!--type: decimal-->\r
+            <rca:PreliminaryDamageSum>1000.00</rca:PreliminaryDamageSum>\r
+            <!--type: boolean-->\r
+            <rca:HasAccidentTime>true</rca:HasAccidentTime>\r
+            
+            <rca:Employee>\r
+               
+               <!--type: string-->\r
+               <rca:IDNP>profundum quippe ferant</rca:IDNP>\r
+            </rca:Employee>\r
+            
+            <rca:GuiltyPerson>\r
+               
+               <!--type: string-->\r
+               <rca:PersonalCode>nubibus ignem disiecitque</rca:PersonalCode>\r
+               
+               <!--type: string-->\r
+               <rca:AlternativePersonalCode>ac vinclis et</rca:AlternativePersonalCode>\r
+            </rca:GuiltyPerson>\r
+            
+            <rca:InsuredPerson>\r
+               
+               <!--type: string-->\r
+               <rca:PersonalCode>rapidum iaculata e</rca:PersonalCode>\r
+               
+               <!--type: string-->\r
+               <rca:AlternativePersonalCode>caelumque profundum</rca:AlternativePersonalCode>\r
+            </rca:InsuredPerson>\r
+            
+            <rca:LegitimatePersons>\r
+               <!--Zero or more repetitions:-->\r
+               <rca:RcaCompensationLegitimatePersonInput>\r
+                  
+                  <!--type: string-->\r
+                  <rca:Description>circum claustra</rca:Description>\r
+                  <!--type: dateTime-->\r
+                  <rca:DecisionDate>2009-11-03T14:39:15+02:00</rca:DecisionDate>\r
+                  <!--type: boolean-->\r
+                  <rca:IsRefused>true</rca:IsRefused>\r
+                  <!--type: dateTime-->\r
+                  <rca:RefusalDate>2015-11-05T06:47:14</rca:RefusalDate>\r
+                  
+                  <rca:Person>\r
+                     
+                     <!--type: string-->\r
+                     <rca:PersonalCode>quisquam numen</rca:PersonalCode>\r
+                     
+                     <!--type: string-->\r
+                     <rca:AlternativePersonalCode>ac vinclis</rca:AlternativePersonalCode>\r
+                  </rca:Person>\r
+                  
+                  <rca:DamageSums>\r
+                     <!--Zero or more repetitions:-->\r
+                     <rca:RcaCompensationDamageSumInput>\r
+                        <!--type: int-->\r
+                        <rca:DamageTypeId>3</rca:DamageTypeId>\r
+                        <!--type: decimal-->\r
+                        <rca:DamageSum>1000.00</rca:DamageSum>\r
+                        <!--type: dateTime-->\r
+                        <rca:DamageDate>2008-08-06T17:17:00+03:00</rca:DamageDate>\r
+                     </rca:RcaCompensationDamageSumInput>\r
+                  </rca:DamageSums>\r
+                  
+                  <rca:Vehicle>\r
+                     
+                     <!--type: string-->\r
+                     <rca:RegistrationCertificateNumber>talia flammato secum</rca:RegistrationCertificateNumber>\r
+                     
+                     <!--type: string-->\r
+                     <rca:RegistrationNumber>austris aeoliam</rca:RegistrationNumber>\r
+                  </rca:Vehicle>\r
+               </rca:RcaCompensationLegitimatePersonInput>\r
+            </rca:LegitimatePersons>\r
+            
+            <rca:DamageModifications>\r
+               <!--Zero or more repetitions:-->\r
+               <rca:RcaDamageModificationInput>\r
+                  <!--type: decimal-->\r
+                  <rca:Sum>1000.00</rca:Sum>\r
+                  <!--type: dateTime-->\r
+                  <rca:Date>2016-02-07T20:34:15+02:00</rca:Date>\r
+               </rca:RcaDamageModificationInput>\r
+            </rca:DamageModifications>\r
+            
+            <rca:InsuredVehicle>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationCertificateNumber>rates evertitque aequora</rca:RegistrationCertificateNumber>\r
+               
+               <!--type: string-->\r
+               <rca:RegistrationNumber>volutans nimborum in</rca:RegistrationNumber>\r
+            </rca:InsuredVehicle>\r
+            <!--type: boolean-->\r
+            <rca:IsAmicableStatement>false</rca:IsAmicableStatement>\r
+         </rca:record>\r
+      </rca:SaveRcaCompensation>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/SaveRcaCompensationRequest"/>
+      </con:call>
+    </con:operation>
+    <con:operation id="3f1dfc76-16ef-4874-908e-d843ffdcd122" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument" name="SaveRcaDocument" bindingOperationName="SaveRcaDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+      <con:settings/>
+      <con:call id="0919b367-bb18-4ba9-9e97-0ae6018e33cc" name="Request 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:SaveRcaDocument>
+         <rca:SecurityToken>028cfde1-f924-462c-a61e-01816ee7f306</rca:SecurityToken>
+         <rca:request>
+      
+            <rca:Employee>
+               <!-- Sveta -->
+               <rca:IDNP>0971710032310</rca:IDNP>
+            </rca:Employee>
+     
+            <rca:Company>
+               <!-- Astera-->
+               <rca:IDNO>1006600032750</rca:IDNO>
+            </rca:Company>
+    
+            <rca:Broker>
+               <rca:IDNO>1013600029529</rca:IDNO>
+            </rca:Broker>
+   
+            <rca:InsuredPhysicalPerson>
+               <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
+               <rca:LastName>VARSILOVSCHI</rca:LastName>
+               <rca:FirstName>IULIAN</rca:FirstName>
+               <rca:BirthDate>1986-08-12</rca:BirthDate>
+               <rca:Address>
+                  <rca:RegionName>Mun. Chisinau</rca:RegionName>
+                  <rca:Locality>Chisinau</rca:Locality>
+               </rca:Address>
+               <rca:IsFromTransnistria>false</rca:IsFromTransnistria>
+               <rca:PersonIsExternal>false</rca:PersonIsExternal>
+            </rca:InsuredPhysicalPerson>
+  
+            <rca:InsuredVehicle>
+               <rca:MarkName>Opel</rca:MarkName>
+               <rca:Model>Astra</rca:Model>
+               <rca:ProductionYear>2010</rca:ProductionYear>
+               <rca:RegistrationNumber>JYL937</rca:RegistrationNumber>
+               <rca:RegistrationCertificateNumber>167105645</rca:RegistrationCertificateNumber>
+               <rca:CilinderVolume>1248</rca:CilinderVolume>
+               <rca:TotalWeight>1393</rca:TotalWeight>
+               <rca:EnginePower>89</rca:EnginePower>
+               <rca:Seats>5</rca:Seats>
+               <rca:VinCode>W0L0AHL35B5012722</rca:VinCode>
+               <rca:IDNV>3016071008967</rca:IDNV>
+               <rca:EngineNr>Z13DTH3730689</rca:EngineNr>
+               <rca:OwnerPersonalCode>2002003108639</rca:OwnerPersonalCode>
+            </rca:InsuredVehicle>
+ 
+            <rca:StartDate>2024-10-30T00:00:00.000</rca:StartDate>
+            <rca:PaymentDate>2024-09-11T00:00:00.000</rca:PaymentDate>
+            <rca:TermInsurance>m12</rca:TermInsurance>
+            <rca:PaymentMode>Transfer</rca:PaymentMode>
+            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
+            <rca:PossessionBase>Property</rca:PossessionBase>
+
+            <rca:OperatingMode>Usual</rca:OperatingMode>
+         </rca:request>
+      </rca:SaveRcaDocument>
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/SaveRcaDocumentRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+    </con:operation>
+  </con:interface>
+  <con:properties/>
+  <con:wssContainer/>
+  <con:oAuth2ProfileContainer/>
+  <con:oAuth1ProfileContainer/>
+  <con:sensitiveInformation/>
+</con:soapui-project>

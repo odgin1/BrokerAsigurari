@@ -8,7 +8,7 @@ import md.rcaapi.generated.ArrayOfString;
 import md.rcaapi.generated.ContractType;
 import md.rcaapi.generated.DocumentType;
 import md.rcaapi.generated.GetFileRequest;
-import md.rcaapi.generated.GetFileResponseCustom;
+import md.rcaapi.generated.GetFileResponseModel;
 import md.rcaapi.generated.GreenCardDocument;
 import md.rcaapi.generated.GreenCardDocumentModel;
 import md.rcaapi.generated.RcaDocument;
@@ -133,20 +133,20 @@ public class RcaDataService {
 
   public byte[] getDocumentContent(long id, ContractType contractType, DocumentType documentType) {
     try {
-      RetryHandler<GetFileResponseCustom, String> handler = new RetryHandler<>();
-      Result<GetFileResponseCustom, String> result = handler.tryCall(
+      RetryHandler<GetFileResponseModel, String> handler = new RetryHandler<>();
+      Result<GetFileResponseModel, String> result = handler.tryCall(
         () -> {
           GetFileRequest request = new GetFileRequest();
           request.setDocumentId(id);
           request.setContractType(contractType);
           request.setDocumentType(documentType);
-          GetFileResponseCustom fileResponseCustom = RcaServiceHolder.getPort().getFile(RcaAuthorizer.getToken(), request);
-          return new Result<>(fileResponseCustom.getErrorMessage(), fileResponseCustom);
+          GetFileResponseModel fileResponseModel = RcaServiceHolder.getPort().getFile(RcaAuthorizer.getToken(), request);
+          return new Result<>(fileResponseModel.getErrorMessage(), fileResponseModel);
         },
         response -> !response.data().isIsSuccess() && validate(response.errorMessage()),
         RcaAuthorizer::triggerNewTokenCreation
       );
-      GetFileResponseCustom dataResponse = result.data();
+      GetFileResponseModel dataResponse = result.data();
       if (!dataResponse.isIsSuccess()) {
         String errorMessage = dataResponse.getErrorMessage();
         log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
@@ -160,7 +160,7 @@ public class RcaDataService {
   }
 
   public void aaa() {
-//    CalculateRCAIPremiumResponseCustom rcaCalculationResponse = RcaServiceHolder.getPort().calculateRCAIPremium();
+//    CalculateRCAIPremiumResponseModel rcaCalculationResponse = RcaServiceHolder.getPort().calculateRCAIPremium();
 //    rcaCalculationResponse.getErrorMessage();
 //    rcaCalculationResponse.isIsSuccess();
 //    rcaCalculationResponse.getBonusMalusClass();

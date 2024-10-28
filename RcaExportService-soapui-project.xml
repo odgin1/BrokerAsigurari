@@ -75,7 +75,9 @@
     <con:operation id="cde56c88-8010-426d-befd-b517effa3d6c" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAI" name="CalculateRCAI" bindingOperationName="CalculateRCAI" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
       <con:call id="46138f2a-877e-46f0-8ab5-d4d85f068c5e" name="Request 1">
-        <con:settings/>
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -83,7 +85,7 @@
    <soap:Body>\r
       <rca:CalculateRCAI>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <rca:SecurityToken>2d1d1488-3343-4ce4-af05-e21ea19b1ce9t</rca:SecurityToken>\r
          
          <rca:request>\r
             <!--type: boolean-->\r
@@ -108,7 +110,13 @@
       </rca:CalculateRCAI>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAIRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="e1fed95d-c440-468d-8bfc-b202f962466f" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium" name="CalculateRCAIPremium" bindingOperationName="CalculateRCAIPremium" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
