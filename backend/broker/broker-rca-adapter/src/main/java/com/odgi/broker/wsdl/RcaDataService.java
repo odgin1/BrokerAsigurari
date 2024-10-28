@@ -1,15 +1,11 @@
 package com.odgi.broker.wsdl;
 
-import md.rcaapi.generated.ApiResponseOfGreenCardDocument;
-import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
 import md.rcaapi.generated.ContractType;
 import md.rcaapi.generated.DocumentType;
 import md.rcaapi.generated.GetFileRequest;
 import md.rcaapi.generated.GetFileResponseModel;
-import md.rcaapi.generated.GreenCardDocument;
-import md.rcaapi.generated.GreenCardDocumentModel;
 import md.rcaapi.generated.RcaDocument;
 import md.rcaapi.generated.RcaDocumentKeysListResult;
 import md.rcaapi.generated.RcaDocumentModel;
@@ -35,19 +31,19 @@ public class RcaDataService {
 
   public List<Long> getRcaDocumentDateRangeIds(ZonedDateTime startDate, ZonedDateTime endDate) {
     try {
-      RcaDocumentKeysListResult rcaDocumentKeysList = rcaServicePort.getRcaDocumentKeysList(
+      RcaDocumentKeysListResult response = rcaServicePort.getRcaDocumentKeysList(
         rcaTokenHolder.getToken(),
         DateUtils.toXMLGregorianCalendar(startDate),
         DateUtils.toXMLGregorianCalendar(endDate)
       );
-      String errorMessage = rcaDocumentKeysList.getErrorMessage();
+      String errorMessage = response.getErrorMessage();
       if (errorMessage != null) {
         log.severe(
           String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", errorMessage, startDate,
             endDate));
         throw new RcaDataException("Could not get RcaDocumentKeysList");
       }
-      ArrayOfLong list = rcaDocumentKeysList.getList();
+      ArrayOfLong list = response.getList();
       return list.getLong();
     } catch (Exception e) {
       log.severe(
@@ -75,8 +71,8 @@ public class RcaDataService {
   public RcaDocument saveRcaDocument(RcaDocumentModel rcaDocumentModel) {
     try {
       var response = rcaServicePort.saveRcaDocument(rcaTokenHolder.getToken(), rcaDocumentModel);
-      ArrayOfString errorMessage = response.getErrors();
-      if (errorMessage != null) {
+      if (!response.isSuccess()) {
+        ArrayOfString errorMessage = response.getErrors();
         log.severe(String.format("saveRcaDocument failed with ErrorMessage: %s", errorMessage));
         throw new RcaDataException("Failed to query saveRcaDocument");
       }
@@ -84,21 +80,6 @@ public class RcaDataService {
     } catch (Exception e) {
       log.severe(String.format("saveRcaDocument failed with ErrorMessage: %s", e));
       throw new RcaDataException("Failed to query saveRcaDocument", e);
-    }
-  }
-
-  public GreenCardDocument saveGreenCardDocument(GreenCardDocumentModel greenCardDocumentModel) {
-    try {
-      var response = rcaServicePort.saveGreenCardDocument(rcaTokenHolder.getToken(), greenCardDocumentModel);
-      ArrayOfString errorMessage = response.getErrors();
-      if (errorMessage != null) {
-        log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", errorMessage));
-        throw new RcaDataException("Failed to query saveGreenCardDocument");
-      }
-      return response.getResponse();
-    } catch (Exception e) {
-      log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", e));
-      throw new RcaDataException("Failed to query saveGreenCardDocument", e);
     }
   }
 

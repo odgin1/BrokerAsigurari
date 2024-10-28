@@ -76,6 +76,7 @@ public class RcaTokenHandler implements RcaTokenHolder{
       Holder<String> authenticationResult = new Holder<>();
       port.authenticate(new Holder<>(authorizationInfo), authenticationResult);
       token = authenticationResult.value;
+      System.out.println("Token created: " + token);
       logger.log(
         Level.CONFIG, String.format("Token created successfully, token: %s, thread: %s", token, Thread.currentThread().getName()));
     } catch (Exception e) {

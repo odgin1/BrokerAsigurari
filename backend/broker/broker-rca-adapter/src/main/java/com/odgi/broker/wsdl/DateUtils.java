@@ -2,6 +2,9 @@ package com.odgi.broker.wsdl;
 
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.XMLGregorianCalendar;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.GregorianCalendar;
@@ -26,8 +29,24 @@ public class DateUtils {
   }
 
   public static XMLGregorianCalendar toXMLGregorianCalendar(ZonedDateTime zonedDateTime) {
-    ZonedDateTime now = ZonedDateTime.now(ZoneId.of(EUROPE_CHISINAU_ZONE));
-    GregorianCalendar gregorianCalendar = GregorianCalendar.from(now);
+    GregorianCalendar gregorianCalendar = GregorianCalendar.from(zonedDateTime);
     return datatypeFactory.newXMLGregorianCalendar(gregorianCalendar);
   }
+
+  public static XMLGregorianCalendar toXMLGregorianCalendar(LocalDateTime localDateTime) {
+    ZonedDateTime zonedDateTime = ZonedDateTime.of(localDateTime, ZoneId.of(EUROPE_CHISINAU_ZONE));
+    return toXMLGregorianCalendar(zonedDateTime);
+  }
+
+  public static XMLGregorianCalendar toXMLGregorianCalendar(LocalDate localDate) {
+    ZonedDateTime zonedDateTime = ZonedDateTime.of(localDate, LocalTime.MIDNIGHT, ZoneId.of(EUROPE_CHISINAU_ZONE));
+    return toXMLGregorianCalendar(zonedDateTime);
+  }
+
+  public static XMLGregorianCalendar nowToXMLGregorianCalendar() {
+    ZonedDateTime zonedDateTime = ZonedDateTime.of(LocalDate.now(), LocalTime.MIDNIGHT, ZoneId.of(EUROPE_CHISINAU_ZONE));
+    return toXMLGregorianCalendar(zonedDateTime);
+  }
+
+
 }
