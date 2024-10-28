@@ -1,0 +1,258 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+   <soap:Body>
+      <SaveRcaDocumentResponse xmlns="http://172.30.255.11:5368/RcaExportService.asmx">
+         <SaveRcaDocumentResult>
+            <Success>true</Success>
+            <Response>
+               <Id>8767607</Id>
+               <ContractNumber>TEST-008767607</ContractNumber>
+               <EmployeeId>30575</EmployeeId>
+               <CompanyId>80</CompanyId>
+               <BrokerAgentId>0</BrokerAgentId>
+               <CompanyPopId>0</CompanyPopId>
+               <PersonId>220905</PersonId>
+               <VehicleId>1370025</VehicleId>
+               <MaintenanceStateId>1</MaintenanceStateId>
+               <OperatingModeId>7</OperatingModeId>
+               <PossessionBaseId>1</PossessionBaseId>
+               <RcaDocumentPossessionBaseDate xsi:nil="true"/>
+               <TerritoryId>1</TerritoryId>
+               <StartDate>2024-10-30T00:00:00</StartDate>
+               <ExpiryDate>2025-10-29T23:59:59</ExpiryDate>
+               <DiscountDocumentDate xsi:nil="true"/>
+               <PremiumDate>2024-10-28T11:06:37.69</PremiumDate>
+               <PaymentDate>2024-09-11T00:00:00</PaymentDate>
+               <DemandDate>2024-10-28T11:06:37.69</DemandDate>
+               <UnlimitedPersons>true</UnlimitedPersons>
+               <WithTrailer>0</WithTrailer>
+               <FiscalDocumentNumber>0014</FiscalDocumentNumber>
+               <IsValidated>true</IsValidated>
+               <PaymentModeId>4</PaymentModeId>
+               <Discount>0</Discount>
+               <DiscountType>0</DiscountType>
+               <IsCanceled>false</IsCanceled>
+               <PrimeSum>1020.60</PrimeSum>
+               <TrailerPrimeSum>0.00</TrailerPrimeSum>
+               <TotalPrimeSum>1020.60</TotalPrimeSum>
+               <DiscountPrimeSum>0.00</DiscountPrimeSum>
+               <TotalWidthDiscountPrimeSum>1020.60</TotalWidthDiscountPrimeSum>
+               <BonusMalusClass>17</BonusMalusClass>
+               <CanceledDate xsi:nil="true"/>
+               <CanceledSum xsi:nil="true"/>
+               <TrailerId xsi:nil="true"/>
+               <TermInsuranceId>14</TermInsuranceId>
+               <ParentId xsi:nil="true"/>
+               <K1VehicleTypeRectificationCoefficient>1.00</K1VehicleTypeRectificationCoefficient>
+               <K2TerritoryRectificationCoefficient>1.40</K2TerritoryRectificationCoefficient>
+               <K3YearsExperienceRectificationCoefficient>1.00</K3YearsExperienceRectificationCoefficient>
+               <K4ContractTypeRectificationCoefficient>1.20</K4ContractTypeRectificationCoefficient>
+               <K5LegalStatusRectificationCoefficient>0.90</K5LegalStatusRectificationCoefficient>
+               <K6RegistrationPlaceRectificationCoefficient>1.00</K6RegistrationPlaceRectificationCoefficient>
+               <K7TermInsuranceRectificationCoefficient>1.00</K7TermInsuranceRectificationCoefficient>
+               <Kgc>1.00</Kgc>
+               <Kmp>1.00</Kmp>
+               <CanceledCoefficient xsi:nil="true"/>
+               <LastModificationDate>2024-10-28T11:06:47.8944233+02:00</LastModificationDate>
+               <BrokerId xsi:nil="true"/>
+               <ValidationDate>2024-10-28T11:06:47.8944233+02:00</ValidationDate>
+               <Company>
+                  <Id>80</Id>
+                  <Name>ASTERRA GRUP S.A.</Name>
+                  <CompanyIDNO>1006600032750</CompanyIDNO>
+                  <Address>mun. Chisinau, str. Bucuresti, 81</Address>
+                  <Phone>(373 22) 211 758</Phone>
+                  <Fax>(373 22) 211 759</Fax>
+                  <WebPage>www.asterra.md</WebPage>
+                  <Email>office@asterra.md</Email>
+                  <FullName>Compania de Asigurari „ASTERRA GRUP” S.A.</FullName>
+               </Company>
+               <BrokerAgent>
+                  <Id>474</Id>
+                  <Name>DESTINE ASIG S.R.L.</Name>
+                  <CompanyIDNO>1013600029529</CompanyIDNO>
+                  <Address>mun. Chisianu, bl. Grigore Vieru, 16, ap.1</Address>
+                  <Phone>(373 22) 235 500 (373) 794 05 605</Phone>
+                  <Fax>(373 22) 235 055</Fax>
+                  <Email>ion.cislaru@destine.md</Email>
+                  <FullName>BROKER DE ASIGURARE-REASIGURARE DESTINE ASIG SOCIETATE CU RASPUNDERE LIMITATA</FullName>
+               </BrokerAgent>
+               <OperatingMode>
+                  <Id>7</Id>
+                  <Name>Mod obisnuit</Name>
+                  <Description>Alte moduri decat microbuz pe ruta, taxi autorizat si transport de pasageri</Description>
+               </OperatingMode>
+               <PaymentMode>
+                  <Id>4</Id>
+                  <Name>Virament</Name>
+                  <Description>Plata efectuata prin virament</Description>
+               </PaymentMode>
+               <Person>
+                  <Id>220905</Id>
+                  <LastName>VARSILOVSCHI</LastName>
+                  <FirstName>IULIAN</FirstName>
+                  <MiddleName>GH</MiddleName>
+                  <BirthDate>1986-08-12T00:00:00</BirthDate>
+                  <PersonalCode>2002003108639</PersonalCode>
+                  <DrivingLicense>085402186</DrivingLicense>
+                  <DrivingLicenseExpiration xsi:nil="true"/>
+                  <DrivingLicenseRelease>2008-01-24T00:00:00</DrivingLicenseRelease>
+                  <IsExternal>false</IsExternal>
+                  <IsJuridical>false</IsJuridical>
+                  <Phone>238289</Phone>
+                  <ResidenceLocalityId>0</ResidenceLocalityId>
+                  <FirstDrivingLicenseRelease>2004-08-19T00:00:00</FirstDrivingLicenseRelease>
+                  <AddressId xsi:nil="true"/>
+                  <AlternativePersonalCode/>
+                  <IsFromTransnistria>false</IsFromTransnistria>
+                  <IsFromRegistru>false</IsFromRegistru>
+                  <Address>
+                     <Id>0</Id>
+                     <RegionId xsi:nil="true"/>
+                     <RegionName>mun. Chișinău</RegionName>
+                     <Locality/>
+                     <Street>MELESTIU</Street>
+                     <House>1</House>
+                     <Block>1</Block>
+                     <Flat>45</Flat>
+                  </Address>
+                  <BonusMalusClass>17</BonusMalusClass>
+                  <DrivingExperience>20</DrivingExperience>
+                  <DrivingLicenseNumberAndDate>nr. 085402186 din 19.08.2004</DrivingLicenseNumberAndDate>
+                  <FullName>VARSILOVSCHI IULIAN GH</FullName>
+                  <IsUnlimitedPeriod>true</IsUnlimitedPeriod>
+               </Person>
+               <PossessionsBase>
+                  <Id>1</Id>
+                  <Name>Proprietate</Name>
+                  <Description>Certificat de inmatriculare pe numele proprietarului (fara mentiuni)</Description>
+               </PossessionsBase>
+               <PersonsDriving>
+                  <RcaPersonDriving>
+                     <Id>21476025</Id>
+                     <RcaDocumentId>8767607</RcaDocumentId>
+                     <PersonId>220905</PersonId>
+                     <PersonLastName>VARSILOVSCHI</PersonLastName>
+                     <PersonFirstName>IULIAN</PersonFirstName>
+                     <PersonMiddleName>GH</PersonMiddleName>
+                     <PersonBirthDate>1986-08-12T00:00:00</PersonBirthDate>
+                     <PersonPersonalCode>2002003108639</PersonPersonalCode>
+                     <PersonDrivingLicense>085402186</PersonDrivingLicense>
+                     <PersonIsExternal>false</PersonIsExternal>
+                     <IsJuridical>false</IsJuridical>
+                     <PersonFirstDrivingLicenseRelease>2004-08-19T00:00:00</PersonFirstDrivingLicenseRelease>
+                     <PersonDrivingLicenseRelease>2008-01-24T00:00:00</PersonDrivingLicenseRelease>
+                     <IsFromTransnistria>false</IsFromTransnistria>
+                     <RegionName>mun. Chișinău</RegionName>
+                     <Locality/>
+                     <Street>MELESTIU</Street>
+                     <House>1</House>
+                     <Block>1</Block>
+                     <Flat>45</Flat>
+                     <BonusMalusClass>17</BonusMalusClass>
+                     <DrivingExperience>20</DrivingExperience>
+                  </RcaPersonDriving>
+               </PersonsDriving>
+               <Territory>
+                  <Id>1</Id>
+                  <Name>Municipiul Chisinau</Name>
+                  <TerritoryRectificationCoefficient>1.40</TerritoryRectificationCoefficient>
+               </Territory>
+               <Vehicle>
+                  <Id>1370025</Id>
+                  <Model>ASTRA</Model>
+                  <ProductionYear>2010</ProductionYear>
+                  <RegistrationNumber>JYL937</RegistrationNumber>
+                  <RegistrationCertificateNumber>167105645</RegistrationCertificateNumber>
+                  <CountryId>1</CountryId>
+                  <VehicleTypeId>7</VehicleTypeId>
+                  <VehicleIsExternal>false</VehicleIsExternal>
+                  <CilinderVolume>1248</CilinderVolume>
+                  <TotalWeight>1920</TotalWeight>
+                  <EnginePower xsi:nil="true"/>
+                  <Seats>5</Seats>
+                  <VinCode>W0L0AHL35B5012722</VinCode>
+                  <IDNV>3016071008967</IDNV>
+                  <EngineNr>Z13DTH3730689</EngineNr>
+                  <VehicleSubtypeId>2</VehicleSubtypeId>
+                  <MarkId>0</MarkId>
+                  <MarkName>OPEL</MarkName>
+                  <OwnerPersonalCode>2002003108639</OwnerPersonalCode>
+                  <IsFromRegistru>false</IsFromRegistru>
+                  <Country>
+                     <Id>1</Id>
+                     <Name>Republica Moldova</Name>
+                  </Country>
+                  <VehicleType>
+                     <Id>7</Id>
+                     <Name>Autoturism</Name>
+                  </VehicleType>
+                  <VehicleSubtype>
+                     <Id>2</Id>
+                     <Name>intre 1201-1600 cm3</Name>
+                     <ValueFrom xsi:nil="true"/>
+                     <ValueTo xsi:nil="true"/>
+                     <VehicleSubtypeRectificationCoefficient>1.00</VehicleSubtypeRectificationCoefficient>
+                  </VehicleSubtype>
+               </Vehicle>
+               <TermInsuranceCoefficient>
+                  <TermInsuranceId>14</TermInsuranceId>
+                  <TermInsurancePeriod>12 luni</TermInsurancePeriod>
+                  <DaysMonthsNumber>12</DaysMonthsNumber>
+                  <IsDays>false</IsDays>
+                  <RcaTermInsuranceRectificationCoefficient>1.00</RcaTermInsuranceRectificationCoefficient>
+                  <GreenCardTermInsuranceRectificationCoefficient>1.00</GreenCardTermInsuranceRectificationCoefficient>
+               </TermInsuranceCoefficient>
+               <Childs/>
+               <Employee>
+                  <Id>30575</Id>
+                  <LastName>CRISTEA</LastName>
+                  <FirstName>SVETLANA</FirstName>
+                  <IDNP>0971710032310</IDNP>
+                  <FullName>CRISTEA SVETLANA</FullName>
+               </Employee>
+               <PersonName>VARSILOVSCHI IULIAN GH</PersonName>
+               <EmployeeName>CRISTEA SVETLANA</EmployeeName>
+               <DrivingExperiencePreviousContract>0</DrivingExperiencePreviousContract>
+               <Persons>
+                  <Person>
+                     <Id>220905</Id>
+                     <LastName>VARSILOVSCHI</LastName>
+                     <FirstName>IULIAN</FirstName>
+                     <MiddleName>GH</MiddleName>
+                     <BirthDate>1986-08-12T00:00:00</BirthDate>
+                     <PersonalCode>2002003108639</PersonalCode>
+                     <DrivingLicense>085402186</DrivingLicense>
+                     <DrivingLicenseExpiration xsi:nil="true"/>
+                     <DrivingLicenseRelease>2008-01-24T00:00:00</DrivingLicenseRelease>
+                     <IsExternal>false</IsExternal>
+                     <IsJuridical>false</IsJuridical>
+                     <Phone>238289</Phone>
+                     <ResidenceLocalityId>0</ResidenceLocalityId>
+                     <FirstDrivingLicenseRelease>2004-08-19T00:00:00</FirstDrivingLicenseRelease>
+                     <AddressId xsi:nil="true"/>
+                     <AlternativePersonalCode/>
+                     <IsFromTransnistria>false</IsFromTransnistria>
+                     <IsFromRegistru>false</IsFromRegistru>
+                     <Address>
+                        <Id>0</Id>
+                        <RegionId xsi:nil="true"/>
+                        <RegionName>mun. Chișinău</RegionName>
+                        <Locality/>
+                        <Street>MELESTIU</Street>
+                        <House>1</House>
+                        <Block>1</Block>
+                        <Flat>45</Flat>
+                     </Address>
+                     <BonusMalusClass>17</BonusMalusClass>
+                     <DrivingExperience>20</DrivingExperience>
+                     <DrivingLicenseNumberAndDate>nr. 085402186 din 19.08.2004</DrivingLicenseNumberAndDate>
+                     <FullName>VARSILOVSCHI IULIAN GH</FullName>
+                     <IsUnlimitedPeriod>true</IsUnlimitedPeriod>
+                  </Person>
+               </Persons>
+               <TrailerStatus>WithoutTrailer</TrailerStatus>
+            </Response>
+         </SaveRcaDocumentResult>
+      </SaveRcaDocumentResponse>
+   </soap:Body>
+</soap:Envelope>
