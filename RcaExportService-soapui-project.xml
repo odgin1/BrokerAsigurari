@@ -3,13 +3,2097 @@
   <con:settings/>
   <con:interface xsi:type="con:WsdlInterface" id="ef6b57ae-445b-45e3-b988-4ea63bea9ec5" wsaVersion="NONE" name="RcaExportServiceSoap12" type="wsdl" bindingName="{http://172.30.255.11:5368/RcaExportService.asmx}RcaExportServiceSoap12" soapVersion="1_2" anonymous="optional" definition="https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <con:settings/>
-    <con:definitionCache/>
+    <con:definitionCache type="TEXT" rootPart="https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL">
+      <con:part>
+        <con:url>https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL</con:url>
+        <con:content><![CDATA[<wsdl:definitions targetNamespace="http://172.30.255.11:5368/RcaExportService.asmx" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://172.30.255.11:5368/RcaExportService.asmx" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://172.30.255.11:5368/RcaExportService.asmx">
+      <s:import namespace="http://microsoft.com/wsdl/types/"/>
+      <s:element name="GetRcaDocumentsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRcaDocumentsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRcaDocumentsListResult" type="tns:RcaDocumentsListResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaDocumentsListResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="List" type="tns:ArrayOfRcaDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaDocument">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaDocument" nillable="true" type="tns:RcaDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaDocument">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ContractNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="EmployeeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BrokerAgentId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyPopId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="MaintenanceStateId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="OperatingModeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PossessionBaseId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RcaDocumentPossessionBaseNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaDocumentPossessionBaseDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RcaDocumentPossessionBaseOtherTitle" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TerritoryId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExpiryDate" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="BasedDocument" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DiscountDocumentName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DiscountDocumentNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DiscountDocumentDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PremiumDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DemandDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="UnlimitedPersons" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="WithTrailer" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FiscalDocumentNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsValidated" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentModeId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Discount" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DiscountType" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsCanceled" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TrailerPrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DiscountPrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalWidthDiscountPrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BonusMalusClass" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TrailerId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TermInsuranceId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ParentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K1VehicleTypeRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K2TerritoryRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K3YearsExperienceRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K4ContractTypeRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K5LegalStatusRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K6RegistrationPlaceRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K7TermInsuranceRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Kgc" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Kmp" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledCoefficient" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="LastModificationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BrokerId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ValidationDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Company" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="BrokerAgent" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyPop" type="tns:CompanyPop"/>
+          <s:element minOccurs="0" maxOccurs="1" name="MaintenanceState" type="tns:MaintenanceState"/>
+          <s:element minOccurs="0" maxOccurs="1" name="OperatingMode" type="tns:OperatingMode"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentMode" type="tns:PaymentMode"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Person" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PossessionsBase" type="tns:PossessionBase"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonsDriving" type="tns:ArrayOfRcaPersonDriving"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Territory" type="tns:Territory"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Vehicle" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Trailer" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="TermInsuranceCoefficient" type="tns:TermInsuranceCoefficient"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Childs" type="tns:ArrayOfRcaDocument"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:Employee"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Broker" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Statute" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Mentions" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="EmployeeName" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DrivingExperiencePreviousContract" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Persons" type="tns:ArrayOfPerson"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TrailerStatus" type="tns:TrailerStatus"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Company">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyIDNO" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Fax" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="WebPage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FullName" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CompanyPop">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyPopName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyPopDescription" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyPopAddress" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyPopPhone" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="FiscalDeviceId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FiscalDevice" type="tns:FiscalDevice"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="FiscalDevice">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FiscalDeviceNumber" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyName" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MaintenanceState">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="OperatingMode">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PaymentMode">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Person">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="MiddleName" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BirthDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonalCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DrivingLicense" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DrivingLicenseExpiration" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DrivingLicenseRelease" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsExternal" nillable="true" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsJuridical" nillable="true" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ResidenceLocalityId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="FirstDrivingLicenseRelease" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="AddressId" nillable="true" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="AlternativePersonalCode" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsFromTransnistria" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsFromRegistru" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="tns:Address"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BonusMalusClass" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DrivingExperience" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DrivingLicenseNumberAndDate" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FullName" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsUnlimitedPeriod" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Address">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RegionId" nillable="true" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegionName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Locality" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Street" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="House" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Block" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Flat" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PostNation" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PostIndex" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PossessionBase">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaPersonDriving">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaPersonDriving" nillable="true" type="tns:RcaPersonDriving"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaPersonDriving">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaDocumentId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonLastName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonFirstName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonMiddleName" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonBirthDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonPersonalCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonDrivingLicense" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonIsExternal" nillable="true" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsJuridical" nillable="true" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonFirstDrivingLicenseRelease" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonDrivingLicenseRelease" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="AlternativePersonalCode" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsFromTransnistria" nillable="true" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegionName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Locality" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Street" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="House" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Block" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Flat" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BonusMalusClass" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DrivingExperience" nillable="true" type="s:int"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Territory">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TerritoryRectificationCoefficient" type="s:decimal"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Vehicle">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Model" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ProductionYear" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegistrationNumber" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CountryId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleTypeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleIsExternal" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CilinderVolume" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalWeight" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="EnginePower" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Seats" nillable="true" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VinCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNV" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="BodyNr" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="EngineNr" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleSubtypeId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="MarkId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="MarkName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="OwnerPersonalCode" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsFromRegistru" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Country" type="tns:Country"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleType" type="tns:VehicleType"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleSubtype" type="tns:VehicleSubtype"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Country">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="VehicleType">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="VehicleSubtype">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ValueFrom" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ValueTo" nillable="true" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleSubtypeRectificationCoefficient" type="s:decimal"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="TermInsuranceCoefficient">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TermInsuranceId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="TermInsurancePeriod" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DaysMonthsNumber" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsDays" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaTermInsuranceRectificationCoefficient" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardTermInsuranceRectificationCoefficient" type="s:decimal"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Employee">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNP" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FullName" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfPerson">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Person" nillable="true" type="tns:Person"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TrailerStatus">
+        <s:restriction base="s:string">
+          <s:enumeration value="WithoutTrailer"/>
+          <s:enumeration value="WithTrailer"/>
+          <s:enumeration value="JustTrailer"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetRcaDocumentKeysList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRcaDocumentKeysListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRcaDocumentKeysListResult" type="tns:RcaDocumentKeysListResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaDocumentKeysListResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="List" type="tns:ArrayOfLong"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfLong">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="long" type="s:long"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRcaDocumentByKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="rcaDocumentId" type="s:long"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRcaDocumentByKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRcaDocumentByKeyResult" type="tns:RcaDocumentByKeyResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaDocumentByKeyResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Item" type="tns:RcaDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGreenCardDocumentsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGreenCardDocumentsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGreenCardDocumentsListResult" type="tns:GreenCardDocumentsListResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardDocumentsListResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="List" type="tns:ArrayOfGreenCardDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardDocument">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardDocument" nillable="true" type="tns:GreenCardDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardDocument">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ContractNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="EmployeeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BrokerAgentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyPopId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PossessionBaseId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PossessionBaseNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PossessionBaseDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PossessionBaseOtherTitle" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Note" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardAreaId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardVehicleTypeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExpiryDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PremiumDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DemandDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="UnlimitedPersons" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TermInsuranceId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="WithTrailer" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FiscalDocumentNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsValidated" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentModeId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsCanceled" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TrailerPrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TrailerId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalPrimeSumLei" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledCoefficient" nillable="true" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K1VehicleTypeRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K2TermInsuranceRectificationCoefficient" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="LastModificationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CanceledSumLei" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ParentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BrokerId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ValidationDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Company" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="BrokerAgent" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyPop" type="tns:CompanyPop"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GreenCardArea" type="tns:GreenCardArea"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GreenCardVehiclesType" type="tns:GreenCardVehiclesType"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentMode" type="tns:PaymentMode"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Person" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PossessionsBase" type="tns:PossessionBase"/>
+          <s:element minOccurs="0" maxOccurs="1" name="TermInsuranceCoefficient" type="tns:TermInsuranceCoefficient"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Vehicle" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonsDriving" type="tns:ArrayOfRcaPersonDriving"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Trailer" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:Employee"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GreenCardForms" type="tns:ArrayOfGreenCardForm"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Childs" type="tns:ArrayOfGreenCardDocument"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Broker" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Statute" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Mentions" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="EmployeeName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GreenCardCoefficients" type="tns:GreenCardCoefficients"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Persons" type="tns:ArrayOfPerson"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TrailerStatus" type="tns:TrailerStatus"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardArea">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BasicPremium" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="AreaCode" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardVehiclesType">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Code" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardForm">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardForm" nillable="true" type="tns:GreenCardForm"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardForm">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardDocumentId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FormNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CreationDate" type="s:dateTime"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardCoefficients">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="K1VehicleTypeRectificationCoefficient" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="K2TerritoryRectificationCoefficient" type="s:decimal"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGreenCardDocumentKeysList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGreenCardDocumentKeysListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGreenCardDocumentKeysListResult" type="tns:GreenCardDocumentKeysListResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardDocumentKeysListResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="List" type="tns:ArrayOfLong"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGreenCardDocumentByKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="greenCardId" type="s:long"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGreenCardDocumentByKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGreenCardDocumentByKeyResult" type="tns:GreenCardDocumentByKeyResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardDocumentByKeyResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Item" type="tns:GreenCardDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRcaCompensationDocumentsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRcaCompensationDocumentsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRcaCompensationDocumentsListResult" type="tns:RcaCompensationDocumentsResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaCompensationDocumentsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="List" type="tns:ArrayOfRcaCompensationRecord"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaCompensationRecord">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaCompensationRecord" nillable="true" type="tns:RcaCompensationRecord"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaCompensationRecord">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaDocumentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="AccidentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RegionId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="InsuredVehicleId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="InsuredPersonId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GuiltyPersonId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ContractNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractStartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractExpiryDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="EmployeeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreparationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="LastModificationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSolved" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GuiltyPersonIsFromContract" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumberInternal" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreliminaryDamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="HasAccidentTime" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Company" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:Employee"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GuiltyPerson" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredPerson" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LegitimatePersons" type="tns:ArrayOfRcaCompensationLegitimatePerson"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageModifications" type="tns:ArrayOfRcaDamageModification"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredVehicle" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RcaDocument" type="tns:RcaDocument"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Region" type="tns:Region"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsEnteredManually" nillable="true" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsAmicableStatement" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaCompensationLegitimatePerson">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaCompensationLegitimatePerson" nillable="true" type="tns:RcaCompensationLegitimatePerson"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaCompensationLegitimatePerson">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaCompensationRecordId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RefusalDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreparationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DecisionDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsRefused" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleId" nillable="true" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Person" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageSums" type="tns:ArrayOfRcaCompensationDamageSum"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Vehicle" type="tns:Vehicle"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaCompensationDamageSum">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaCompensationDamageSum" nillable="true" type="tns:RcaCompensationDamageSum"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaCompensationDamageSum">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="LegitimatePersonId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageTypeId" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageType" type="tns:DamageType"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="DamageType">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaDamageModification">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaDamageModification" nillable="true" type="tns:RcaDamageModification"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaDamageModification">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaCompensationRecordId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Sum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Date" type="s:dateTime"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Region">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetRcaCompensationDocumentByKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="RcaCompensationId" type="s:long"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRcaCompensationDocumentByKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRcaCompensationDocumentByKeyResult" type="tns:RcaCompensationDocumentsResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGreenCardCompensationDocumentsList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGreenCardCompensationDocumentsListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGreenCardCompensationDocumentsListResult" type="tns:GreenCardCompensationDocumentsListResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardCompensationDocumentsListResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="List" type="tns:ArrayOfGreenCardCompensationRecord"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardCompensationRecord">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardCompensationRecord" nillable="true" type="tns:GreenCardCompensationRecord"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardCompensationRecord">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CompanyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardDocumentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="AccidentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CountryId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="InsuredVehicleId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="InsuredPersonId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ContractNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractStartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractExpiryDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="EmployeeId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreparationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSolved" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CurrencyId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreliminaryDamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreliminaryDamageSumLei" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="LastModificationDate" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumberInternal" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumberExternal" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="HasAccidentTime" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Company" type="tns:Company"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Country" type="tns:Country"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="tns:Currency"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GreenCardDocument" type="tns:GreenCardDocument"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageModifications" type="tns:ArrayOfGreenCardDamageModification"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LegitimatePersons" type="tns:ArrayOfGCCompensationLegitimatePerson"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredPerson" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredVehicle" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:Employee"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsEnteredManually" nillable="true" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Currency">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Code" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardDamageModification">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardDamageModification" nillable="true" type="tns:GreenCardDamageModification"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardDamageModification">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GCCompensationRecordId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CurrencyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="SumCurrency" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="SumLei" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Date" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="tns:Currency"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGCCompensationLegitimatePerson">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GCCompensationLegitimatePerson" nillable="true" type="tns:GCCompensationLegitimatePerson"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GCCompensationLegitimatePerson">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GCCompensationRecordId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Description" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RefusalDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreparationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DecisionDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsRefused" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleId" nillable="true" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Person" type="tns:Person"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Vehicle" type="tns:Vehicle"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageSums" type="tns:ArrayOfGreenCardDamageSum"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardDamageSum">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardDamageSum" nillable="true" type="tns:GreenCardDamageSum"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardDamageSum">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="LegitimatePersonId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CurrencyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageTypeId" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageSumLei" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="tns:Currency"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageType" type="tns:DamageType"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetGreenCardCompensationDocumentByKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="1" maxOccurs="1" name="GreenCardCompensationId" type="s:long"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGreenCardCompensationDocumentByKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGreenCardCompensationDocumentByKeyResult" type="tns:GreenCardCompensationDocumentsListResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveRcaCompensation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="record" type="tns:RcaCompensationRecordInput"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaCompensationRecordInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RcaDocumentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="AccidentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RegionId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ContractNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractStartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractExpiryDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreparationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DemandDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSolved" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumberInternal" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreliminaryDamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="HasAccidentTime" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:EmployeeInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="GuiltyPerson" type="tns:PersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredPerson" type="tns:PersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LegitimatePersons" type="tns:ArrayOfRcaCompensationLegitimatePersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageModifications" type="tns:ArrayOfRcaDamageModificationInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredVehicle" type="tns:VehicleInput"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsAmicableStatement" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EmployeeInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNP" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PersonInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonalCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="AlternativePersonalCode" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaCompensationLegitimatePersonInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaCompensationLegitimatePersonInput" nillable="true" type="tns:RcaCompensationLegitimatePersonInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaCompensationLegitimatePersonInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DecisionDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsRefused" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RefusalDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Person" type="tns:PersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageSums" type="tns:ArrayOfRcaCompensationDamageSumInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Vehicle" type="tns:VehicleInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaCompensationDamageSumInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaCompensationDamageSumInput" nillable="true" type="tns:RcaCompensationDamageSumInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaCompensationDamageSumInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageTypeId" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageDate" nillable="true" type="s:dateTime"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="VehicleInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="RegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegistrationNumber" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfRcaDamageModificationInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="RcaDamageModificationInput" nillable="true" type="tns:RcaDamageModificationInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="RcaDamageModificationInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Sum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Date" type="s:dateTime"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveRcaCompensationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveRcaCompensationResult" type="tns:RcaCompensationSaveResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaCompensationSaveResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSucceed" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveGreenCardCompensation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="record" type="tns:GreenCardCompensationRecordInput"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardCompensationRecordInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardDocumentId" nillable="true" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="AccidentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CountryId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CurrencyId" type="s:long"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ContractNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractStartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractExpiryDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreparationDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DemandDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSolved" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreliminaryDamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PreliminaryDamageSumLei" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumberInternal" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ReferenceNumberExternal" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="HasAccidentTime" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageModifications" type="tns:ArrayOfGreenCardDamageModificationInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LegitimatePersons" type="tns:ArrayOfGCCompensationLegitimatePersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredPerson" type="tns:PersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredVehicle" type="tns:VehicleInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:EmployeeInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardDamageModificationInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardDamageModificationInput" nillable="true" type="tns:GreenCardDamageModificationInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardDamageModificationInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CurrencyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="SumCurrency" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="SumLei" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Date" type="s:dateTime"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGCCompensationLegitimatePersonInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GCCompensationLegitimatePersonInput" nillable="true" type="tns:GCCompensationLegitimatePersonInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GCCompensationLegitimatePersonInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="IsRefused" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="RefusalDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DecisionDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Person" type="tns:PersonInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Vehicle" type="tns:VehicleInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DamageSums" type="tns:ArrayOfGreenCardDamageSumInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfGreenCardDamageSumInput">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GreenCardDamageSumInput" nillable="true" type="tns:GreenCardDamageSumInput"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GreenCardDamageSumInput">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CurrencyId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageTypeId" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageSum" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DamageSumLei" nillable="true" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" nillable="true" type="s:decimal"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveGreenCardCompensationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveGreenCardCompensationResult" type="tns:GreenCardCompensationSaveResult"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardCompensationSaveResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Id" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSucceed" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CalculateRCAI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:CalculateRCAIRequest"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CalculateRCAIRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="UnlimitedPersons" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="OperatingModes" type="s:short"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonIsJuridical" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNX" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleRegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DrivingPersons" type="tns:ArrayOfString"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CalculateRCAIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CalculateRCAIResult" type="tns:CalculateRCAIResponse"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CalculateRCAIResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BonusMalusClass" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSuccess" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CalculateRCAIPremium">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:CalculateRCAIPremiumRequest"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CalculateRCAIPremiumRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:EmployeeInput"/>
+          <s:element minOccurs="1" maxOccurs="1" name="OperatingModes" type="s:short"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonIsJuridical" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNX" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleRegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Territory" nillable="true" type="tns:TerritoriesEnum"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="TerritoriesEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="EMPTY"/>
+          <s:enumeration value="C"/>
+          <s:enumeration value="BL"/>
+          <s:enumeration value="HN"/>
+          <s:enumeration value="OR"/>
+          <s:enumeration value="ST"/>
+          <s:enumeration value="IL"/>
+          <s:enumeration value="AN"/>
+          <s:enumeration value="CR"/>
+          <s:enumeration value="OTHER"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CalculateRCAIPremiumResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CalculateRCAIPremiumResult" type="tns:CalculateRCAIPremiumResponse"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CalculateRCAIPremiumResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BonusMalusClass" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSuccess" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Territory" type="tns:TerritoriesEnum"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonFirstName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonLastName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleMark" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleModel" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleRegistrationNumber" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CalculateRCAEPremium">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:CalculateRCAEPremiumRequest"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CalculateRCAEPremiumRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:EmployeeInput"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardZone" type="tns:GreenCardZoneEnum"/>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNX" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleRegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TermInsurance" type="tns:TermInsuranceEnum"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="GreenCardZoneEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Z1"/>
+          <s:enumeration value="Z3"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="TermInsuranceEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="d15"/>
+          <s:enumeration value="m1"/>
+          <s:enumeration value="m2"/>
+          <s:enumeration value="m3"/>
+          <s:enumeration value="m4"/>
+          <s:enumeration value="m5"/>
+          <s:enumeration value="m6"/>
+          <s:enumeration value="m7"/>
+          <s:enumeration value="m8"/>
+          <s:enumeration value="m9"/>
+          <s:enumeration value="m10"/>
+          <s:enumeration value="m11"/>
+          <s:enumeration value="m12"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CalculateRCAEPremiumResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CalculateRCAEPremiumResult" type="tns:CalculateRCAEPremiumResponse"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CalculateRCAEPremiumResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PrimeSum" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PrimeSumMDL" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ExchangeRate" type="s:decimal"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSuccess" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="VehicleCategory" type="tns:GreenCardVehicleCategoryEnum"/>
+          <s:element minOccurs="0" maxOccurs="1" name="PersonName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleMark" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleModel" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleRegistrationNumber" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="GreenCardVehicleCategoryEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="A"/>
+          <s:enumeration value="C1"/>
+          <s:enumeration value="C2"/>
+          <s:enumeration value="E1"/>
+          <s:enumeration value="E2"/>
+          <s:enumeration value="B"/>
+          <s:enumeration value="F"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetLastContractExpirationDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:LastContractExpirationDateRequest"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LastContractExpirationDateRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNX" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VehicleRegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractType" type="tns:ContractType"/>
+          <s:element minOccurs="1" maxOccurs="1" name="GreenCardAreaId" nillable="true" type="s:int"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ContractType">
+        <s:restriction base="s:string">
+          <s:enumeration value="RCAI"/>
+          <s:enumeration value="CV"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetLastContractExpirationDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLastContractExpirationDateResult" type="tns:LastContractExpirationDateResponse"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LastContractExpirationDateResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSuccess" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveRcaDocument">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:RcaDocumentModel"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RcaDocumentModel">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:BaseDocumentModel">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="OperatingMode" type="tns:OperatingModeEnum"/>
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:complexType name="BaseDocumentModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Employee" type="tns:EmployeeInput"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Company" type="tns:CompanyModel"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Broker" type="tns:CompanyModel"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredPhysicalPerson" type="tns:PhysicalPersonModel"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredJuridicalPerson" type="tns:JuridicalPersonModel"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredVehicle" type="tns:VehicleModel"/>
+          <s:element minOccurs="0" maxOccurs="1" name="InsuredTrailer" type="tns:VehicleModel"/>
+          <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentDate" type="s:dateTime"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TermInsurance" type="tns:TermInsuranceEnum"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentMode" type="tns:PaymentModeEnum"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FiscalDocumentNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PossessionBase" type="tns:PossessionBaseEnum"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DocumentPossessionBaseNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DocumentPossessionBaseDate" nillable="true" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DocumentPossessionBaseOtherTitle" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="DocumentPossessionBaseNote" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="CompanyModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNO" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="PhysicalPersonModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificationCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="MiddleName" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="BirthDate" type="s:dateTime"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="tns:AddressModel"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsFromTransnistria" type="s:boolean"/>
+          <s:element minOccurs="1" maxOccurs="1" name="PersonIsExternal" type="s:boolean"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="AddressModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="RegionName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Locality" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Street" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="House" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Block" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Flat" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="JuridicalPersonModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="IdentificationCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="tns:AddressModel"/>
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="VehicleModel">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="MarkName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Model" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ProductionYear" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegistrationNumber" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="RegistrationCertificateNumber" type="s:string"/>
+          <s:element minOccurs="1" maxOccurs="1" name="CilinderVolume" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalWeight" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="EnginePower" type="s:int"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Seats" type="s:int"/>
+          <s:element minOccurs="0" maxOccurs="1" name="VinCode" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="IDNV" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="EngineNr" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="OwnerPersonalCode" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="PaymentModeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Cash"/>
+          <s:enumeration value="Transfer"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="PossessionBaseEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Property"/>
+          <s:enumeration value="Lease"/>
+          <s:enumeration value="Leasing"/>
+          <s:enumeration value="PowerOfAttorney"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="OperatingModeEnum">
+        <s:restriction base="s:string">
+          <s:enumeration value="Usual"/>
+          <s:enumeration value="Minibus"/>
+          <s:enumeration value="IntercityBus"/>
+          <s:enumeration value="Taxi"/>
+          <s:enumeration value="RentACar"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SaveRcaDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveRcaDocumentResult" type="tns:ApiResponseOfRcaDocument"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ApiResponseOfRcaDocument">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Errors" type="tns:ArrayOfString"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Response" type="tns:RcaDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SaveGreenCardDocument">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="request" type="tns:GreenCardDocumentModel"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GreenCardDocumentModel">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:BaseDocumentModel">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="GreenCardZone" type="tns:GreenCardZoneEnum"/>
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="SaveGreenCardDocumentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveGreenCardDocumentResult" type="tns:ApiResponseOfGreenCardDocument"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ApiResponseOfGreenCardDocument">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Errors" type="tns:ArrayOfString"/>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="Response" type="tns:GreenCardDocument"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="fileRequest" type="tns:GetFileRequest"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetFileRequest">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DocumentId" type="s:long"/>
+          <s:element minOccurs="1" maxOccurs="1" name="DocumentType" type="tns:DocumentType"/>
+          <s:element minOccurs="1" maxOccurs="1" name="ContractType" type="tns:ContractType"/>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="DocumentType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Contract"/>
+          <s:enumeration value="Demand"/>
+          <s:enumeration value="InsurancePolicy"/>
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFileResult" type="tns:GetFileResponse"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetFileResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FileContent" type="s:base64Binary"/>
+          <s:element minOccurs="1" maxOccurs="1" name="IsSuccess" type="s:boolean"/>
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="URL" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="Authenticate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="author" type="tns:AuthorizationInfo"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AuthorizationInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SecurityToken" type="s1:guid"/>
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string"/>
+          <s:element minOccurs="0" maxOccurs="1" name="UserPassword" type="s:string"/>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AuthenticateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AuthenticateResult" type="s1:guid"/>
+            <s:element minOccurs="0" maxOccurs="1" name="author" type="tns:AuthorizationInfo"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckAccess">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="login" type="s:string"/>
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckAccessResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckAccessResult" type="s:string"/>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="guid">
+        <s:restriction base="s:string">
+          <s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetRcaDocumentsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRcaDocumentsList"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaDocumentsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRcaDocumentsListResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaDocumentKeysListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRcaDocumentKeysList"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaDocumentKeysListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRcaDocumentKeysListResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaDocumentByKeySoapIn">
+    <wsdl:part name="parameters" element="tns:GetRcaDocumentByKey"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaDocumentByKeySoapOut">
+    <wsdl:part name="parameters" element="tns:GetRcaDocumentByKeyResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardDocumentsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGreenCardDocumentsList"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardDocumentsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGreenCardDocumentsListResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardDocumentKeysListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGreenCardDocumentKeysList"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardDocumentKeysListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGreenCardDocumentKeysListResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardDocumentByKeySoapIn">
+    <wsdl:part name="parameters" element="tns:GetGreenCardDocumentByKey"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardDocumentByKeySoapOut">
+    <wsdl:part name="parameters" element="tns:GetGreenCardDocumentByKeyResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaCompensationDocumentsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRcaCompensationDocumentsList"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaCompensationDocumentsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRcaCompensationDocumentsListResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaCompensationDocumentByKeySoapIn">
+    <wsdl:part name="parameters" element="tns:GetRcaCompensationDocumentByKey"/>
+  </wsdl:message>
+  <wsdl:message name="GetRcaCompensationDocumentByKeySoapOut">
+    <wsdl:part name="parameters" element="tns:GetRcaCompensationDocumentByKeyResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardCompensationDocumentsListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGreenCardCompensationDocumentsList"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardCompensationDocumentsListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGreenCardCompensationDocumentsListResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardCompensationDocumentByKeySoapIn">
+    <wsdl:part name="parameters" element="tns:GetGreenCardCompensationDocumentByKey"/>
+  </wsdl:message>
+  <wsdl:message name="GetGreenCardCompensationDocumentByKeySoapOut">
+    <wsdl:part name="parameters" element="tns:GetGreenCardCompensationDocumentByKeyResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SaveRcaCompensationSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveRcaCompensation"/>
+  </wsdl:message>
+  <wsdl:message name="SaveRcaCompensationSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveRcaCompensationResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SaveGreenCardCompensationSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveGreenCardCompensation"/>
+  </wsdl:message>
+  <wsdl:message name="SaveGreenCardCompensationSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveGreenCardCompensationResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CalculateRCAISoapIn">
+    <wsdl:part name="parameters" element="tns:CalculateRCAI"/>
+  </wsdl:message>
+  <wsdl:message name="CalculateRCAISoapOut">
+    <wsdl:part name="parameters" element="tns:CalculateRCAIResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CalculateRCAIPremiumSoapIn">
+    <wsdl:part name="parameters" element="tns:CalculateRCAIPremium"/>
+  </wsdl:message>
+  <wsdl:message name="CalculateRCAIPremiumSoapOut">
+    <wsdl:part name="parameters" element="tns:CalculateRCAIPremiumResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CalculateRCAEPremiumSoapIn">
+    <wsdl:part name="parameters" element="tns:CalculateRCAEPremium"/>
+  </wsdl:message>
+  <wsdl:message name="CalculateRCAEPremiumSoapOut">
+    <wsdl:part name="parameters" element="tns:CalculateRCAEPremiumResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetLastContractExpirationDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLastContractExpirationDate"/>
+  </wsdl:message>
+  <wsdl:message name="GetLastContractExpirationDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLastContractExpirationDateResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SaveRcaDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveRcaDocument"/>
+  </wsdl:message>
+  <wsdl:message name="SaveRcaDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveRcaDocumentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="SaveGreenCardDocumentSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveGreenCardDocument"/>
+  </wsdl:message>
+  <wsdl:message name="SaveGreenCardDocumentSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveGreenCardDocumentResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetFileSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFile"/>
+  </wsdl:message>
+  <wsdl:message name="GetFileSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFileResponse"/>
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapIn">
+    <wsdl:part name="parameters" element="tns:Authenticate"/>
+  </wsdl:message>
+  <wsdl:message name="AuthenticateSoapOut">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse"/>
+  </wsdl:message>
+  <wsdl:message name="CheckAccessSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckAccess"/>
+  </wsdl:message>
+  <wsdl:message name="CheckAccessSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckAccessResponse"/>
+  </wsdl:message>
+  <wsdl:portType name="RcaExportServiceSoap">
+    <wsdl:operation name="GetRcaDocumentsList">
+      <wsdl:input message="tns:GetRcaDocumentsListSoapIn"/>
+      <wsdl:output message="tns:GetRcaDocumentsListSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaDocumentKeysList">
+      <wsdl:input message="tns:GetRcaDocumentKeysListSoapIn"/>
+      <wsdl:output message="tns:GetRcaDocumentKeysListSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaDocumentByKey">
+      <wsdl:input message="tns:GetRcaDocumentByKeySoapIn"/>
+      <wsdl:output message="tns:GetRcaDocumentByKeySoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentsList">
+      <wsdl:input message="tns:GetGreenCardDocumentsListSoapIn"/>
+      <wsdl:output message="tns:GetGreenCardDocumentsListSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentKeysList">
+      <wsdl:input message="tns:GetGreenCardDocumentKeysListSoapIn"/>
+      <wsdl:output message="tns:GetGreenCardDocumentKeysListSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentByKey">
+      <wsdl:input message="tns:GetGreenCardDocumentByKeySoapIn"/>
+      <wsdl:output message="tns:GetGreenCardDocumentByKeySoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaCompensationDocumentsList">
+      <wsdl:input message="tns:GetRcaCompensationDocumentsListSoapIn"/>
+      <wsdl:output message="tns:GetRcaCompensationDocumentsListSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaCompensationDocumentByKey">
+      <wsdl:input message="tns:GetRcaCompensationDocumentByKeySoapIn"/>
+      <wsdl:output message="tns:GetRcaCompensationDocumentByKeySoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardCompensationDocumentsList">
+      <wsdl:input message="tns:GetGreenCardCompensationDocumentsListSoapIn"/>
+      <wsdl:output message="tns:GetGreenCardCompensationDocumentsListSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardCompensationDocumentByKey">
+      <wsdl:input message="tns:GetGreenCardCompensationDocumentByKeySoapIn"/>
+      <wsdl:output message="tns:GetGreenCardCompensationDocumentByKeySoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRcaCompensation">
+      <wsdl:input message="tns:SaveRcaCompensationSoapIn"/>
+      <wsdl:output message="tns:SaveRcaCompensationSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGreenCardCompensation">
+      <wsdl:input message="tns:SaveGreenCardCompensationSoapIn"/>
+      <wsdl:output message="tns:SaveGreenCardCompensationSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAI">
+      <wsdl:input message="tns:CalculateRCAISoapIn"/>
+      <wsdl:output message="tns:CalculateRCAISoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAIPremium">
+      <wsdl:input message="tns:CalculateRCAIPremiumSoapIn"/>
+      <wsdl:output message="tns:CalculateRCAIPremiumSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAEPremium">
+      <wsdl:input message="tns:CalculateRCAEPremiumSoapIn"/>
+      <wsdl:output message="tns:CalculateRCAEPremiumSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetLastContractExpirationDate">
+      <wsdl:input message="tns:GetLastContractExpirationDateSoapIn"/>
+      <wsdl:output message="tns:GetLastContractExpirationDateSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRcaDocument">
+      <wsdl:input message="tns:SaveRcaDocumentSoapIn"/>
+      <wsdl:output message="tns:SaveRcaDocumentSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGreenCardDocument">
+      <wsdl:input message="tns:SaveGreenCardDocumentSoapIn"/>
+      <wsdl:output message="tns:SaveGreenCardDocumentSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetFile">
+      <wsdl:input message="tns:GetFileSoapIn"/>
+      <wsdl:output message="tns:GetFileSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <wsdl:input message="tns:AuthenticateSoapIn"/>
+      <wsdl:output message="tns:AuthenticateSoapOut"/>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccess">
+      <wsdl:input message="tns:CheckAccessSoapIn"/>
+      <wsdl:output message="tns:CheckAccessSoapOut"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RcaExportServiceSoap" type="tns:RcaExportServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetRcaDocumentsList">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaDocumentKeysList">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentKeysList" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaDocumentByKey">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentsList">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentKeysList">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentKeysList" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentByKey">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaCompensationDocumentsList">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaCompensationDocumentByKey">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardCompensationDocumentsList">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardCompensationDocumentByKey">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRcaCompensation">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGreenCardCompensation">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardCompensation" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAI">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAI" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAIPremium">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAEPremium">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAEPremium" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLastContractExpirationDate">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetLastContractExpirationDate" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRcaDocument">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGreenCardDocument">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFile">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetFile" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/Authenticate" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccess">
+      <soap:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CheckAccess" style="document"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="RcaExportServiceSoap12" type="tns:RcaExportServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetRcaDocumentsList">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaDocumentKeysList">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentKeysList" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaDocumentByKey">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentsList">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentKeysList">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentKeysList" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardDocumentByKey">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaCompensationDocumentsList">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRcaCompensationDocumentByKey">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardCompensationDocumentsList">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentsList" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGreenCardCompensationDocumentByKey">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentByKey" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRcaCompensation">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGreenCardCompensation">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardCompensation" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAI">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAI" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAIPremium">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAIPremium" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateRCAEPremium">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAEPremium" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLastContractExpirationDate">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetLastContractExpirationDate" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveRcaDocument">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveGreenCardDocument">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFile">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/GetFile" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Authenticate">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/Authenticate" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccess">
+      <soap12:operation soapAction="http://172.30.255.11:5368/RcaExportService.asmx/CheckAccess" style="document"/>
+      <wsdl:input>
+        <soap12:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RcaExportService">
+    <wsdl:port name="RcaExportServiceSoap" binding="tns:RcaExportServiceSoap">
+      <soap:address location="https://rcaapi-test.bnm.md/RcaExportService.asmx"/>
+    </wsdl:port>
+    <wsdl:port name="RcaExportServiceSoap12" binding="tns:RcaExportServiceSoap12">
+      <soap12:address location="https://rcaapi-test.bnm.md/RcaExportService.asmx"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>]]></con:content>
+        <con:type>http://schemas.xmlsoap.org/wsdl/</con:type>
+      </con:part>
+    </con:definitionCache>
     <con:endpoints>
       <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
     </con:endpoints>
     <con:operation id="28c0467a-fd60-4783-891f-e2de08da0083" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/Authenticate" name="Authenticate" bindingOperationName="Authenticate" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="f040bdd1-17e0-4e17-9025-ec841d96f1a4" name="Request 1">
+      <con:call id="f040bdd1-17e0-4e17-9025-ec841d96f1a4" name="AuthenticateRequest 1">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
         </con:settings>
@@ -37,8 +2121,10 @@
     </con:operation>
     <con:operation id="29bb5732-1456-45a4-8171-1975e03c80be" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAEPremium" name="CalculateRCAEPremium" bindingOperationName="CalculateRCAEPremium" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="64b8ec9b-cc25-4a00-ae43-e265c075046f" name="Request 1">
-        <con:settings/>
+      <con:call id="64b8ec9b-cc25-4a00-ae43-e265c075046f" name="CalcRCAEPremiumZ3Req 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -46,30 +2132,78 @@
    <soap:Body>\r
       <rca:CalculateRCAEPremium>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
-         
+         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>\r
          <rca:request>\r
-            
+         
             <rca:Employee>\r
-               
                <!--type: string-->\r
-               <rca:IDNP>sonoras imperio</rca:IDNP>\r
+               <rca:IDNP>0971710032310</rca:IDNP>\r
             </rca:Employee>\r
+            
             <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->\r
-            <rca:GreenCardZone>Z1</rca:GreenCardZone>\r
+            <rca:GreenCardZone>Z3</rca:GreenCardZone>\r
             
             <!--type: string-->\r
-            <rca:IDNX>ventos tempestatesque</rca:IDNX>\r
+            <rca:IDNX>2002003108639</rca:IDNX>\r
             
             <!--type: string-->\r
-            <rca:VehicleRegistrationCertificateNumber>temperat iras</rca:VehicleRegistrationCertificateNumber>\r
+            <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>\r
             <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->\r
-            <rca:TermInsurance>m10</rca:TermInsurance>\r
+            <rca:TermInsurance>d15</rca:TermInsurance>\r
+            
          </rca:request>\r
       </rca:CalculateRCAEPremium>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAEPremiumRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+      <con:call id="7c0aba4d-3d4d-457b-8d47-0c381a382e6e" name="CalcRCAEPremiumZ1Req 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">
+   <soap:Header/>
+   <soap:Body>
+      <rca:CalculateRCAEPremium>
+         <!--type: guid-->
+         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>
+         <rca:request>
+         
+            <rca:Employee>
+               <!--type: string-->
+               <rca:IDNP>0971710032310</rca:IDNP>
+            </rca:Employee>
+            
+            <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->
+            <rca:GreenCardZone>Z1</rca:GreenCardZone>
+            
+            <!--type: string-->
+            <rca:IDNX>2002003108639</rca:IDNX>
+            
+            <!--type: string-->
+            <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
+            <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->
+            <rca:TermInsurance>d15</rca:TermInsurance>
+            
+         </rca:request>
+      </rca:CalculateRCAEPremium>
+   </soap:Body>
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAEPremiumRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="cde56c88-8010-426d-befd-b517effa3d6c" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/CalculateRCAI" name="CalculateRCAI" bindingOperationName="CalculateRCAI" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
@@ -173,13 +2307,21 @@
       </rca:CheckAccess>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CheckAccessRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="002a944a-89e9-4521-bdfc-6bb92c47d20d" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetFile" name="GetFile" bindingOperationName="GetFile" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="8174e054-f63e-4473-8203-48d7ea15c318" name="Request 1">
-        <con:settings/>
+      <con:call id="8174e054-f63e-4473-8203-48d7ea15c318" name="GetFileReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -187,20 +2329,27 @@
    <soap:Body>\r
       <rca:GetFile>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>\r
          
          <rca:fileRequest>\r
             <!--type: long-->\r
-            <rca:DocumentId>10</rca:DocumentId>\r
+            <rca:DocumentId>3744170</rca:DocumentId>\r
             <!--type: DocumentType - enumeration: [Contract,Demand,InsurancePolicy]-->\r
-            <rca:DocumentType>Demand</rca:DocumentType>\r
+            <rca:DocumentType>InsurancePolicy</rca:DocumentType>\r
             <!--type: ContractType - enumeration: [RCAI,CV]-->\r
-            <rca:ContractType>RCAI</rca:ContractType>\r
+            <rca:ContractType>CV</rca:ContractType>\r
          </rca:fileRequest>\r
+         
       </rca:GetFile>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetFileRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="b59eef6b-c55e-473e-a2c7-d8d16ea9fcdb" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardCompensationDocumentByKey" name="GetGreenCardCompensationDocumentByKey" bindingOperationName="GetGreenCardCompensationDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
@@ -247,8 +2396,10 @@
     </con:operation>
     <con:operation id="e298d1e6-3630-4d4c-b6ab-5ed6faf57a10" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentByKey" name="GetGreenCardDocumentByKey" bindingOperationName="GetGreenCardDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="87f35e82-ac0c-450c-890b-ee41e502cd1d" name="Request 1">
-        <con:settings/>
+      <con:call id="87f35e82-ac0c-450c-890b-ee41e502cd1d" name="GetGreenCardDocByKeyReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -256,19 +2407,27 @@
    <soap:Body>\r
       <rca:GetGreenCardDocumentByKey>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>\r
          <!--type: long-->\r
-         <rca:greenCardId>10</rca:greenCardId>\r
+         <rca:greenCardId>3744170</rca:greenCardId>\r
       </rca:GetGreenCardDocumentByKey>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardDocumentByKeyRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="3efeb249-78a8-4d42-8b60-0eed68a5a955" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentKeysList" name="GetGreenCardDocumentKeysList" bindingOperationName="GetGreenCardDocumentKeysList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="37e6ebd2-0c0a-4373-a4a5-70f337775aae" name="Request 1">
-        <con:settings/>
+      <con:call id="37e6ebd2-0c0a-4373-a4a5-70f337775aae" name="GetGreenCardDocKeysListReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -276,21 +2435,29 @@
    <soap:Body>\r
       <rca:GetGreenCardDocumentKeysList>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
-         <!--type: dateTime-->\r
-         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
-         <!--type: dateTime-->\r
-         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>
+         <!--type: dateTime-->
+         <rca:StartDate>2024-10-20T16:44:07</rca:StartDate>
+         <!--type: dateTime-->
+         <rca:EndDate>2024-11-01T18:15:04</rca:EndDate>
       </rca:GetGreenCardDocumentKeysList>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardDocumentKeysListRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="73a5d406-d0a6-4303-8d7d-6b0fd276e05e" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetGreenCardDocumentsList" name="GetGreenCardDocumentsList" bindingOperationName="GetGreenCardDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="2361fd7f-680a-42dc-a152-ed769490a60a" name="Request 1">
-        <con:settings/>
+      <con:call id="2361fd7f-680a-42dc-a152-ed769490a60a" name="GetGreenCardDocsListReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -298,21 +2465,29 @@
    <soap:Body>\r
       <rca:GetGreenCardDocumentsList>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
-         <!--type: dateTime-->\r
-         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
-         <!--type: dateTime-->\r
-         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+          <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>
+         <!--type: dateTime-->
+         <rca:StartDate>2024-10-20T16:44:07</rca:StartDate>
+         <!--type: dateTime-->
+         <rca:EndDate>2024-11-01T18:15:04</rca:EndDate>
       </rca:GetGreenCardDocumentsList>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetGreenCardDocumentsListRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="f3e62719-cc54-4578-9188-2b82acb30dc1" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetLastContractExpirationDate" name="GetLastContractExpirationDate" bindingOperationName="GetLastContractExpirationDate" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="4e99eae2-51b7-4162-90c1-ad634840c533" name="Request 1">
-        <con:settings/>
+      <con:call id="4e99eae2-51b7-4162-90c1-ad634840c533" name="GetLastContractRCAIExpDateReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -320,24 +2495,62 @@
    <soap:Body>\r
       <rca:GetLastContractExpirationDate>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>\r
          
          <rca:request>\r
-            
+            <!--type: string IDNP -->\r
+            <rca:IDNX>2002003108639</rca:IDNX>\r
             <!--type: string-->\r
-            <rca:IDNX>sonoras imperio</rca:IDNX>\r
-            
-            <!--type: string-->\r
-            <rca:VehicleRegistrationCertificateNumber>quae divum incedo</rca:VehicleRegistrationCertificateNumber>\r
+            <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>\r
             <!--type: ContractType - enumeration: [RCAI,CV]-->\r
             <rca:ContractType>RCAI</rca:ContractType>\r
             <!--type: int-->\r
-            <rca:GreenCardAreaId>3</rca:GreenCardAreaId>\r
+            <rca:GreenCardAreaId>1</rca:GreenCardAreaId>\r
          </rca:request>\r
       </rca:GetLastContractExpirationDate>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetLastContractExpirationDateRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+      <con:call id="292f57a4-6566-4e6a-b80d-52fa42addab5" name="GetLastContractCVExpDateReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">
+   <soap:Header/>
+   <soap:Body>
+      <rca:GetLastContractExpirationDate>
+         <!--type: guid-->
+         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>
+         
+         <rca:request>
+            <!--type: string IDNP -->
+            <rca:IDNX>2002003108639</rca:IDNX>
+            <!--type: string-->
+            <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
+            <!--type: ContractType - enumeration: [RCAI,CV]-->
+            <rca:ContractType>CV</rca:ContractType>
+            <!--type: int-->
+            <rca:GreenCardAreaId>1</rca:GreenCardAreaId>
+         </rca:request>
+      </rca:GetLastContractExpirationDate>
+   </soap:Body>
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetLastContractExpirationDateRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="4ba5b4fb-0f4a-45f9-aad6-126fd57573cf" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentByKey" name="GetRcaCompensationDocumentByKey" bindingOperationName="GetRcaCompensationDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
@@ -357,7 +2570,13 @@
       </rca:GetRcaCompensationDocumentByKey>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaCompensationDocumentByKeyRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="0b66dec9-8e97-4459-b806-1b9fea910138" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaCompensationDocumentsList" name="GetRcaCompensationDocumentsList" bindingOperationName="GetRcaCompensationDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
@@ -384,7 +2603,7 @@
     </con:operation>
     <con:operation id="7375361b-3552-428a-a609-936d4c95504a" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentByKey" name="GetRcaDocumentByKey" bindingOperationName="GetRcaDocumentByKey" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="f24971bc-7598-4b42-8098-df8a418befc7" name="Request 1">
+      <con:call id="f24971bc-7598-4b42-8098-df8a418befc7" name="GetRcaDocByKeyReq 1">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
         </con:settings>
@@ -394,8 +2613,8 @@
    <soap:Header/>\r
    <soap:Body>\r
       <rca:GetRcaDocumentByKey>\r
-         <rca:SecurityToken>0e2e241d-5ad3-4fbd-aab5-1d4fed5907d5</rca:SecurityToken>
-         <rca:rcaDocumentId>8767341</rca:rcaDocumentId>
+         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>
+         <rca:rcaDocumentId>8767606</rca:rcaDocumentId>
       </rca:GetRcaDocumentByKey>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
@@ -410,30 +2629,40 @@
     </con:operation>
     <con:operation id="5c68fa29-97dd-4d09-b825-00d3bb05ac01" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentKeysList" name="GetRcaDocumentKeysList" bindingOperationName="GetRcaDocumentKeysList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="10923f49-13c5-492c-8fdd-043cd78e160c" name="Request 1">
-        <con:settings/>
+      <con:call id="10923f49-13c5-492c-8fdd-043cd78e160c" name="GetRcaDocKeysListReq 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
    <soap:Header/>\r
    <soap:Body>\r
       <rca:GetRcaDocumentKeysList>\r
-         <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
-         <!--type: dateTime-->\r
-         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
-         <!--type: dateTime-->\r
-         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+         <!--type: guid-->
+         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>
+         <!--type: dateTime-->
+         <rca:StartDate>2024-10-20T16:44:07</rca:StartDate>
+         <!--type: dateTime-->
+         <rca:EndDate>2024-11-01T18:15:04</rca:EndDate>
       </rca:GetRcaDocumentKeysList>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaDocumentKeysListRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="a5e72228-d395-49c3-9cd4-b30084c150b8" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/GetRcaDocumentsList" name="GetRcaDocumentsList" bindingOperationName="GetRcaDocumentsList" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="179fa577-4a38-4877-8d47-2cfffe61204c" name="Request 1">
-        <con:settings/>
+      <con:call id="179fa577-4a38-4877-8d47-2cfffe61204c" name="GetRcaDocListRequest 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -441,15 +2670,21 @@
    <soap:Body>\r
       <rca:GetRcaDocumentsList>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>\r
          <!--type: dateTime-->\r
-         <rca:StartDate>2013-11-23T16:44:07</rca:StartDate>\r
+         <rca:StartDate>2024-10-20T16:44:07</rca:StartDate>\r
          <!--type: dateTime-->\r
-         <rca:EndDate>2014-06-09T18:15:04+03:00</rca:EndDate>\r
+         <rca:EndDate>2024-11-01T18:15:04</rca:EndDate>\r
       </rca:GetRcaDocumentsList>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/GetRcaDocumentsListRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="c7c9f242-4529-44f8-a376-f26c13db8752" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardCompensation" name="SaveGreenCardCompensation" bindingOperationName="SaveGreenCardCompensation" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
@@ -605,8 +2840,10 @@
     </con:operation>
     <con:operation id="3303e7b1-75be-4615-8cb8-2eb3fdef017e" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveGreenCardDocument" name="SaveGreenCardDocument" bindingOperationName="SaveGreenCardDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="62c5014f-b9f8-465b-a778-e8301cad9cb8" name="Request 1">
-        <con:settings/>
+      <con:call id="62c5014f-b9f8-465b-a778-e8301cad9cb8" name="SaveGreenCardDocRequest 1">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
         <con:encoding>UTF-8</con:encoding>
         <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
         <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
@@ -614,210 +2851,74 @@
    <soap:Body>\r
       <rca:SaveGreenCardDocument>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>gero et</rca:SecurityToken>\r
+         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>\r
          
          <rca:request>\r
+            <rca:Employee>
+               <!-- Sveta -->
+               <rca:IDNP>0971710032310</rca:IDNP>
+            </rca:Employee>
+     
+            <rca:Company>
+               <!-- Astera-->
+               <rca:IDNO>1006600032750</rca:IDNO>
+            </rca:Company>
+    
+            <rca:Broker>
+               <rca:IDNO>1013600029529</rca:IDNO>
+            </rca:Broker>
             
-            <rca:Employee>\r
-               
-               <!--type: string-->\r
-               <rca:IDNP>sonoras imperio</rca:IDNP>\r
-            </rca:Employee>\r
+            <rca:InsuredPhysicalPerson>
+               <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
+               <rca:LastName>VARSILOVSCHI</rca:LastName>
+               <rca:FirstName>IULIAN</rca:FirstName>
+               <rca:BirthDate>1986-08-12</rca:BirthDate>
+               <rca:Address>
+                  <rca:RegionName>Mun. Chisinau</rca:RegionName>
+                  <rca:Locality>Chisinau</rca:Locality>
+               </rca:Address>
+               <rca:IsFromTransnistria>false</rca:IsFromTransnistria>
+               <rca:PersonIsExternal>false</rca:PersonIsExternal>
+            </rca:InsuredPhysicalPerson>
             
-            <rca:Company>\r
-               
-               <!--type: string-->\r
-               <rca:IDNO>quae divum incedo</rca:IDNO>\r
-            </rca:Company>\r
+            <rca:InsuredVehicle>
+               <rca:MarkName>Opel</rca:MarkName>
+               <rca:Model>Astra</rca:Model>
+               <rca:ProductionYear>2010</rca:ProductionYear>
+               <rca:RegistrationNumber>JYL937</rca:RegistrationNumber>
+               <rca:RegistrationCertificateNumber>167105645</rca:RegistrationCertificateNumber>
+               <rca:CilinderVolume>1248</rca:CilinderVolume>
+               <rca:TotalWeight>1393</rca:TotalWeight>
+               <rca:EnginePower>89</rca:EnginePower>
+               <rca:Seats>5</rca:Seats>
+               <rca:VinCode>W0L0AHL35B5012722</rca:VinCode>
+               <rca:IDNV>3016071008967</rca:IDNV>
+               <rca:EngineNr>Z13DTH3730689</rca:EngineNr>
+               <rca:OwnerPersonalCode>2002003108639</rca:OwnerPersonalCode>
+            </rca:InsuredVehicle>
             
-            <rca:Broker>\r
-               
-               <!--type: string-->\r
-               <rca:IDNO>verrantque per auras</rca:IDNO>\r
-            </rca:Broker>\r
-            
-            <rca:InsuredPhysicalPerson>\r
-               
-               <!--type: string-->\r
-               <rca:IdentificationCode>per auras</rca:IdentificationCode>\r
-               
-               <!--type: string-->\r
-               <rca:LastName>circum claustra</rca:LastName>\r
-               
-               <!--type: string-->\r
-               <rca:FirstName>nimborum in</rca:FirstName>\r
-               
-               <!--type: string-->\r
-               <rca:MiddleName>foedere certo</rca:MiddleName>\r
-               <!--type: dateTime-->\r
-               <rca:BirthDate>2002-06-24T18:46:32+03:00</rca:BirthDate>\r
-               
-               <!--type: string-->\r
-               <rca:Phone>turbine corripuit scopuloque</rca:Phone>\r
-               
-               <rca:Address>\r
-                  
-                  <!--type: string-->\r
-                  <rca:RegionName>flammato secum dea</rca:RegionName>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Locality>profundum quippe ferant</rca:Locality>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Street>nubibus ignem disiecitque</rca:Street>\r
-                  
-                  <!--type: string-->\r
-                  <rca:House>ac vinclis et</rca:House>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Block>rapidum iaculata e</rca:Block>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Flat>caelumque profundum</rca:Flat>\r
-               </rca:Address>\r
-               <!--type: boolean-->\r
-               <rca:IsFromTransnistria>true</rca:IsFromTransnistria>\r
-               <!--type: boolean-->\r
-               <rca:PersonIsExternal>true</rca:PersonIsExternal>\r
-            </rca:InsuredPhysicalPerson>\r
-            
-            <rca:InsuredJuridicalPerson>\r
-               
-               <!--type: string-->\r
-               <rca:IdentificationCode>coniunx una</rca:IdentificationCode>\r
-               
-               <!--type: string-->\r
-               <rca:Name>arce sceptra</rca:Name>\r
-               
-               <!--type: string-->\r
-               <rca:Phone>circum claustra fremunt</rca:Phone>\r
-               
-               <rca:Address>\r
-                  
-                  <!--type: string-->\r
-                  <rca:RegionName>certo et premere</rca:RegionName>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Locality>et montis</rca:Locality>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Street>feta furentibus</rca:Street>\r
-                  
-                  <!--type: string-->\r
-                  <rca:House>sed pater</rca:House>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Block>talia flammato secum</rca:Block>\r
-                  
-                  <!--type: string-->\r
-                  <rca:Flat>austris aeoliam</rca:Flat>\r
-               </rca:Address>\r
-            </rca:InsuredJuridicalPerson>\r
-            
-            <rca:InsuredVehicle>\r
-               
-               <!--type: string-->\r
-               <rca:MarkName>sciret dare</rca:MarkName>\r
-               
-               <!--type: string-->\r
-               <rca:Model>dare iussus</rca:Model>\r
-               <!--type: int-->\r
-               <rca:ProductionYear>3</rca:ProductionYear>\r
-               
-               <!--type: string-->\r
-               <rca:RegistrationNumber>bella gero</rca:RegistrationNumber>\r
-               
-               <!--type: string-->\r
-               <rca:RegistrationCertificateNumber>dedit qui foedere</rca:RegistrationCertificateNumber>\r
-               <!--type: int-->\r
-               <rca:CilinderVolume>3</rca:CilinderVolume>\r
-               <!--type: int-->\r
-               <rca:TotalWeight>3</rca:TotalWeight>\r
-               <!--type: int-->\r
-               <rca:EnginePower>3</rca:EnginePower>\r
-               <!--type: int-->\r
-               <rca:Seats>3</rca:Seats>\r
-               
-               <!--type: string-->\r
-               <rca:VinCode>magno cum</rca:VinCode>\r
-               
-               <!--type: string-->\r
-               <rca:IDNV>ac terras</rca:IDNV>\r
-               
-               <!--type: string-->\r
-               <rca:EngineNr>regemque dedit</rca:EngineNr>\r
-               
-               <!--type: string-->\r
-               <rca:OwnerPersonalCode>infixit acuto</rca:OwnerPersonalCode>\r
-            </rca:InsuredVehicle>\r
-            
-            <rca:InsuredTrailer>\r
-               
-               <!--type: string-->\r
-               <rca:MarkName>tenens mollitque animos</rca:MarkName>\r
-               
-               <!--type: string-->\r
-               <rca:Model>montis insuper</rca:Model>\r
-               <!--type: int-->\r
-               <rca:ProductionYear>3</rca:ProductionYear>\r
-               
-               <!--type: string-->\r
-               <rca:RegistrationNumber>habenas ipsa</rca:RegistrationNumber>\r
-               
-               <!--type: string-->\r
-               <rca:RegistrationCertificateNumber>mollitque animos</rca:RegistrationCertificateNumber>\r
-               <!--type: int-->\r
-               <rca:CilinderVolume>3</rca:CilinderVolume>\r
-               <!--type: int-->\r
-               <rca:TotalWeight>3</rca:TotalWeight>\r
-               <!--type: int-->\r
-               <rca:EnginePower>3</rca:EnginePower>\r
-               <!--type: int-->\r
-               <rca:Seats>3</rca:Seats>\r
-               
-               <!--type: string-->\r
-               <rca:VinCode>iovisque et</rca:VinCode>\r
-               
-               <!--type: string-->\r
-               <rca:IDNV>soror et coniunx</rca:IDNV>\r
-               
-               <!--type: string-->\r
-               <rca:EngineNr>iunonis adorat</rca:EngineNr>\r
-               
-               <!--type: string-->\r
-               <rca:OwnerPersonalCode>adorat praeterea</rca:OwnerPersonalCode>\r
-            </rca:InsuredTrailer>\r
-            <!--type: dateTime-->\r
-            <rca:StartDate>2019-05-04T06:54:29</rca:StartDate>\r
-            <!--type: dateTime-->\r
-            <rca:PaymentDate>2010-04-24T18:59:19+03:00</rca:PaymentDate>\r
-            <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->\r
-            <rca:TermInsurance>m6</rca:TermInsurance>\r
-            <!--type: PaymentModeEnum - enumeration: [Cash,Transfer]-->\r
-            <rca:PaymentMode>Cash</rca:PaymentMode>\r
-            
-            <!--type: string-->\r
-            <rca:FiscalDocumentNumber>insuper altos</rca:FiscalDocumentNumber>\r
-            <!--type: PossessionBaseEnum - enumeration: [Property,Lease,Leasing,PowerOfAttorney]-->\r
-            <rca:PossessionBase>Leasing</rca:PossessionBase>\r
-            
-            <!--type: string-->\r
-            <rca:DocumentPossessionBaseNumber>gero et</rca:DocumentPossessionBaseNumber>\r
-            <!--type: dateTime-->\r
-            <rca:DocumentPossessionBaseDate>2010-01-19T13:43:56</rca:DocumentPossessionBaseDate>\r
-            
-            <!--type: string-->\r
-            <rca:DocumentPossessionBaseOtherTitle>flammato secum</rca:DocumentPossessionBaseOtherTitle>\r
-            
-            <!--type: string-->\r
-            <rca:DocumentPossessionBaseNote>tempestatesque sonoras</rca:DocumentPossessionBaseNote>\r
+
+            <rca:StartDate>2024-10-30T06:54:29</rca:StartDate>
+            <rca:PaymentDate>2024-09-11T18:59:19+03:00</rca:PaymentDate>
+            <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->
+            <rca:TermInsurance>d15</rca:TermInsurance>
+            <!--type: PaymentModeEnum - enumeration: [Cash,Transfer]-->
+            <rca:PaymentMode>Cash</rca:PaymentMode>
+            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
+            <rca:PossessionBase>Property</rca:PossessionBase>
             <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->\r
             <rca:GreenCardZone>Z1</rca:GreenCardZone>\r
          </rca:request>\r
       </rca:SaveGreenCardDocument>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
         <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/SaveGreenCardDocumentRequest"/>
+        <con:wsrmConfig version="1.2"/>
       </con:call>
     </con:operation>
     <con:operation id="cbf2a7fc-8eae-41af-b23d-6950582a756b" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaCompensation" name="SaveRcaCompensation" bindingOperationName="SaveRcaCompensation" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
@@ -961,7 +3062,7 @@
     </con:operation>
     <con:operation id="3f1dfc76-16ef-4874-908e-d843ffdcd122" isOneWay="false" action="http://172.30.255.11:5368/RcaExportService.asmx/SaveRcaDocument" name="SaveRcaDocument" bindingOperationName="SaveRcaDocument" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
       <con:settings/>
-      <con:call id="0919b367-bb18-4ba9-9e97-0ae6018e33cc" name="Request 1">
+      <con:call id="0919b367-bb18-4ba9-9e97-0ae6018e33cc" name="SaveRcaDocRequest 1">
         <con:settings>
           <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
         </con:settings>
