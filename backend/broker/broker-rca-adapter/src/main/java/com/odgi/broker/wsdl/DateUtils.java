@@ -1,5 +1,6 @@
 package com.odgi.broker.wsdl;
 
+import javax.xml.datatype.DatatypeConstants;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.LocalDate;
@@ -39,8 +40,17 @@ public class DateUtils {
   }
 
   public static XMLGregorianCalendar toXMLGregorianCalendar(LocalDate localDate) {
-    ZonedDateTime zonedDateTime = ZonedDateTime.of(localDate, LocalTime.MIDNIGHT, ZoneId.of(EUROPE_CHISINAU_ZONE));
-    return toXMLGregorianCalendar(zonedDateTime);
+    // Create a GregorianCalendar with only the date part
+    return datatypeFactory.newXMLGregorianCalendar(
+      localDate.getYear(),
+      localDate.getMonthValue(),
+      localDate.getDayOfMonth(),
+      0,
+      0,
+      0,
+      0,
+      DatatypeConstants.FIELD_UNDEFINED // No time zone information
+    );
   }
 
   public static XMLGregorianCalendar nowToXMLGregorianCalendar() {

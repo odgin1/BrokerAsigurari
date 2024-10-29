@@ -7,10 +7,12 @@ import java.util.logging.Logger;
 
 public class GreenCardDataService {
 
+  //TODO: Add proper logging
   Logger log = Logger.getLogger(this.getClass().getName());
   private final RcaTokenHolder rcaTokenHolder;
   private final RcaExportServiceSoap rcaServicePort;
 
+  //TODO: Add spring DI
   public GreenCardDataService() {
     this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
   }
@@ -20,6 +22,7 @@ public class GreenCardDataService {
     this.rcaServicePort = rcaServicePort;
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public List<Long> getRcaDocumentDateRangeIds(ZonedDateTime startDate, ZonedDateTime endDate) {
     try {
       GreenCardDocumentKeysListResult rcaDocumentKeysList = rcaServicePort.getGreenCardDocumentKeysList(
@@ -44,6 +47,7 @@ public class GreenCardDataService {
     }
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public GreenCardDocument getGreenCardDocumentById(long id) {
     try {
       GreenCardDocumentByKeyResult response = rcaServicePort.getGreenCardDocumentByKey(rcaTokenHolder.getToken(), id);
@@ -60,20 +64,26 @@ public class GreenCardDataService {
   }
 
   public GreenCardDocument saveGreenCardDocument(GreenCardDocumentModel greenCardDocumentModel) {
+    ApiResponseOfGreenCardDocument response;
     try {
-      var response = rcaServicePort.saveGreenCardDocument(rcaTokenHolder.getToken(), greenCardDocumentModel);
-      if (!response.isSuccess()) {
-        ArrayOfString errorMessage = response.getErrors();
-        log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", errorMessage));
-        throw new RcaDataException("Failed to query saveGreenCardDocument");
-      }
-      return response.getResponse();
+      response = rcaServicePort.saveGreenCardDocument(rcaTokenHolder.getToken(), greenCardDocumentModel);
     } catch (Exception e) {
       log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", e));
       throw new RcaDataException("Failed to query saveGreenCardDocument", e);
     }
+    if (!response.isSuccess()) {
+      ArrayOfString errorMessage = response.getErrors();
+      if (errorMessage != null) {
+        log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", errorMessage.getString()));
+        throw RcaDataException.of("Failed to query saveGreenCardDocument", errorMessage.getString());
+      } else {
+        throw new RcaDataException("Failed to query saveGreenCardDocument");
+      }
+    }
+    return response.getResponse();
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public byte[] getDocumentContent(long id, ContractType contractType, DocumentType documentType) {
     try {
       GetFileRequest request = new GetFileRequest();

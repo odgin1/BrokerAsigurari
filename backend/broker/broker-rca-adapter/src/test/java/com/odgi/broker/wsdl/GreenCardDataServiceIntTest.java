@@ -1,8 +1,6 @@
 package com.odgi.broker.wsdl;
 
-import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
-import jakarta.xml.bind.Marshaller;
 import md.rcaapi.generated.AddressModel;
 import md.rcaapi.generated.CompanyModel;
 import md.rcaapi.generated.EmployeeInput;
@@ -17,10 +15,12 @@ import md.rcaapi.generated.VehicleModel;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.time.Month;
 
+@Disabled
 public class GreenCardDataServiceIntTest {
 
   public static RcaTokenHandler rcaTokenHandler = RcaTokenHandler.getInstance();
@@ -32,6 +32,7 @@ public class GreenCardDataServiceIntTest {
 
   @BeforeAll
   public static void setUpBeforeAll() {
+    rcaTokenHandler.startRenewal();
     rcaTokenHandler.startTokenManagement();
   }
 
@@ -43,63 +44,66 @@ public class GreenCardDataServiceIntTest {
 
   @Test
   public void saveGreenCardDocumentTest() throws JAXBException {
-    EmployeeInput employeeInput = new EmployeeInput();
-    employeeInput.setIDNP("0971710032310");
+    try {
+      EmployeeInput employeeInput = new EmployeeInput();
+      employeeInput.setIDNP("0971710032310");
 
-    CompanyModel insuranceCompany = new CompanyModel();
-    insuranceCompany.setIDNO("1006600032750");
+      CompanyModel insuranceCompany = new CompanyModel();
+      insuranceCompany.setIDNO("1006600032750");
 
-    CompanyModel broker = new CompanyModel();
-    broker.setIDNO("1013600029529");
+      CompanyModel broker = new CompanyModel();
+      broker.setIDNO("1013600029529");
 
-    PhysicalPersonModel physicalPerson = new PhysicalPersonModel();
-    physicalPerson.setIdentificationCode("2002003108639");
-    physicalPerson.setFirstName("IULIAN");
-    physicalPerson.setLastName("VARSILOVSCHI");
-    physicalPerson.setBirthDate(DateUtils.toXMLGregorianCalendar(LocalDate.of(2024, Month.AUGUST, 12)));
-    AddressModel address = new AddressModel();
-    address.setRegionName("Mun. Chisinau");
-    address.setLocality("Chisinau");
-    physicalPerson.setAddress(address);
-    physicalPerson.setIsFromTransnistria(false);
-    physicalPerson.setPersonIsExternal(false);
+      PhysicalPersonModel physicalPerson = new PhysicalPersonModel();
+      physicalPerson.setIdentificationCode("2002003108639");
+      physicalPerson.setFirstName("IULIAN");
+      physicalPerson.setLastName("VARSILOVSCHI");
+      physicalPerson.setBirthDate(DateUtils.toXMLGregorianCalendar(LocalDate.of(1986, Month.AUGUST, 12)));
+      AddressModel address = new AddressModel();
+      address.setRegionName("Mun. Chisinau");
+      address.setLocality("Chisinau");
+      physicalPerson.setAddress(address);
+      physicalPerson.setIsFromTransnistria(false);
+      physicalPerson.setPersonIsExternal(false);
 
-    VehicleModel vehicle = new VehicleModel();
-    vehicle.setMarkName("Opel");
-    vehicle.setModel("Astra");
-    vehicle.setProductionYear(2010);
-    vehicle.setRegistrationNumber("JYL937");
-    vehicle.setRegistrationCertificateNumber("167105645");
-    vehicle.setCilinderVolume(1248);
-    vehicle.setTotalWeight(1393);
-    vehicle.setEnginePower(89);
-    vehicle.setSeats(5);
-    vehicle.setVinCode("W0L0AHL35B5012722");
-    vehicle.setIDNV("3016071008967");
-    vehicle.setEngineNr("Z13DTH3730689");
-    vehicle.setOwnerPersonalCode("2002003108639");
+      VehicleModel vehicle = new VehicleModel();
+      vehicle.setMarkName("Opel");
+      vehicle.setModel("Astra");
+      vehicle.setProductionYear(2010);
+      vehicle.setRegistrationNumber("JYL937");
+      vehicle.setRegistrationCertificateNumber("167105645");
+      vehicle.setCilinderVolume(1248);
+      vehicle.setTotalWeight(1393);
+      vehicle.setEnginePower(89);
+      vehicle.setSeats(5);
+      vehicle.setVinCode("W0L0AHL35B5012722");
+      vehicle.setIDNV("3016071008967");
+      vehicle.setEngineNr("Z13DTH3730689");
+      vehicle.setOwnerPersonalCode("2002003108639");
 
-    GreenCardDocumentModel greenCardDocumentModel = new GreenCardDocumentModel();
-    greenCardDocumentModel.setEmployee(employeeInput);
-    greenCardDocumentModel.setCompany(insuranceCompany);
-    greenCardDocumentModel.setBroker(broker);
-    greenCardDocumentModel.setInsuredPhysicalPerson(physicalPerson);
-    greenCardDocumentModel.setInsuredVehicle(vehicle);
-    greenCardDocumentModel.setStartDate(DateUtils.nowToXMLGregorianCalendar());
-    greenCardDocumentModel.setPaymentDate(DateUtils.nowToXMLGregorianCalendar());
-    greenCardDocumentModel.setTermInsurance(TermInsuranceEnum.D_15);
-    greenCardDocumentModel.setPaymentMode(PaymentModeEnum.CASH);
-    greenCardDocumentModel.setFiscalDocumentNumber("0014");
-    greenCardDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
-    greenCardDocumentModel.setGreenCardZone(GreenCardZoneEnum.Z_3);
+      GreenCardDocumentModel greenCardDocumentModel = new GreenCardDocumentModel();
+      greenCardDocumentModel.setEmployee(employeeInput);
+      greenCardDocumentModel.setCompany(insuranceCompany);
+      greenCardDocumentModel.setBroker(broker);
+      greenCardDocumentModel.setInsuredPhysicalPerson(physicalPerson);
+      greenCardDocumentModel.setInsuredVehicle(vehicle);
+      greenCardDocumentModel.setStartDate(DateUtils.nowToXMLGregorianCalendar());
+      greenCardDocumentModel.setPaymentDate(DateUtils.nowToXMLGregorianCalendar());
+      greenCardDocumentModel.setTermInsurance(TermInsuranceEnum.D_15);
+      greenCardDocumentModel.setPaymentMode(PaymentModeEnum.CASH);
+      greenCardDocumentModel.setFiscalDocumentNumber("0014");
+      greenCardDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
+      greenCardDocumentModel.setGreenCardZone(GreenCardZoneEnum.Z_3);
 
-    GreenCardDocument greenCardDocument = greenCardDataService.saveGreenCardDocument(greenCardDocumentModel);
-    Assertions.assertNotNull(greenCardDocument);
-    Assertions.assertTrue(greenCardDocument.getId() > 0);
+      GreenCardDocument greenCardDocument = greenCardDataService.saveGreenCardDocument(greenCardDocumentModel);
+      Assertions.assertNotNull(greenCardDocument);
+      Assertions.assertTrue(greenCardDocument.getId() > 0);
 
-    JAXBContext context = JAXBContext.newInstance(GreenCardDocumentModel.class);
-    Marshaller marshaller = context.createMarshaller();
-    marshaller.marshal(greenCardDocument, System.out);
-
+//      JAXBContext context = JAXBContext.newInstance(SaveGreenCardDocumentResponse.class, ApiResponseOfGreenCardDocument.class, GreenCardDocument.class);
+//      Marshaller marshaller = context.createMarshaller();
+//      marshaller.marshal(greenCardDocument, System.out);
+    } finally {
+      tearDownAfterAll();
+    }
   }
 }

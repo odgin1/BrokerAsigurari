@@ -16,10 +16,12 @@ import java.util.logging.Logger;
 
 public class RcaDataService {
 
+  //TODO: Add proper logging
   Logger log = Logger.getLogger(this.getClass().getName());
   private final RcaTokenHolder rcaTokenHolder;
   private final RcaExportServiceSoap rcaServicePort;
 
+  //TODO: Add spring DI
   public RcaDataService() {
     this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
   }
@@ -29,6 +31,7 @@ public class RcaDataService {
     this.rcaServicePort = rcaServicePort;
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public List<Long> getRcaDocumentDateRangeIds(ZonedDateTime startDate, ZonedDateTime endDate) {
     try {
       RcaDocumentKeysListResult response = rcaServicePort.getRcaDocumentKeysList(
@@ -53,6 +56,7 @@ public class RcaDataService {
     }
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public RcaDocument getRcaDocumentById(long id) {
     try {
       var response = rcaServicePort.getRcaDocumentByKey(rcaTokenHolder.getToken(), id);
@@ -68,6 +72,7 @@ public class RcaDataService {
     }
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public RcaDocument saveRcaDocument(RcaDocumentModel rcaDocumentModel) {
     try {
       var response = rcaServicePort.saveRcaDocument(rcaTokenHolder.getToken(), rcaDocumentModel);
@@ -83,6 +88,7 @@ public class RcaDataService {
     }
   }
 
+  //TODO: refactor as saveGreenCardDocument()
   public byte[] getDocumentContent(long id, ContractType contractType, DocumentType documentType) {
     try {
       GetFileRequest request = new GetFileRequest();

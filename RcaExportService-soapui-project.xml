@@ -2851,7 +2851,7 @@
    <soap:Body>\r
       <rca:SaveGreenCardDocument>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>\r
+         <rca:SecurityToken>ad7ba830-4b42-4c69-859e-c781c5940ae7</rca:SecurityToken>\r
          
          <rca:request>\r
             <rca:Employee>
@@ -2872,7 +2872,7 @@
                <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
                <rca:LastName>VARSILOVSCHI</rca:LastName>
                <rca:FirstName>IULIAN</rca:FirstName>
-               <rca:BirthDate>1986-08-12</rca:BirthDate>
+               <rca:BirthDate>1986-08-12T00:00:00.000</rca:BirthDate>
                <rca:Address>
                   <rca:RegionName>Mun. Chisinau</rca:RegionName>
                   <rca:Locality>Chisinau</rca:Locality>
