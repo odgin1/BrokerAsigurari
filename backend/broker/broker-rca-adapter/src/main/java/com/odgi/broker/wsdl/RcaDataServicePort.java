@@ -1,5 +1,7 @@
 package com.odgi.broker.wsdl;
 
+import com.odgi.broker.services.RcaDataService;
+import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
 import md.rcaapi.generated.ContractType;
@@ -14,7 +16,7 @@ import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.logging.Logger;
 
-public class RcaDataService {
+public class RcaDataServicePort implements RcaDataService {
 
   //TODO: Add proper logging
   Logger log = Logger.getLogger(this.getClass().getName());
@@ -22,11 +24,11 @@ public class RcaDataService {
   private final RcaExportServiceSoap rcaServicePort;
 
   //TODO: Add spring DI
-  public RcaDataService() {
+  public RcaDataServicePort() {
     this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
   }
 
-  public RcaDataService(RcaTokenHolder rcaTokenHolder, RcaExportServiceSoap rcaServicePort) {
+  public RcaDataServicePort(RcaTokenHolder rcaTokenHolder, RcaExportServiceSoap rcaServicePort) {
     this.rcaTokenHolder = rcaTokenHolder;
     this.rcaServicePort = rcaServicePort;
   }
@@ -134,5 +136,16 @@ public class RcaDataService {
 
   private static boolean validate(String errorMessage) {
     return errorMessage == null || !errorMessage.equals(RcaTokenHandler.NOT_AUTHORIZED_FOR_IP_ERROR_MESSAGE);
+  }
+
+  @Override
+  public RcaInsuranceModel createRCAInsurance(RcaInsuranceModel rcaInsuranceModel) {
+    RcaDocumentModel rcaDocumentModel = new RcaDocumentModel();
+    RcaDocument rcaDocument = saveRcaDocument(rcaDocumentModel);
+    return RcaDataServicePort.from(rcaDocument);
+  }
+
+  private static RcaInsuranceModel from(RcaDocument rcaDocument) {
+    return null;
   }
 }

@@ -1,6 +1,6 @@
 package com.odgi.broker.api;
 
-import com.odgi.broker.api.dto.Persons;
+import com.odgi.broker.api.model.Persons;
 import com.odgi.broker.services.PersonService;
 import com.odgi.broker.services.model.Person;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/persons")
+@RequestMapping("/api/v1/persons")
 public class PersonController {
 
   private final PersonService personService;

@@ -1,4 +1,4 @@
-package com.odgi.broker.api.dto;
+package com.odgi.broker.api.model;
 
 import com.odgi.broker.services.model.Person;
 import java.io.Serializable;
