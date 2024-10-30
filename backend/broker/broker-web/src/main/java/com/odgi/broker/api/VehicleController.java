@@ -1,6 +1,6 @@
 package com.odgi.broker.api;
 
-import com.odgi.broker.services.model.Vehicle;
+import com.odgi.broker.services.model.VehicleModel;
 import com.odgi.broker.services.VehicleService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,6 +9,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -23,26 +24,22 @@ public class VehicleController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Vehicle> getVehicleById(@PathVariable UUID id) {
-    Vehicle vehicle = vehicleService.getVehicleById(id);
-    if (vehicle != null) {
-      return new ResponseEntity<>(vehicle, HttpStatus.OK);
-    } else {
-      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-    }
+  public ResponseEntity<VehicleModel> getVehicleById(@PathVariable UUID id) {
+    Optional<VehicleModel> vehicleModel = vehicleService.getVehicleById(id);
+    return ResponseEntity.of(vehicleModel);
   }
 
   @PostMapping
-  public ResponseEntity<Vehicle> createVehicle(@Validated @RequestBody Vehicle vehicle) {
-    Vehicle createdVehicle = vehicleService.createVehicle(vehicle);
-    return new ResponseEntity<>(createdVehicle, HttpStatus.CREATED);
+  public ResponseEntity<VehicleModel> createVehicle(@Validated @RequestBody VehicleModel vehicleModel) {
+    VehicleModel createdVehicleModel = vehicleService.createVehicle(vehicleModel);
+    return new ResponseEntity<>(createdVehicleModel, HttpStatus.CREATED);
   }
 
-  @PutMapping("/{id}")
-  public ResponseEntity<Vehicle> updateVehicle(@PathVariable UUID id, @Validated @RequestBody Vehicle vehicle) {
-    Vehicle updatedVehicle = vehicleService.updateVehicle(id, vehicle);
-    if (updatedVehicle != null) {
-      return new ResponseEntity<>(updatedVehicle, HttpStatus.OK);
+  @PutMapping
+  public ResponseEntity<VehicleModel> updateVehicle(@Validated @RequestBody VehicleModel vehicleModel) {
+    VehicleModel updatedVehicleModel = vehicleService.updateVehicle(vehicleModel);
+    if (updatedVehicleModel != null) {
+      return new ResponseEntity<>(updatedVehicleModel, HttpStatus.OK);
     } else {
       return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
@@ -55,8 +52,8 @@ public class VehicleController {
   }
 
   @GetMapping
-  public ResponseEntity<List<Vehicle>> getAllVehicles() {
-    List<Vehicle> vehicles = vehicleService.getAllVehicles();
-    return new ResponseEntity<>(vehicles, HttpStatus.OK);
+  public ResponseEntity<List<VehicleModel>> getAllVehicles() {
+    List<VehicleModel> vehicleModels = vehicleService.getAllVehicles();
+    return new ResponseEntity<>(vehicleModels, HttpStatus.OK);
   }
 }

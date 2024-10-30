@@ -2,15 +2,16 @@ package com.odgi.broker.dao;
 
 import com.odgi.broker.dao.dto.VehicleDto;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface VehicleRepository {
 
-  VehicleDto getVehicleById(UUID id);
+  Optional<VehicleDto> getVehicleById(UUID id);
 
   VehicleDto createVehicle(VehicleDto vehicle);
 
-  VehicleDto updateVehicle(UUID id, VehicleDto vehicle);
+  VehicleDto updateVehicle(VehicleDto vehicle);
 
   void deleteVehicle(UUID id);
 

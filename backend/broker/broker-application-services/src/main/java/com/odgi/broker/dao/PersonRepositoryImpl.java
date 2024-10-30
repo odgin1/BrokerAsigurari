@@ -6,6 +6,7 @@ import com.odgi.broker.datasource.DataSourceFactory;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import javax.sql.DataSource;
@@ -23,7 +24,7 @@ public class PersonRepositoryImpl implements PersonRepository {
   }
 
   @Override
-  public PersonDto getPersonById(UUID id) {
+  public Optional<PersonDto> getPersonById(UUID id) {
     String sql = "SELECT id, name, surname, civil_number, birth_date FROM person WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -31,15 +32,15 @@ public class PersonRepositoryImpl implements PersonRepository {
 
       try (ResultSet rs = pstmt.executeQuery()) {
         if (rs.next()) {
-          return new PersonDto(UUID.fromString(rs.getString("id")), rs.getString("name"), rs.getString("surname"),
-            rs.getString("civil_number"), rs.getDate("birth_date").toLocalDate());
+          return Optional.of(new PersonDto(UUID.fromString(rs.getString("id")), rs.getString("firstName"), rs.getString("lastName"),
+            rs.getString("civil_number"), rs.getDate("birth_date").toLocalDate()));
         }
       }
     } catch (SQLException e) {
       e.printStackTrace();
-      // Log the exception, rethrow it, or handle it as needed
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
-    return null;
+    return Optional.empty();
   }
 
   @Override
@@ -57,13 +58,13 @@ public class PersonRepositoryImpl implements PersonRepository {
       return person;
     } catch (SQLException e) {
       e.printStackTrace();
-      // Log the exception, rethrow it, or handle it as needed
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
     return null;
   }
 
   @Override
-  public PersonDto updatePerson(UUID id, PersonDto person) {
+  public PersonDto updatePerson(PersonDto person) {
     String sql = "UPDATE person SET name = ?, surname = ?, civil_number = ?, birth_date = ? WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -71,13 +72,13 @@ public class PersonRepositoryImpl implements PersonRepository {
       pstmt.setString(2, person.surname());
       pstmt.setString(3, person.civilNumber());
       pstmt.setDate(4, Date.valueOf(person.birthDate()));
-      pstmt.setString(5, id.toString());
+      pstmt.setString(5, person.id().toString());
 
       pstmt.executeUpdate();
       return person;
     } catch (SQLException e) {
       e.printStackTrace();
-      // Log the exception, rethrow it, or handle it as needed
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
     return null;
   }
@@ -92,7 +93,7 @@ public class PersonRepositoryImpl implements PersonRepository {
       pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
-      // Log the exception, rethrow it, or handle it as needed
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
   }
 
@@ -107,14 +108,15 @@ public class PersonRepositoryImpl implements PersonRepository {
       while (rs.next()) {
         PersonDto person = new PersonDto(
           UUID.fromString(rs.getString("id")),
-          rs.getString("name"),
-          rs.getString("surname"),
+          rs.getString("firstName"),
+          rs.getString("lastName"),
           rs.getString("civic_number"),
           rs.getDate("birth_date").toLocalDate()
         );
         persons.add(person);
       }
     } catch (SQLException e) {
+      //TODO
       e.printStackTrace();
     }
     return persons;

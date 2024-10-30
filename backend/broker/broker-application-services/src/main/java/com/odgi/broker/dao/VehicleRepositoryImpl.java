@@ -8,6 +8,7 @@ import java.sql.*;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class VehicleRepositoryImpl implements VehicleRepository {
@@ -23,7 +24,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
   }
 
   @Override
-  public VehicleDto getVehicleById(UUID id) {
+  public Optional<VehicleDto> getVehicleById(UUID id) {
     String sql = "SELECT id, registration_certificate_nr, registration_nr, brand, model, manufacture_year, plate_nr, vin_code FROM vehicle WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -31,14 +32,16 @@ public class VehicleRepositoryImpl implements VehicleRepository {
 
       ResultSet rs = pstmt.executeQuery();
       if (rs.next()) {
-        return new VehicleDto(UUID.fromString(rs.getString("id")), rs.getString("registration_certificate_nr"),
+        VehicleDto vehicleDto = new VehicleDto(UUID.fromString(rs.getString("id")), rs.getString("registration_certificate_nr"),
           rs.getString("registration_nr"), rs.getString("brand"), rs.getString("model"), Year.of(rs.getInt("manufacture_year")),
           rs.getString("plate_nr"), rs.getString("vin_code"));
+        return Optional.of(vehicleDto);
       }
     } catch (SQLException e) {
       e.printStackTrace();
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
-    return null;
+    return Optional.empty();
   }
 
   @Override
@@ -59,12 +62,13 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       return vehicle;
     } catch (SQLException e) {
       e.printStackTrace();
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
     return null;
   }
 
   @Override
-  public VehicleDto updateVehicle(UUID id, VehicleDto vehicle) {
+  public VehicleDto updateVehicle(VehicleDto vehicle) {
     String sql = "UPDATE vehicle SET registration_certificate_nr = ?, registration_nr = ?, brand = ?, model = ?, manufacture_year = ?, plate_nr = ?, vin_code = ? WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -75,12 +79,13 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       pstmt.setInt(5, vehicle.manufactureYear() != null ? vehicle.manufactureYear().getValue() : null);
       pstmt.setString(6, vehicle.plateNr());
       pstmt.setString(7, vehicle.vinCode());
-      pstmt.setString(8, id.toString());
+      pstmt.setString(8, vehicle.id().toString());
 
       pstmt.executeUpdate();
       return vehicle;
     } catch (SQLException e) {
       e.printStackTrace();
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
     return null;
   }
@@ -112,6 +117,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       }
     } catch (SQLException e) {
       e.printStackTrace();
+      //TODO Log the exception, rethrow it, or handle it as needed
     }
     return vehicles;
   }

@@ -2,7 +2,7 @@ package com.odgi.broker.api;
 
 import com.odgi.broker.api.model.Persons;
 import com.odgi.broker.services.PersonService;
-import com.odgi.broker.services.model.Person;
+import com.odgi.broker.services.model.PhysicalPersonModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,26 +24,21 @@ public class PersonController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Person> getPersonById(@PathVariable UUID id) {
-    Person person = personService.getPersonById(id);
-    if (person != null) {
-      return new ResponseEntity<>(person, HttpStatus.OK);
-    } else {
-      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-    }
+  public ResponseEntity<PhysicalPersonModel> getPersonById(@PathVariable UUID id) {
+    return ResponseEntity.of(personService.getPersonById(id));
   }
 
   @PostMapping
-  public ResponseEntity<Person> createPerson(@Validated @RequestBody Person person) {
-    Person createdPerson = personService.createPerson(person);
-    return new ResponseEntity<>(createdPerson, HttpStatus.CREATED);
+  public ResponseEntity<PhysicalPersonModel> createPerson(@Validated @RequestBody PhysicalPersonModel physicalPersonModel) {
+    PhysicalPersonModel createdPhysicalPersonModel = personService.createPerson(physicalPersonModel);
+    return new ResponseEntity<>(createdPhysicalPersonModel, HttpStatus.CREATED);
   }
 
-  @PutMapping("/{id}")
-  public ResponseEntity<Person> updatePerson(@PathVariable UUID id, @Validated @RequestBody Person person) {
-    Person updatedPerson = personService.updatePerson(id, person);
-    if (updatedPerson != null) {
-      return new ResponseEntity<>(updatedPerson, HttpStatus.OK);
+  @PutMapping
+  public ResponseEntity<PhysicalPersonModel> updatePerson(@Validated @RequestBody PhysicalPersonModel physicalPersonModel) {
+    PhysicalPersonModel updatedPhysicalPersonModel = personService.updatePerson(physicalPersonModel);
+    if (updatedPhysicalPersonModel != null) {
+      return new ResponseEntity<>(updatedPhysicalPersonModel, HttpStatus.OK);
     } else {
       return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
@@ -57,8 +52,8 @@ public class PersonController {
 
   @GetMapping
   public ResponseEntity<Persons> getAllPersons() {
-    List<Person> persons = personService.getAllPersons();
-    return new ResponseEntity<>(new Persons(persons), HttpStatus.OK);
+    List<PhysicalPersonModel> physicalPersonModels = personService.getAllPersons();
+    return new ResponseEntity<>(new Persons(physicalPersonModels), HttpStatus.OK);
   }
 
 }

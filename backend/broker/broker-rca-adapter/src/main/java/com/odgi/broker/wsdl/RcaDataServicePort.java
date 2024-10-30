@@ -4,14 +4,24 @@ import com.odgi.broker.services.RcaDataService;
 import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
+import md.rcaapi.generated.CompanyModel;
 import md.rcaapi.generated.ContractType;
 import md.rcaapi.generated.DocumentType;
+import md.rcaapi.generated.EmployeeInput;
 import md.rcaapi.generated.GetFileRequest;
 import md.rcaapi.generated.GetFileResponseModel;
+import md.rcaapi.generated.JuridicalPersonModel;
+import md.rcaapi.generated.OperatingModeEnum;
+import md.rcaapi.generated.PaymentModeEnum;
+import md.rcaapi.generated.PhysicalPersonModel;
+import md.rcaapi.generated.PossessionBaseEnum;
 import md.rcaapi.generated.RcaDocument;
 import md.rcaapi.generated.RcaDocumentKeysListResult;
 import md.rcaapi.generated.RcaDocumentModel;
 import md.rcaapi.generated.RcaExportServiceSoap;
+import md.rcaapi.generated.TermInsuranceEnum;
+import md.rcaapi.generated.VehicleModel;
+import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.logging.Logger;
@@ -111,19 +121,6 @@ public class RcaDataServicePort implements RcaDataService {
     }
   }
 
-  public void aaa() {
-//    CalculateRCAIPremiumResponseModel rcaCalculationResponse = RcaServiceHolder.getPort().calculateRCAIPremium();
-//    rcaCalculationResponse.getErrorMessage();
-//    rcaCalculationResponse.isIsSuccess();
-//    rcaCalculationResponse.getBonusMalusClass();
-//    rcaCalculationResponse.getPrimeSum();
-//    rcaCalculationResponse.getPersonFirstName();
-//    rcaCalculationResponse.getPersonLastName();
-//    rcaCalculationResponse.getTerritory();
-//    rcaCalculationResponse.getVehicleMark();
-
-  }
-
   private static boolean validate(ArrayOfString arrayOfString) {
     List<String> errors = arrayOfString.getString();
     for (String error : errors) {
@@ -140,7 +137,50 @@ public class RcaDataServicePort implements RcaDataService {
 
   @Override
   public RcaInsuranceModel createRCAInsurance(RcaInsuranceModel rcaInsuranceModel) {
+    EmployeeInput employeeInput = new EmployeeInput();
+    employeeInput.setIDNP(rcaInsuranceModel.employeeModel().idnp().value());
+
+    CompanyModel brokerModel = new CompanyModel();
+    brokerModel.setIDNO(rcaInsuranceModel.brokerModel().idno().value());
+
+    CompanyModel companyModel = new CompanyModel();
+    companyModel.setIDNO(rcaInsuranceModel.companyModel().idno().value());
+
+    PhysicalPersonModel physicalPersonModel = null;
+    JuridicalPersonModel juridicalPersonModel = null;
+    if (rcaInsuranceModel.physicalPersonModel() != null) {
+      physicalPersonModel = new PhysicalPersonModel();
+      physicalPersonModel.setIdentificationCode(rcaInsuranceModel.physicalPersonModel().civilNumber());
+      physicalPersonModel.setFirstName(rcaInsuranceModel.physicalPersonModel().firstName());
+      physicalPersonModel.setLastName(rcaInsuranceModel.physicalPersonModel().lastName());
+      physicalPersonModel.setBirthDate(DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.physicalPersonModel().birthDate()));
+    } else if (rcaInsuranceModel.juridicalPersonModel() != null) {
+      juridicalPersonModel = new JuridicalPersonModel(); //TODO add juridical data
+    }
+
+    VehicleModel vehicleModel = new VehicleModel();
+    vehicleModel.setRegistrationNumber(rcaInsuranceModel.vehicleModel().registrationNr());
+    vehicleModel.setRegistrationCertificateNumber(rcaInsuranceModel.vehicleModel().registrationCertificateNr());
+
+    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.startDate());
+    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.paymentDate());
+
     RcaDocumentModel rcaDocumentModel = new RcaDocumentModel();
+    rcaDocumentModel.setEmployee(employeeInput);
+    rcaDocumentModel.setBroker(brokerModel);
+    rcaDocumentModel.setCompany(companyModel);
+    rcaDocumentModel.setInsuredPhysicalPerson(physicalPersonModel);
+    rcaDocumentModel.setInsuredJuridicalPerson(juridicalPersonModel);
+
+    //TODO add optional InsuredTrailer
+    rcaDocumentModel.setInsuredVehicle(vehicleModel);
+    rcaDocumentModel.setStartDate(startDate);
+    rcaDocumentModel.setPaymentDate(paymentDate);
+    rcaDocumentModel.setTermInsurance(TermInsuranceEnum.M_12);
+    rcaDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
+    rcaDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
+    rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
+
     RcaDocument rcaDocument = saveRcaDocument(rcaDocumentModel);
     return RcaDataServicePort.from(rcaDocument);
   }

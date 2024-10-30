@@ -1,18 +1,19 @@
 package com.odgi.broker.services;
 
-import com.odgi.broker.services.model.Person;
+import com.odgi.broker.services.model.PhysicalPersonModel;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface PersonService {
 
-  Person getPersonById(UUID id);
+  Optional<PhysicalPersonModel> getPersonById(UUID id);
 
-  Person createPerson(Person person);
+  PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel);
 
-  Person updatePerson(UUID id, Person person);
+  PhysicalPersonModel updatePerson(PhysicalPersonModel physicalPersonModel);
 
   void deletePerson(UUID id);
 
-  List<Person> getAllPersons();
+  List<PhysicalPersonModel> getAllPersons();
 }
