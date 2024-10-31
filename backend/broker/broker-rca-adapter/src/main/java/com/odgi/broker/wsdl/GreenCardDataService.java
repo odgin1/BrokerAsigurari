@@ -8,14 +8,15 @@ import java.util.logging.Logger;
 public class GreenCardDataService {
 
   //TODO: Add proper logging
+
   Logger log = Logger.getLogger(this.getClass().getName());
   private final RcaTokenHolder rcaTokenHolder;
   private final RcaExportServiceSoap rcaServicePort;
 
-  //TODO: Add spring DI
-  public GreenCardDataService() {
-    this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
-  }
+//  //TODO: Add spring DI
+//  public GreenCardDataService() {
+//    this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
+//  }
 
   public GreenCardDataService(RcaTokenHolder rcaTokenHolder, RcaExportServiceSoap rcaServicePort) {
     this.rcaTokenHolder = rcaTokenHolder;

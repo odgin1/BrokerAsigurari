@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>com.odgi</groupId>
-        <artifactId>broker</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../pom.xml</relativePath>
-    </parent>
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.odgi</groupId>
+    <artifactId>broker</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
 
-    <artifactId>broker-rca-adapter</artifactId>
-
+  <artifactId>broker-rca-adapter</artifactId>
 
   <dependencies>
     <dependency>
       <groupId>jakarta.xml.ws</groupId>
       <artifactId>jakarta.xml.ws-api</artifactId>
-      <version>4.0.0</version>
     </dependency>
     <dependency>
       <groupId>org.glassfish.jaxb</groupId>
@@ -33,25 +31,25 @@
     <dependency>
       <groupId>org.glassfish.jaxb</groupId>
       <artifactId>jaxb-runtime</artifactId>
-      <version>4.0.5</version>
     </dependency>
     <dependency>
       <groupId>com.sun.xml.ws</groupId>
       <artifactId>jaxws-ri</artifactId>
-      <version>${jaxws.version}</version>
       <type>pom</type>
     </dependency>
+
+    <dependency>
+      <groupId>com.odgi</groupId>
+      <artifactId>broker-application-services</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
-    <dependency>
-      <groupId>com.odgi</groupId>
-      <artifactId>broker-application-services</artifactId>
-      <version>0.0.1-SNAPSHOT</version>
-      <scope>compile</scope>
-    </dependency>
+
   </dependencies>
 
   <build>
@@ -68,9 +66,9 @@
           </execution>
         </executions>
         <configuration>
-<!--          <wsdlFiles>-->
-<!--            <wsdlFile>${project.basedir}/src/main/resources/ws-resources/RcaExportService_28_10_24.wsdl</wsdlFile>-->
-<!--          </wsdlFiles>-->
+          <!--          <wsdlFiles>-->
+          <!--            <wsdlFile>${project.basedir}/src/main/resources/ws-resources/RcaExportService_28_10_24.wsdl</wsdlFile>-->
+          <!--          </wsdlFiles>-->
           <wsdlUrls>
             <wsdlUrl>https://rcaapi-test.bnm.md/RcaExportService.asmx?WSDL</wsdlUrl>
           </wsdlUrls>

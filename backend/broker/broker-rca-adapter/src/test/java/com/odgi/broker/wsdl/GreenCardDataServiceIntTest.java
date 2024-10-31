@@ -23,11 +23,11 @@ import java.time.Month;
 @Disabled
 public class GreenCardDataServiceIntTest {
 
-  public static RcaTokenHandler rcaTokenHandler = RcaTokenHandler.getInstance();
+  public static RcaTokenHandler rcaTokenHandler = new RcaTokenHandler(0, null, null);
   GreenCardDataService greenCardDataService;
 
   public GreenCardDataServiceIntTest() {
-    greenCardDataService = new GreenCardDataService();
+    greenCardDataService = new GreenCardDataService(null, null);
   }
 
   @BeforeAll

@@ -1,23 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.1</version>
-        <relativePath/> <!-- lookup parent from repository -->
-    </parent>
-    <groupId>com.odgi</groupId>
-    <artifactId>broker</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>broker</name>
-    <packaging>pom</packaging>
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.3.1</version>
+    <relativePath/> <!-- lookup parent from repository -->
+  </parent>
+  <groupId>com.odgi</groupId>
+  <artifactId>broker</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>broker</name>
+  <packaging>pom</packaging>
 
-    <modules>
-        <module>broker-web</module>
-        <module>broker-rca-adapter</module>
-        <module>broker-application-services</module>
-    </modules>
+  <properties>
+    <jaxws.version>4.0.2</jaxws.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>jakarta.xml.ws</groupId>
+        <artifactId>jakarta.xml.ws-api</artifactId>
+        <version>4.0.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.glassfish.jaxb</groupId>
+        <artifactId>jaxb-runtime</artifactId>
+        <version>4.0.5</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sun.xml.ws</groupId>
+        <artifactId>jaxws-ri</artifactId>
+        <version>4.0.2</version>
+        <type>pom</type>
+      </dependency>
+      <!-- Other dependencies can also be managed here -->
+    </dependencies>
+  </dependencyManagement>
+
+  <modules>
+    <module>broker-web</module>
+    <module>broker-rca-adapter</module>
+    <module>broker-application-services</module>
+  </modules>
 
 </project>

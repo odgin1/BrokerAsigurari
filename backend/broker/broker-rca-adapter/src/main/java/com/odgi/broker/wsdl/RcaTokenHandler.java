@@ -4,21 +4,20 @@ import jakarta.xml.ws.Holder;
 import md.rcaapi.generated.AuthorizationInfo;
 import md.rcaapi.generated.RcaExportServiceSoap;
 import java.util.Scanner;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class RcaTokenHandler implements RcaTokenHolder{
+public class RcaTokenHandler implements RcaTokenHolder {
 
   public static final String NOT_AUTHORIZED_FOR_IP_ERROR_MESSAGE = "Not authorized for IP";
   private static final String USERNAME = "USER474TEST6927";
   private static final String PASSWORD = "gbdkEPEs8k32Zj";
   private static final AuthorizationInfo authorizationInfo;
-  private static final RcaExportServiceSoap port;
   private static final Logger logger = Logger.getLogger(RcaTokenHandler.class.getName());
 
+  private final RcaExportServiceSoap port;
   private final ScheduledExecutorService scheduler;
   private String token = INVALID_TOKEN_UUID;
   private final long tokenLifetime; // in seconds
@@ -28,9 +27,10 @@ public class RcaTokenHandler implements RcaTokenHolder{
   public static String username = USERNAME;
   public static String password = PASSWORD;
 
-  public RcaTokenHandler(long tokenLifetime) {
+  public RcaTokenHandler(long tokenLifetime, RcaExportServiceSoap port, ScheduledExecutorService scheduler) {
     this.tokenLifetime = tokenLifetime;
-    this.scheduler = Executors.newScheduledThreadPool(1);
+    this.port = port;
+    this.scheduler = scheduler;
     this.running = true;
     this.renewing = false;
   }
@@ -45,17 +45,7 @@ public class RcaTokenHandler implements RcaTokenHolder{
     }
     authorizationInfo = new AuthorizationInfo();
     authorizationInfo.setUserName(username);
-    authorizationInfo.setUserPassword(password);
-    port = RcaServiceHolder.getPort();
-  }
-
-  private static final class InstanceHolder {
-
-    private static final RcaTokenHandler INSTANCE = new RcaTokenHandler(3300);
-  }
-
-  public static RcaTokenHandler getInstance() {
-    return InstanceHolder.INSTANCE;
+    authorizationInfo.setUserPassword(password);  //TODO move auth settings to bean properties
   }
 
   public void startTokenManagement() {
@@ -110,7 +100,8 @@ public class RcaTokenHandler implements RcaTokenHolder{
   }
 
   public static void main(String[] args) {
-    RcaTokenHandler rcaTokenHandler = RcaTokenHandler.getInstance();
+    //TODO: expose token creation management as rest api
+    RcaTokenHandler rcaTokenHandler = new RcaTokenHandler(0, null, null);
     rcaTokenHandler.startTokenManagement();
 
     // Start a thread to handle user input for starting/stopping renewal

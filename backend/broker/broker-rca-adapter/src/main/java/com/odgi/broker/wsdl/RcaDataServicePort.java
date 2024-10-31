@@ -33,10 +33,10 @@ public class RcaDataServicePort implements RcaDataService {
   private final RcaTokenHolder rcaTokenHolder;
   private final RcaExportServiceSoap rcaServicePort;
 
-  //TODO: Add spring DI
-  public RcaDataServicePort() {
-    this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
-  }
+//  //TODO: Add spring DI
+//  public RcaDataServicePort() {
+//    this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
+//  }
 
   public RcaDataServicePort(RcaTokenHolder rcaTokenHolder, RcaExportServiceSoap rcaServicePort) {
     this.rcaTokenHolder = rcaTokenHolder;
