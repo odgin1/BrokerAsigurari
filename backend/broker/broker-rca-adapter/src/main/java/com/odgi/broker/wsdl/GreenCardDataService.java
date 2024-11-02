@@ -1,5 +1,6 @@
 package com.odgi.broker.wsdl;
 
+import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
 import java.time.ZonedDateTime;
 import java.util.List;
@@ -8,7 +9,7 @@ public interface GreenCardDataService {
 
   GreenCardInsuranceModel getGreenCardDocumentById(long id);
 
-  byte[] getDocumentContent(long id);
+  DocumentFile getDocumentContent(long id);
 
   GreenCardInsuranceModel createGreenCardInsurance(GreenCardInsuranceModel greenCardInsuranceModel);
 

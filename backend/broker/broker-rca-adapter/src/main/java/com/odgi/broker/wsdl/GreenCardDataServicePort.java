@@ -1,5 +1,6 @@
 package com.odgi.broker.wsdl;
 
+import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
 import com.odgi.broker.services.model.GreenCardInsuranceModel.GreenCardZoneId;
 import md.rcaapi.generated.*;
@@ -64,7 +65,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
   }
 
   @Override
-  public byte[] getDocumentContent(long id) {
+  public DocumentFile getDocumentContent(long id) {
     GetFileResponseModel fileResponseModel;
     try {
       GetFileRequest request = new GetFileRequest();
@@ -81,7 +82,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
       log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
       throw new RcaDataException("Could not get file");
     }
-    return fileResponseModel.getFileContent();
+    return new DocumentFile(fileResponseModel.getFileContent(), fileResponseModel.getURL());
   }
 
   @Override
@@ -138,7 +139,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
 
     greenCardDocumentModel.setGreenCardZone(greenCardZone);
     GreenCardDocument greenCardDocument = saveGreenCardDocument(greenCardDocumentModel);
-    return from(greenCardDocument);
+    return new GreenCardInsuranceModel(greenCardDocument.getId(), greenCardDocument.getContractNumber());
   }
 
   private GreenCardDocument saveGreenCardDocument(GreenCardDocumentModel greenCardDocumentModel) {
@@ -162,7 +163,10 @@ public class GreenCardDataServicePort implements GreenCardDataService {
   }
 
   private static GreenCardInsuranceModel from(GreenCardDocument greenCardDocument) {
-    return null;
+    return new GreenCardInsuranceModel(
+      greenCardDocument.getId(),
+      greenCardDocument.getContractNumber());
+    //TODO add the rest info
   }
 
 //  private static boolean validate(ArrayOfString arrayOfString) {

@@ -1,6 +1,7 @@
 package com.odgi.broker.wsdl;
 
 import com.odgi.broker.services.RcaDataService;
+import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
@@ -84,7 +85,7 @@ public class RcaDataServicePort implements RcaDataService {
   }
 
   @Override
-  public byte[] getDocumentContent(long id) {
+  public DocumentFile getDocumentFile(long id) {
     GetFileResponseModel fileResponseModel;
     try {
       GetFileRequest request = new GetFileRequest();
@@ -101,7 +102,7 @@ public class RcaDataServicePort implements RcaDataService {
       log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
       throw RcaDataException.of("Could not get file", errorMessage);
     }
-    return fileResponseModel.getFileContent();
+    return new DocumentFile(fileResponseModel.getFileContent(), fileResponseModel.getURL());
   }
 
   @Override
@@ -151,7 +152,7 @@ public class RcaDataServicePort implements RcaDataService {
     rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
 
     RcaDocument rcaDocument = saveRcaDocument(rcaDocumentModel);
-    return from(rcaDocument);
+    return new RcaInsuranceModel(rcaDocument.getId(), rcaDocument.getContractNumber());
   }
 
   private RcaDocument saveRcaDocument(RcaDocumentModel rcaDocumentModel) {
@@ -175,6 +176,9 @@ public class RcaDataServicePort implements RcaDataService {
   }
 
   private static RcaInsuranceModel from(RcaDocument rcaDocument) {
-    return null;
+    return new RcaInsuranceModel(
+      rcaDocument.getId(),
+      rcaDocument.getContractNumber());
+    //TODO add the rest info
   }
 }
