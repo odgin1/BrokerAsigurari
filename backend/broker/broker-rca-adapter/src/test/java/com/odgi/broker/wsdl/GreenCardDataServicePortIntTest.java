@@ -21,13 +21,13 @@ import java.time.LocalDate;
 import java.time.Month;
 
 @Disabled
-public class GreenCardDataServiceIntTest {
+public class GreenCardDataServicePortIntTest {
 
   public static RcaTokenHandler rcaTokenHandler = new RcaTokenHandler(0, null, null);
-  GreenCardDataService greenCardDataService;
+  GreenCardDataServicePort greenCardDataService;
 
-  public GreenCardDataServiceIntTest() {
-    greenCardDataService = new GreenCardDataService(null, null);
+  public GreenCardDataServicePortIntTest() {
+    greenCardDataService = new GreenCardDataServicePort(null, null);
   }
 
   @BeforeAll
@@ -95,9 +95,9 @@ public class GreenCardDataServiceIntTest {
       greenCardDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
       greenCardDocumentModel.setGreenCardZone(GreenCardZoneEnum.Z_3);
 
-      GreenCardDocument greenCardDocument = greenCardDataService.saveGreenCardDocument(greenCardDocumentModel);
-      Assertions.assertNotNull(greenCardDocument);
-      Assertions.assertTrue(greenCardDocument.getId() > 0);
+//      GreenCardDocument greenCardDocument = greenCardDataService.createGreenCardInsurance(null);
+//      Assertions.assertNotNull(greenCardDocument);
+//      Assertions.assertTrue(greenCardDocument.getId() > 0);
 
 //      JAXBContext context = JAXBContext.newInstance(SaveGreenCardDocumentResponse.class, ApiResponseOfGreenCardDocument.class, GreenCardDocument.class);
 //      Marshaller marshaller = context.createMarshaller();

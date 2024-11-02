@@ -2,6 +2,7 @@ package com.odgi.broker.wsdl;
 
 import com.odgi.broker.services.RcaDataService;
 import com.odgi.broker.services.model.RcaInsuranceModel;
+import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
 import md.rcaapi.generated.CompanyModel;
@@ -16,6 +17,7 @@ import md.rcaapi.generated.PaymentModeEnum;
 import md.rcaapi.generated.PhysicalPersonModel;
 import md.rcaapi.generated.PossessionBaseEnum;
 import md.rcaapi.generated.RcaDocument;
+import md.rcaapi.generated.RcaDocumentByKeyResult;
 import md.rcaapi.generated.RcaDocumentKeysListResult;
 import md.rcaapi.generated.RcaDocumentModel;
 import md.rcaapi.generated.RcaExportServiceSoap;
@@ -33,106 +35,73 @@ public class RcaDataServicePort implements RcaDataService {
   private final RcaTokenHolder rcaTokenHolder;
   private final RcaExportServiceSoap rcaServicePort;
 
-//  //TODO: Add spring DI
-//  public RcaDataServicePort() {
-//    this(RcaTokenHandler.getInstance(), RcaServiceHolder.getPort());
-//  }
-
   public RcaDataServicePort(RcaTokenHolder rcaTokenHolder, RcaExportServiceSoap rcaServicePort) {
     this.rcaTokenHolder = rcaTokenHolder;
     this.rcaServicePort = rcaServicePort;
   }
 
-  //TODO: refactor as saveGreenCardDocument()
+  @Override
   public List<Long> getRcaDocumentDateRangeIds(ZonedDateTime startDate, ZonedDateTime endDate) {
+    RcaDocumentKeysListResult response;
     try {
-      RcaDocumentKeysListResult response = rcaServicePort.getRcaDocumentKeysList(
+      response = rcaServicePort.getRcaDocumentKeysList(
         rcaTokenHolder.getToken(),
         DateUtils.toXMLGregorianCalendar(startDate),
         DateUtils.toXMLGregorianCalendar(endDate)
       );
-      String errorMessage = response.getErrorMessage();
-      if (errorMessage != null) {
-        log.severe(
-          String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", errorMessage, startDate,
-            endDate));
-        throw new RcaDataException("Could not get RcaDocumentKeysList");
-      }
-      ArrayOfLong list = response.getList();
-      return list.getLong();
     } catch (Exception e) {
       log.severe(
         String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", e.getMessage(), startDate,
           endDate));
       throw new RcaDataException("Could not get RcaDocumentKeysList", e);
     }
+    String errorMessage = response.getErrorMessage();
+    if (errorMessage != null) {
+      log.severe(
+        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", errorMessage, startDate,
+          endDate));
+      throw RcaDataException.of("Could not get RcaDocumentKeysList", errorMessage);
+    }
+    ArrayOfLong list = response.getList();
+    return list.getLong();
   }
 
-  //TODO: refactor as saveGreenCardDocument()
-  public RcaDocument getRcaDocumentById(long id) {
+  @Override
+  public RcaInsuranceModel getRcaDocumentById(long id) {
+    RcaDocumentByKeyResult response;
     try {
-      var response = rcaServicePort.getRcaDocumentByKey(rcaTokenHolder.getToken(), id);
-      String errorMessage = response.getErrorMessage();
-      if (errorMessage != null) {
-        log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", errorMessage, id));
-        throw new RcaDataException("Could not get getRcaDocumentByKey");
-      }
-      return response.getItem();
+      response = rcaServicePort.getRcaDocumentByKey(rcaTokenHolder.getToken(), id);
     } catch (Exception e) {
       log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", e.getMessage(), id));
       throw new RcaDataException("Could not get getRcaDocumentByKey", e);
     }
-  }
-
-  //TODO: refactor as saveGreenCardDocument()
-  public RcaDocument saveRcaDocument(RcaDocumentModel rcaDocumentModel) {
-    try {
-      var response = rcaServicePort.saveRcaDocument(rcaTokenHolder.getToken(), rcaDocumentModel);
-      if (!response.isSuccess()) {
-        ArrayOfString errorMessage = response.getErrors();
-        log.severe(String.format("saveRcaDocument failed with ErrorMessage: %s", errorMessage));
-        throw new RcaDataException("Failed to query saveRcaDocument");
-      }
-      return response.getResponse();
-    } catch (Exception e) {
-      log.severe(String.format("saveRcaDocument failed with ErrorMessage: %s", e));
-      throw new RcaDataException("Failed to query saveRcaDocument", e);
+    String errorMessage = response.getErrorMessage();
+    if (errorMessage != null) {
+      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", errorMessage, id));
+      throw RcaDataException.of("Could not get getRcaDocumentByKey", errorMessage);
     }
+    return from(response.getItem());
   }
 
-  //TODO: refactor as saveGreenCardDocument()
-  public byte[] getDocumentContent(long id, ContractType contractType, DocumentType documentType) {
+  @Override
+  public byte[] getDocumentContent(long id) {
+    GetFileResponseModel fileResponseModel;
     try {
       GetFileRequest request = new GetFileRequest();
       request.setDocumentId(id);
-      request.setContractType(contractType);
-      request.setDocumentType(documentType);
-      GetFileResponseModel fileResponseModel = rcaServicePort.getFile(rcaTokenHolder.getToken(), request);
-
-      if (!fileResponseModel.isIsSuccess()) {
-        String errorMessage = fileResponseModel.getErrorMessage();
-        log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
-        throw new RcaDataException("Could not get file");
-      }
-      return fileResponseModel.getFileContent();
+      request.setContractType(ContractType.RCAI);
+      request.setDocumentType(DocumentType.INSURANCE_POLICY);
+      fileResponseModel = rcaServicePort.getFile(rcaTokenHolder.getToken(), request);
     } catch (Exception e) {
       log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", e.getMessage(), id));
       throw new RcaDataException("Could not invoke getFile", e);
     }
-  }
-
-  private static boolean validate(ArrayOfString arrayOfString) {
-    List<String> errors = arrayOfString.getString();
-    for (String error : errors) {
-      if (validate(error)) {
-        return true;
-      }
+    if (!fileResponseModel.isIsSuccess()) {
+      String errorMessage = fileResponseModel.getErrorMessage();
+      log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
+      throw RcaDataException.of("Could not get file", errorMessage);
     }
-    return false;
-  }
-
-  private static boolean validate(String errorMessage) {
-    return errorMessage == null || !errorMessage.equals(RcaTokenHandler.NOT_AUTHORIZED_FOR_IP_ERROR_MESSAGE);
+    return fileResponseModel.getFileContent();
   }
 
   @Override
@@ -182,7 +151,27 @@ public class RcaDataServicePort implements RcaDataService {
     rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
 
     RcaDocument rcaDocument = saveRcaDocument(rcaDocumentModel);
-    return RcaDataServicePort.from(rcaDocument);
+    return from(rcaDocument);
+  }
+
+  private RcaDocument saveRcaDocument(RcaDocumentModel rcaDocumentModel) {
+    ApiResponseOfRcaDocument response;
+    try {
+      response = rcaServicePort.saveRcaDocument(rcaTokenHolder.getToken(), rcaDocumentModel);
+    } catch (Exception e) {
+      log.severe(String.format("saveRcaDocument failed with ErrorMessage: %s", e));
+      throw new RcaDataException("Failed to query saveRcaDocument", e);
+    }
+    if (!response.isSuccess()) {
+      ArrayOfString errorMessage = response.getErrors();
+      if (errorMessage != null) {
+        log.severe(String.format("saveRcaDocument failed with ErrorMessage: %s", errorMessage.getString()));
+        throw RcaDataException.of("Failed to query saveRcaDocument", errorMessage.getString());
+      } else {
+        throw new RcaDataException("Failed to query saveGreenCardDocument");
+      }
+    }
+    return response.getResponse();
   }
 
   private static RcaInsuranceModel from(RcaDocument rcaDocument) {

@@ -2851,7 +2851,7 @@
    <soap:Body>\r
       <rca:SaveGreenCardDocument>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>ad7ba830-4b42-4c69-859e-c781c5940ae7</rca:SecurityToken>\r
+         <rca:SecurityToken>b404896e-4ea9-406d-beba-74999eb9a992</rca:SecurityToken>\r
          
          <rca:request>\r
             <rca:Employee>
@@ -2870,44 +2870,27 @@
             
             <rca:InsuredPhysicalPerson>
                <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
-               <rca:LastName>VARSILOVSCHI</rca:LastName>
-               <rca:FirstName>IULIAN</rca:FirstName>
-               <rca:BirthDate>1986-08-12T00:00:00.000</rca:BirthDate>
-               <rca:Address>
-                  <rca:RegionName>Mun. Chisinau</rca:RegionName>
-                  <rca:Locality>Chisinau</rca:Locality>
-               </rca:Address>
-               <rca:IsFromTransnistria>false</rca:IsFromTransnistria>
-               <rca:PersonIsExternal>false</rca:PersonIsExternal>
+               <rca:LastName>vARSILOvSCHI</rca:LastName>
+               <rca:FirstName>IULIAn</rca:FirstName>
+               <rca:BirthDate>1986-08-12</rca:BirthDate>
             </rca:InsuredPhysicalPerson>
-            
+  
             <rca:InsuredVehicle>
-               <rca:MarkName>Opel</rca:MarkName>
-               <rca:Model>Astra</rca:Model>
-               <rca:ProductionYear>2010</rca:ProductionYear>
                <rca:RegistrationNumber>JYL937</rca:RegistrationNumber>
                <rca:RegistrationCertificateNumber>167105645</rca:RegistrationCertificateNumber>
-               <rca:CilinderVolume>1248</rca:CilinderVolume>
-               <rca:TotalWeight>1393</rca:TotalWeight>
-               <rca:EnginePower>89</rca:EnginePower>
-               <rca:Seats>5</rca:Seats>
-               <rca:VinCode>W0L0AHL35B5012722</rca:VinCode>
-               <rca:IDNV>3016071008967</rca:IDNV>
-               <rca:EngineNr>Z13DTH3730689</rca:EngineNr>
-               <rca:OwnerPersonalCode>2002003108639</rca:OwnerPersonalCode>
             </rca:InsuredVehicle>
-            
+ 
 
-            <rca:StartDate>2024-10-30T06:54:29</rca:StartDate>
-            <rca:PaymentDate>2024-09-11T18:59:19+03:00</rca:PaymentDate>
+            <rca:StartDate>2024-11-30T06:54:29</rca:StartDate>
+            <rca:PaymentDate>2024-11-11T18:59:19+03:00</rca:PaymentDate>
             <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->
-            <rca:TermInsurance>d15</rca:TermInsurance>
+<!--            <rca:TermInsurance>d15</rca:TermInsurance>-->
             <!--type: PaymentModeEnum - enumeration: [Cash,Transfer]-->
-            <rca:PaymentMode>Cash</rca:PaymentMode>
-            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
-            <rca:PossessionBase>Property</rca:PossessionBase>
+<!--            <rca:PaymentMode>Cash</rca:PaymentMode>-->
+<!--            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>-->
+<!--            <rca:PossessionBase>Property</rca:PossessionBase>-->
             <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->\r
-            <rca:GreenCardZone>Z1</rca:GreenCardZone>\r
+            <rca:GreenCardZone>Z3</rca:GreenCardZone>\r
          </rca:request>\r
       </rca:SaveGreenCardDocument>\r
    </soap:Body>\r
