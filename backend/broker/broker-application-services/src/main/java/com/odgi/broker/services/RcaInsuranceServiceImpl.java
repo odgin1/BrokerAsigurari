@@ -7,7 +7,8 @@ import com.odgi.broker.services.model.PhysicalPersonModel;
 import com.odgi.broker.services.model.RcaInsuranceDto;
 import com.odgi.broker.services.model.RcaInsuranceModel;
 import com.odgi.broker.services.model.VehicleModel;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -46,8 +47,8 @@ public class RcaInsuranceServiceImpl implements RcaInsuranceService {
     IDNX insuranceCompanyIDNO = insuranceProviderService.getIDNO(UUID.fromString(rcaInsurancedto.companyId()));
     CompanyModel companyModel = new CompanyModel(insuranceCompanyIDNO);
 
-    LocalDate startDate = rcaInsurancedto.startDate();
-    LocalDate paymentDate = LocalDate.now();  //TODO payment implementation
+    LocalDateTime startDate = LocalDateTime.of(rcaInsurancedto.startDate(), LocalTime.MIDNIGHT);
+    LocalDateTime paymentDate = LocalDateTime.now();  //TODO payment implementation
 
     RcaInsuranceModel rcaInsuranceModel = new RcaInsuranceModel(
       employeeModel,

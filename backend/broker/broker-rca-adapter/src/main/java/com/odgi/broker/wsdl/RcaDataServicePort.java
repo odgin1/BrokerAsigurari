@@ -1,11 +1,14 @@
 package com.odgi.broker.wsdl;
 
 import com.odgi.broker.services.RcaDataService;
+import com.odgi.broker.services.model.CanceledModel;
 import com.odgi.broker.services.model.DocumentFile;
+import com.odgi.broker.services.model.IDNX;
 import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
+import md.rcaapi.generated.Company;
 import md.rcaapi.generated.CompanyModel;
 import md.rcaapi.generated.ContractType;
 import md.rcaapi.generated.DocumentType;
@@ -15,6 +18,7 @@ import md.rcaapi.generated.GetFileResponseModel;
 import md.rcaapi.generated.JuridicalPersonModel;
 import md.rcaapi.generated.OperatingModeEnum;
 import md.rcaapi.generated.PaymentModeEnum;
+import md.rcaapi.generated.Person;
 import md.rcaapi.generated.PhysicalPersonModel;
 import md.rcaapi.generated.PossessionBaseEnum;
 import md.rcaapi.generated.RcaDocument;
@@ -23,8 +27,10 @@ import md.rcaapi.generated.RcaDocumentKeysListResult;
 import md.rcaapi.generated.RcaDocumentModel;
 import md.rcaapi.generated.RcaExportServiceSoap;
 import md.rcaapi.generated.TermInsuranceEnum;
+import md.rcaapi.generated.Vehicle;
 import md.rcaapi.generated.VehicleModel;
 import javax.xml.datatype.XMLGregorianCalendar;
+import java.time.Year;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.logging.Logger;
@@ -52,14 +58,14 @@ public class RcaDataServicePort implements RcaDataService {
       );
     } catch (Exception e) {
       log.severe(
-        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", e.getMessage(), startDate,
+        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, expireDate: %s", e.getMessage(), startDate,
           endDate));
       throw new RcaDataException("Could not get RcaDocumentKeysList", e);
     }
     String errorMessage = response.getErrorMessage();
     if (errorMessage != null) {
       log.severe(
-        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", errorMessage, startDate,
+        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, expireDate: %s", errorMessage, startDate,
           endDate));
       throw RcaDataException.of("Could not get RcaDocumentKeysList", errorMessage);
     }
@@ -129,7 +135,7 @@ public class RcaDataServicePort implements RcaDataService {
     }
 
     VehicleModel vehicleModel = new VehicleModel();
-    vehicleModel.setRegistrationNumber(rcaInsuranceModel.vehicleModel().registrationNr());
+    vehicleModel.setRegistrationNumber(rcaInsuranceModel.vehicleModel().plateNr());
     vehicleModel.setRegistrationCertificateNumber(rcaInsuranceModel.vehicleModel().registrationCertificateNr());
 
     XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.startDate());
@@ -151,8 +157,8 @@ public class RcaDataServicePort implements RcaDataService {
     rcaDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
     rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
 
-    RcaDocument rcaDocument = saveRcaDocument(rcaDocumentModel);
-    return new RcaInsuranceModel(rcaDocument.getId(), rcaDocument.getContractNumber());
+    RcaDocument rcaDocumentResponse = saveRcaDocument(rcaDocumentModel);
+    return from(rcaDocumentResponse);
   }
 
   private RcaDocument saveRcaDocument(RcaDocumentModel rcaDocumentModel) {
@@ -176,9 +182,71 @@ public class RcaDataServicePort implements RcaDataService {
   }
 
   private static RcaInsuranceModel from(RcaDocument rcaDocument) {
+    com.odgi.broker.services.model.PhysicalPersonModel physicalPersonModel = null;
+    com.odgi.broker.services.model.JuridicalPersonModel juridicalPersonModel = null;
+    Person person = rcaDocument.getPerson();
+    if (person != null) {
+      if (person.isIsJuridical()) {
+        juridicalPersonModel = fromJuridical(person);
+      } else {
+        physicalPersonModel = from(person);
+      }
+    }
+
+    CanceledModel canceledModel = null;
+    if (rcaDocument.isIsCanceled()) {
+      canceledModel = new CanceledModel(
+        DateUtils.toLocalDateTime(rcaDocument.getCanceledDate()),
+        rcaDocument.getCanceledSum(),
+        rcaDocument.getCanceledCoefficient()
+      );
+    }
+
     return new RcaInsuranceModel(
       rcaDocument.getId(),
-      rcaDocument.getContractNumber());
-    //TODO add the rest info
+      rcaDocument.getContractNumber(),
+      from(rcaDocument.getBrokerAgent()),
+      from(rcaDocument.getCompany()),
+      physicalPersonModel,
+      juridicalPersonModel,
+      from(rcaDocument.getVehicle()),
+      DateUtils.toLocalDateTime(rcaDocument.getStartDate()),
+      DateUtils.toLocalDateTime(rcaDocument.getExpiryDate()),
+      rcaDocument.isUnlimitedPersons(),
+      canceledModel
+    );
   }
+
+  private static com.odgi.broker.services.model.VehicleModel from(Vehicle vehicle) {
+    return new com.odgi.broker.services.model.VehicleModel(
+      null,
+      vehicle.getRegistrationCertificateNumber(),
+      vehicle.getRegistrationNumber(),
+      vehicle.getMarkName(),
+      vehicle.getModel(),
+      Year.of(vehicle.getProductionYear()),
+      vehicle.getVinCode()
+    );
+  }
+
+  private static com.odgi.broker.services.model.PhysicalPersonModel from(Person person) {
+    return new com.odgi.broker.services.model.PhysicalPersonModel(null, person.getFirstName(), person.getLastName(), null, null);
+  }
+
+  private static com.odgi.broker.services.model.JuridicalPersonModel fromJuridical(Person person) {
+    return null; //TODO add juridical info
+  }
+
+  private static com.odgi.broker.services.model.CompanyModel from(Company company) {
+    return new com.odgi.broker.services.model.CompanyModel(
+      new IDNX(company.getCompanyIDNO()),
+      company.getName(),
+      company.getFullName(),
+      company.getAddress(),
+      company.getEmail(),
+      company.getWebPage(),
+      company.getPhone()
+    );
+  }
+
 }

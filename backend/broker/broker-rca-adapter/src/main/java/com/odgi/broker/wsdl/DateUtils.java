@@ -59,4 +59,10 @@ public class DateUtils {
   }
 
 
+  public static LocalDateTime toLocalDateTime(XMLGregorianCalendar dateTime) {
+    if (dateTime == null) {
+      return null;
+    }
+    return dateTime.toGregorianCalendar().toZonedDateTime().toLocalDateTime();
+  }
 }

@@ -32,14 +32,14 @@ public class GreenCardDataServicePort implements GreenCardDataService {
       );
     } catch (Exception e) {
       log.severe(
-        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", e.getMessage(), startDate,
+        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, expireDate: %s", e.getMessage(), startDate,
           endDate));
       throw new RcaDataException("Could not get RcaDocumentKeysList", e);
     }
     String errorMessage = rcaDocumentKeysList.getErrorMessage();
     if (errorMessage != null) {
       log.severe(
-        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, endDate: %s", errorMessage, startDate,
+        String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, expireDate: %s", errorMessage, startDate,
           endDate));
       throw RcaDataException.of("Could not get RcaDocumentKeysList", errorMessage);
     }
@@ -109,7 +109,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     }
 
     VehicleModel vehicleModel = new VehicleModel();
-    vehicleModel.setRegistrationNumber(greenCardInsuranceModel.vehicleModel().registrationNr());
+    vehicleModel.setRegistrationNumber(greenCardInsuranceModel.vehicleModel().plateNr());
     vehicleModel.setRegistrationCertificateNumber(greenCardInsuranceModel.vehicleModel().registrationCertificateNr());
 
     GreenCardZoneEnum greenCardZone = null;

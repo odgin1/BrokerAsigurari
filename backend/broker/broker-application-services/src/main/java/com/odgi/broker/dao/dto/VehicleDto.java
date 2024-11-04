@@ -6,11 +6,10 @@ import java.util.UUID;
 public record VehicleDto(
   UUID id,
   String registrationCertificateNr,
-  String registrationNr,
+  String plateNr,
   String brand,
   String model,
   Year manufactureYear,
-  String plateNr,
   String vinCode
 ) {
 }

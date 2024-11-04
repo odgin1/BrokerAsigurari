@@ -25,7 +25,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
 
   @Override
   public Optional<VehicleDto> getVehicleById(UUID id) {
-    String sql = "SELECT id, registration_certificate_nr, registration_nr, brand, model, manufacture_year, plate_nr, vin_code FROM vehicle WHERE id = ?";
+    String sql = "SELECT id, registration_certificate_nr, plate_nr, brand, model, manufacture_year, vin_code FROM vehicle WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
       pstmt.setString(1, id.toString());
@@ -33,8 +33,8 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       ResultSet rs = pstmt.executeQuery();
       if (rs.next()) {
         VehicleDto vehicleDto = new VehicleDto(UUID.fromString(rs.getString("id")), rs.getString("registration_certificate_nr"),
-          rs.getString("registration_nr"), rs.getString("brand"), rs.getString("model"), Year.of(rs.getInt("manufacture_year")),
-          rs.getString("plate_nr"), rs.getString("vin_code"));
+          rs.getString("plate_nr"), rs.getString("brand"), rs.getString("model"), Year.parse(rs.getString("manufacture_year")),
+          rs.getString("vin_code"));
         return Optional.of(vehicleDto);
       }
     } catch (SQLException e) {
@@ -46,17 +46,16 @@ public class VehicleRepositoryImpl implements VehicleRepository {
 
   @Override
   public VehicleDto createVehicle(VehicleDto vehicle) {
-    String sql = "INSERT INTO vehicle (id, registration_certificate_nr, registration_nr, brand, model, manufacture_year, plate_nr, vin_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    String sql = "INSERT INTO vehicle (id, registration_certificate_nr, plate_nr, brand, model, manufacture_year, vin_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
       pstmt.setString(1, vehicle.id().toString());
       pstmt.setString(2, vehicle.registrationCertificateNr());
-      pstmt.setString(3, vehicle.registrationNr());
+      pstmt.setString(3, vehicle.plateNr());
       pstmt.setString(4, vehicle.brand());
       pstmt.setString(5, vehicle.model());
-      pstmt.setInt(6, vehicle.manufactureYear() != null ? vehicle.manufactureYear().getValue() : null);
-      pstmt.setString(7, vehicle.plateNr());
-      pstmt.setString(8, vehicle.vinCode());
+      pstmt.setString(6, vehicle.manufactureYear() != null ? String.valueOf(vehicle.manufactureYear().getValue()) : null);
+      pstmt.setString(7, vehicle.vinCode());
 
       pstmt.executeUpdate();
       return vehicle;
@@ -69,17 +68,16 @@ public class VehicleRepositoryImpl implements VehicleRepository {
 
   @Override
   public VehicleDto updateVehicle(VehicleDto vehicle) {
-    String sql = "UPDATE vehicle SET registration_certificate_nr = ?, registration_nr = ?, brand = ?, model = ?, manufacture_year = ?, plate_nr = ?, vin_code = ? WHERE id = ?";
+    String sql = "UPDATE vehicle SET registration_certificate_nr = ?, plate_nr = ?, brand = ?, model = ?, manufacture_year = ?, vin_code = ? WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
       pstmt.setString(1, vehicle.registrationCertificateNr());
-      pstmt.setString(2, vehicle.registrationNr());
+      pstmt.setString(2, vehicle.plateNr());
       pstmt.setString(3, vehicle.brand());
       pstmt.setString(4, vehicle.model());
-      pstmt.setInt(5, vehicle.manufactureYear() != null ? vehicle.manufactureYear().getValue() : null);
-      pstmt.setString(6, vehicle.plateNr());
-      pstmt.setString(7, vehicle.vinCode());
-      pstmt.setString(8, vehicle.id().toString());
+      pstmt.setString(5, vehicle.manufactureYear() != null ? String.valueOf(vehicle.manufactureYear().getValue()) : null);
+      pstmt.setString(6, vehicle.vinCode());
+      pstmt.setString(7, vehicle.id().toString());
 
       pstmt.executeUpdate();
       return vehicle;
@@ -106,13 +104,13 @@ public class VehicleRepositoryImpl implements VehicleRepository {
   @Override
   public List<VehicleDto> getAllVehicles() {
     List<VehicleDto> vehicles = new ArrayList<>();
-    String sql = "SELECT id, registration_certificate_nr, registration_nr, brand, model, manufacture_year, plate_nr, vin_code FROM vehicle";
+    String sql = "SELECT id, registration_certificate_nr, plate_nr, brand, model, manufacture_year, vin_code FROM vehicle";
     try (Connection conn = getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
       while (rs.next()) {
         VehicleDto vehicle = new VehicleDto(UUID.fromString(rs.getString("id")), rs.getString("registration_certificate_nr"),
-          rs.getString("registration_nr"), rs.getString("brand"), rs.getString("model"), Year.of(rs.getInt("manufacture_year")),
-          rs.getString("plate_nr"), rs.getString("vin_code"));
+          rs.getString("plate_nr"), rs.getString("brand"), rs.getString("model"), Year.parse(rs.getString("manufacture_year")),
+          rs.getString("vin_code"));
         vehicles.add(vehicle);
       }
     } catch (SQLException e) {

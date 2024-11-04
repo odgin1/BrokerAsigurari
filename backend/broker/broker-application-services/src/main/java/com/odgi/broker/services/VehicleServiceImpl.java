@@ -19,7 +19,7 @@ public class VehicleServiceImpl implements VehicleService {
   @Override
   public Optional<VehicleModel> getVehicleById(UUID id) {
     Optional<VehicleDto> vehicleDto = vehicleRepository.getVehicleById(id);
-    return VehicleServiceImpl.toVehicle(vehicleDto);
+    return vehicleDto.map(VehicleServiceImpl::toVehicle);
   }
 
   @Override
@@ -46,21 +46,13 @@ public class VehicleServiceImpl implements VehicleService {
 
 
   private static VehicleModel toVehicle(VehicleDto vehicleDto) {
-    return new VehicleModel(vehicleDto.id(), vehicleDto.registrationCertificateNr(), vehicleDto.registrationNr(), vehicleDto.brand(),
-      vehicleDto.model(), vehicleDto.manufactureYear(), vehicleDto.plateNr(), vehicleDto.vinCode());
-  }
-
-  private static Optional<VehicleModel> toVehicle(Optional<VehicleDto> vehicleModel) {
-    return vehicleModel.map(VehicleServiceImpl::toVehicle);
-  }
-
-  private static Optional<VehicleDto> toVehicleDto(Optional<VehicleModel> vehicleModel) {
-    return vehicleModel.map(VehicleServiceImpl::toVehicleDto);
+    return new VehicleModel(vehicleDto.id(), vehicleDto.registrationCertificateNr(), vehicleDto.plateNr(), vehicleDto.brand(),
+      vehicleDto.model(), vehicleDto.manufactureYear(), vehicleDto.vinCode());
   }
 
   private static VehicleDto toVehicleDto(VehicleModel vehicleModel) {
-    return new VehicleDto(vehicleModel.id(), vehicleModel.registrationCertificateNr(), vehicleModel.registrationNr(), vehicleModel.brand(), vehicleModel.model(),
-      vehicleModel.manufactureYear(), vehicleModel.plateNr(), vehicleModel.vinCode());
+    return new VehicleDto(vehicleModel.id(), vehicleModel.registrationCertificateNr(), vehicleModel.plateNr(), vehicleModel.brand(), vehicleModel.model(),
+      vehicleModel.manufactureYear(), vehicleModel.vinCode());
   }
 
 }

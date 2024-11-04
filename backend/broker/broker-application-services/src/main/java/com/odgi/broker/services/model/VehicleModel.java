@@ -6,19 +6,15 @@ import java.util.UUID;
 public record VehicleModel(
   UUID id,
   String registrationCertificateNr,
-  String registrationNr,
+  String plateNr,
   String brand,
   String model,
   Year manufactureYear,
-  String plateNr,
   String vinCode
 ) {
 
-  public VehicleModel(String registrationCertificateNr, String registrationNr) {
-    this(null, registrationCertificateNr, registrationNr, null, null, null, null, null);
+  public VehicleModel(String registrationCertificateNr, String plateNr) {
+    this(null, registrationCertificateNr, plateNr, null, null, null, null);
   }
 
-  public static VehicleModel createVehicle(String registrationCertificateNr, String registrationNr) {
-    return new VehicleModel(UUID.randomUUID(), registrationCertificateNr, registrationNr, null, null, null, null, null);
-  }
 }
