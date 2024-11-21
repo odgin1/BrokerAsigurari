@@ -2,7 +2,7 @@ package com.odgi.broker.services;
 
 import com.odgi.broker.dao.VehicleRepository;
 import com.odgi.broker.dao.dto.VehicleDto;
-import com.odgi.broker.services.model.VehicleModel;
+import com.odgi.broker.services.model.InsuredVehicleModel;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,20 +17,20 @@ public class VehicleServiceImpl implements VehicleService {
   }
 
   @Override
-  public Optional<VehicleModel> getVehicleById(UUID id) {
+  public Optional<InsuredVehicleModel> getVehicleById(UUID id) {
     Optional<VehicleDto> vehicleDto = vehicleRepository.getVehicleById(id);
     return vehicleDto.map(VehicleServiceImpl::toVehicle);
   }
 
   @Override
-  public VehicleModel createVehicle(VehicleModel vehicleModel) {
-    VehicleDto vehicleDto = vehicleRepository.createVehicle(VehicleServiceImpl.toVehicleDto(vehicleModel));
+  public InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel) {
+    VehicleDto vehicleDto = vehicleRepository.createVehicle(VehicleServiceImpl.toVehicleDto(insuredVehicleModel));
     return VehicleServiceImpl.toVehicle(vehicleDto);
   }
 
   @Override
-  public VehicleModel updateVehicle(VehicleModel vehicleModel) {
-    VehicleDto vehicleDto = vehicleRepository.updateVehicle(VehicleServiceImpl.toVehicleDto(vehicleModel));
+  public InsuredVehicleModel updateVehicle(InsuredVehicleModel insuredVehicleModel) {
+    VehicleDto vehicleDto = vehicleRepository.updateVehicle(VehicleServiceImpl.toVehicleDto(insuredVehicleModel));
     return VehicleServiceImpl.toVehicle(vehicleDto);
   }
 
@@ -40,19 +40,19 @@ public class VehicleServiceImpl implements VehicleService {
   }
 
   @Override
-  public List<VehicleModel> getAllVehicles() {
+  public List<InsuredVehicleModel> getAllVehicles() {
     return vehicleRepository.getAllVehicles().stream().map(VehicleServiceImpl::toVehicle).toList();
   }
 
 
-  private static VehicleModel toVehicle(VehicleDto vehicleDto) {
-    return new VehicleModel(vehicleDto.id(), vehicleDto.registrationCertificateNr(), vehicleDto.plateNr(), vehicleDto.brand(),
+  private static InsuredVehicleModel toVehicle(VehicleDto vehicleDto) {
+    return new InsuredVehicleModel(vehicleDto.id(), vehicleDto.registrationCertificateNr(), vehicleDto.plateNr(), vehicleDto.brand(),
       vehicleDto.model(), vehicleDto.manufactureYear(), vehicleDto.vinCode());
   }
 
-  private static VehicleDto toVehicleDto(VehicleModel vehicleModel) {
-    return new VehicleDto(vehicleModel.id(), vehicleModel.registrationCertificateNr(), vehicleModel.plateNr(), vehicleModel.brand(), vehicleModel.model(),
-      vehicleModel.manufactureYear(), vehicleModel.vinCode());
+  private static VehicleDto toVehicleDto(InsuredVehicleModel insuredVehicleModel) {
+    return new VehicleDto(insuredVehicleModel.id(), insuredVehicleModel.registrationCertificateNr(), insuredVehicleModel.plateNr(), insuredVehicleModel.brand(), insuredVehicleModel.model(),
+      insuredVehicleModel.manufactureYear(), insuredVehicleModel.vinCode());
   }
 
 }

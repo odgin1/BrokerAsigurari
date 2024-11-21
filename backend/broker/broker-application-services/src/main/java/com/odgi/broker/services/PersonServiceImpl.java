@@ -1,5 +1,6 @@
 package com.odgi.broker.services;
 
+import com.odgi.broker.services.model.IDNX;
 import com.odgi.broker.services.model.PhysicalPersonModel;
 import com.odgi.broker.dao.PersonRepository;
 import com.odgi.broker.dao.dto.PersonDto;
@@ -48,10 +49,12 @@ public class PersonServiceImpl implements PersonService {
   }
 
   private PhysicalPersonModel toPerson(PersonDto personDto) {
-    return new PhysicalPersonModel(personDto.id(), personDto.name(), personDto.surname(), personDto.civilNumber(), personDto.birthDate());
+    return new PhysicalPersonModel(personDto.id(), personDto.name(), personDto.surname(), new IDNX(personDto.civilNumber()),
+      personDto.birthDate());
   }
 
   private PersonDto toPersonDto(PhysicalPersonModel physicalPersonModel) {
-    return new PersonDto(physicalPersonModel.id(), physicalPersonModel.firstName(), physicalPersonModel.lastName(), physicalPersonModel.civilNumber(), physicalPersonModel.birthDate());
+    return new PersonDto(physicalPersonModel.id(), physicalPersonModel.firstName(), physicalPersonModel.lastName(),
+      physicalPersonModel.idnx().value(), physicalPersonModel.birthDate());
   }
 }

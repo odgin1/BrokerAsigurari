@@ -1,8 +1,16 @@
 package com.odgi.broker.api;
 
+import com.odgi.broker.api.model.CalculateRCAIPremiumWebModel;
+import com.odgi.broker.api.model.CalculateRCAIPremiumWebModelResponse;
+import com.odgi.broker.api.model.DocumentFileWebModel;
 import com.odgi.broker.api.model.RCAInsuranceWebModel;
+import com.odgi.broker.api.model.RCAInsuranceWebModelResponse;
 import com.odgi.broker.services.RcaInsuranceService;
-import com.odgi.broker.services.model.RcaInsuranceDto;
+import com.odgi.broker.services.model.CalculateRCAIPremiumResultModel;
+import com.odgi.broker.services.model.DocumentFile;
+import com.odgi.broker.services.model.RcaInsuranceModel;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,9 +26,27 @@ public class RcaController {
     this.rcaInsuranceService = rcaInsuranceService;
   }
 
+  //TODO Add user permissions
   @PostMapping
-  public RCAInsuranceWebModel createRCAInsurance(@RequestBody RCAInsuranceWebModel rcaInsuranceWebModel) {
-    RcaInsuranceDto rcaInsuranceDto =  rcaInsuranceService.createRCAInsurance(rcaInsuranceWebModel.toRcaInsuranceDto());
-    return RCAInsuranceWebModel.from(rcaInsuranceDto);
+  public RCAInsuranceWebModelResponse createRCAInsurance(@RequestBody RCAInsuranceWebModel rcaInsuranceWebModel) {
+    RcaInsuranceModel rcaInsuranceModel =  rcaInsuranceService.createRCAInsurance(rcaInsuranceWebModel.toRcaInsuranceDto());
+    return RCAInsuranceWebModelResponse.from(rcaInsuranceModel);
+    //TODO exception handling
+  }
+
+  //TODO Add user permissions
+  @GetMapping("/{documentId}/file")
+  public DocumentFileWebModel getDocumentFile(@PathVariable long documentId) {
+    DocumentFile documentFile = rcaInsuranceService.getDocumentFile(documentId);
+    return DocumentFileWebModel.from(documentFile);
+    //TODO exception handling
+  }
+
+  //TODO Add user permissions
+  @GetMapping()
+  public CalculateRCAIPremiumWebModelResponse calculateRCAIPremium(CalculateRCAIPremiumWebModel calculateRCAIPremiumWebModel) {
+    CalculateRCAIPremiumResultModel calculateRCAIPremiumResultModel = rcaInsuranceService.calculateRCAIPremium(
+      calculateRCAIPremiumWebModel.vehicleRegistrationCertificateNumber(), calculateRCAIPremiumWebModel.idnx());
+    return CalculateRCAIPremiumWebModelResponse.from(calculateRCAIPremiumResultModel);
   }
 }

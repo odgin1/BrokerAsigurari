@@ -1,19 +1,19 @@
 package com.odgi.broker.services;
 
-import com.odgi.broker.services.model.VehicleModel;
+import com.odgi.broker.services.model.InsuredVehicleModel;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 public interface VehicleService {
 
-  Optional<VehicleModel> getVehicleById(UUID id);
+  Optional<InsuredVehicleModel> getVehicleById(UUID id);
 
-  VehicleModel createVehicle(VehicleModel vehicleModel);
+  InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel);
 
-  VehicleModel updateVehicle(VehicleModel vehicleModel);
+  InsuredVehicleModel updateVehicle(InsuredVehicleModel insuredVehicleModel);
 
   void deleteVehicle(UUID id);
 
-  List<VehicleModel> getAllVehicles(); // Method to retrieve all vehicles
+  List<InsuredVehicleModel> getAllVehicles(); // Method to retrieve all vehicles
 }

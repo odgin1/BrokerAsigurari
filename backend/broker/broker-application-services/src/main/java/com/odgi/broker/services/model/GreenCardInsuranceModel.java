@@ -10,7 +10,7 @@ public record GreenCardInsuranceModel(
   CompanyModel companyModel,
   PhysicalPersonModel physicalPersonModel,
   JuridicalPersonModel juridicalPersonModel,
-  VehicleModel vehicleModel,
+  InsuredVehicleModel insuredVehicleModel,
   LocalDate startDate,
   LocalDate paymentDate,
   GreenCardZoneId greenCardZoneId

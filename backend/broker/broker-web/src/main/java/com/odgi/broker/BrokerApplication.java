@@ -7,10 +7,12 @@ import com.odgi.broker.dao.InMemoryInsuranceProviderCompanyRepository;
 import com.odgi.broker.dao.InMemoryPersonRepositoryImpl;
 import com.odgi.broker.dao.InMemoryVehicleRepositoryImpl;
 import com.odgi.broker.dao.InsuranceProviderCompanyRepository;
+import com.odgi.broker.dao.PersonInsuranceRepository;
 import com.odgi.broker.dao.PersonRepository;
 import com.odgi.broker.dao.PersonRepositoryImpl;
 import com.odgi.broker.dao.VehicleRepository;
 import com.odgi.broker.dao.VehicleRepositoryImpl;
+import com.odgi.broker.dao.dto.PersonInsuranceDto;
 import com.odgi.broker.services.GeneralSettingsService;
 import com.odgi.broker.services.GeneralSettingsServiceImpl;
 import com.odgi.broker.services.InsuranceCompanyProviderService;
@@ -63,10 +65,19 @@ public class BrokerApplication {
     return new InMemoryVehicleRepositoryImpl();
   }
 
+  @Bean PersonInsuranceRepository personInsuranceRepository() {
+    return new PersonInsuranceRepository() {
+      @Override
+      public PersonInsuranceDto save(PersonInsuranceDto personInsuranceDto) {
+        return null; //TODO Add implementation
+      }
+    };
+  }
+
   @Bean
   public RcaInsuranceService rcaInsuranceService(RcaDataService rcaDataService, PersonService personService, VehicleService vehicleService,
-    InsuranceCompanyProviderService insuranceProviderService, GeneralSettingsService generalSettingsService) {
-    return new RcaInsuranceServiceImpl(rcaDataService, personService, vehicleService, insuranceProviderService, generalSettingsService);
+    InsuranceCompanyProviderService insuranceProviderService, GeneralSettingsService generalSettingsService, PersonInsuranceRepository personInsuranceRepository) {
+    return new RcaInsuranceServiceImpl(rcaDataService, personService, vehicleService, insuranceProviderService, generalSettingsService, personInsuranceRepository);
   }
 
   @Bean

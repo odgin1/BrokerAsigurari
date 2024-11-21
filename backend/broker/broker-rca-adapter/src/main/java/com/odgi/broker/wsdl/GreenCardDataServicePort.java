@@ -53,12 +53,12 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     try {
       response = rcaServicePort.getGreenCardDocumentByKey(rcaTokenHolder.getToken(), id);
     } catch (Exception e) {
-      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", e.getMessage(), id));
+      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
       throw new RcaDataException("Could not get getRcaDocumentByKey", e);
     }
     String errorMessage = response.getErrorMessage();
     if (errorMessage != null) {
-      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", errorMessage, id));
+      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
       throw RcaDataException.of("Could not get getRcaDocumentByKey", errorMessage);
     }
     return from(response.getItem());
@@ -74,12 +74,12 @@ public class GreenCardDataServicePort implements GreenCardDataService {
       request.setDocumentType(DocumentType.INSURANCE_POLICY);
       fileResponseModel = rcaServicePort.getFile(rcaTokenHolder.getToken(), request);
     } catch (Exception e) {
-      log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", e.getMessage(), id));
+      log.severe(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
       throw new RcaDataException("Could not invoke getFile", e);
     }
     if (!fileResponseModel.isIsSuccess()) {
       String errorMessage = fileResponseModel.getErrorMessage();
-      log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
+      log.severe(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
       throw new RcaDataException("Could not get file");
     }
     return new DocumentFile(fileResponseModel.getFileContent(), fileResponseModel.getURL());
@@ -100,7 +100,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     JuridicalPersonModel juridicalPersonModel = null;
     if (greenCardInsuranceModel.physicalPersonModel() != null) {
       physicalPersonModel = new PhysicalPersonModel();
-      physicalPersonModel.setIdentificationCode(greenCardInsuranceModel.physicalPersonModel().civilNumber());
+      physicalPersonModel.setIdentificationCode(greenCardInsuranceModel.physicalPersonModel().idnx().value());
       physicalPersonModel.setFirstName(greenCardInsuranceModel.physicalPersonModel().firstName());
       physicalPersonModel.setLastName(greenCardInsuranceModel.physicalPersonModel().lastName());
       physicalPersonModel.setBirthDate(DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.physicalPersonModel().birthDate()));
@@ -109,8 +109,8 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     }
 
     VehicleModel vehicleModel = new VehicleModel();
-    vehicleModel.setRegistrationNumber(greenCardInsuranceModel.vehicleModel().plateNr());
-    vehicleModel.setRegistrationCertificateNumber(greenCardInsuranceModel.vehicleModel().registrationCertificateNr());
+    vehicleModel.setRegistrationNumber(greenCardInsuranceModel.insuredVehicleModel().plateNr());
+    vehicleModel.setRegistrationCertificateNumber(greenCardInsuranceModel.insuredVehicleModel().registrationCertificateNr());
 
     GreenCardZoneEnum greenCardZone = null;
     if (greenCardInsuranceModel.greenCardZoneId().equals(GreenCardZoneId.EU)) {

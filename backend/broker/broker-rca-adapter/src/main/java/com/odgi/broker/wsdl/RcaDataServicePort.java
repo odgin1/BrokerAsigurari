@@ -1,13 +1,18 @@
 package com.odgi.broker.wsdl;
 
 import com.odgi.broker.services.RcaDataService;
+import com.odgi.broker.services.model.CalculateRCAIPremiumModel;
+import com.odgi.broker.services.model.CalculateRCAIPremiumResultModel;
 import com.odgi.broker.services.model.CanceledModel;
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.IDNX;
+import com.odgi.broker.services.model.InsuredVehicleModel;
 import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
+import md.rcaapi.generated.CalculateRCAIPremiumRequest;
+import md.rcaapi.generated.CalculateRCAIPremiumResponseModel;
 import md.rcaapi.generated.Company;
 import md.rcaapi.generated.CompanyModel;
 import md.rcaapi.generated.ContractType;
@@ -27,6 +32,7 @@ import md.rcaapi.generated.RcaDocumentKeysListResult;
 import md.rcaapi.generated.RcaDocumentModel;
 import md.rcaapi.generated.RcaExportServiceSoap;
 import md.rcaapi.generated.TermInsuranceEnum;
+import md.rcaapi.generated.TerritoriesEnum;
 import md.rcaapi.generated.Vehicle;
 import md.rcaapi.generated.VehicleModel;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -74,17 +80,52 @@ public class RcaDataServicePort implements RcaDataService {
   }
 
   @Override
+  public CalculateRCAIPremiumResultModel calculateRCAIPremium(CalculateRCAIPremiumModel calculateRCAIPremiumModel) {
+    CalculateRCAIPremiumResponseModel response;
+    try {
+      CalculateRCAIPremiumRequest request = new CalculateRCAIPremiumRequest();
+      EmployeeInput employeeInput = new EmployeeInput();
+      employeeInput.setIDNP(calculateRCAIPremiumModel.employeeModel().idnp().value());
+      request.setEmployee(employeeInput);
+      request.setIDNX(calculateRCAIPremiumModel.personIdnx().value());
+      request.setTerritory(TerritoriesEnum.fromValue(calculateRCAIPremiumModel.territory()));
+      request.setOperatingModes(calculateRCAIPremiumModel.operatingMode());
+      request.setPersonIsJuridical(calculateRCAIPremiumModel.personIsJuridical());
+      request.setVehicleRegistrationCertificateNumber(calculateRCAIPremiumModel.vehicleRegistrationCertificateNumber());
+      response = rcaServicePort.calculateRCAIPremium(rcaTokenHolder.getToken(), request);
+    } catch (Exception e) {
+      log.severe(String.format("calculateRCAIPremium failed with ErrorMessage: %s", e.getMessage()));
+      throw new RcaDataException("Could not get getRcaDocumentByKey", e);
+    }
+    if (!response.isIsSuccess()) {
+      String errorMessage = response.getErrorMessage();
+      log.severe(String.format("calculateRCAIPremium failed with ErrorMessage: %s", errorMessage));
+      throw RcaDataException.of("Could not get calculateRCAIPremium", errorMessage);
+    }
+    return new CalculateRCAIPremiumResultModel(
+      response.getPrimeSum(),
+      response.getBonusMalusClass(),
+      response.getTerritory().value(),
+      response.getPersonFirstName(),
+      response.getPersonLastName(),
+      response.getVehicleMark(),
+      response.getVehicleModel(),
+      response.getVehicleRegistrationNumber()
+    );
+  }
+
+  @Override
   public RcaInsuranceModel getRcaDocumentById(long id) {
     RcaDocumentByKeyResult response;
     try {
       response = rcaServicePort.getRcaDocumentByKey(rcaTokenHolder.getToken(), id);
     } catch (Exception e) {
-      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", e.getMessage(), id));
+      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
       throw new RcaDataException("Could not get getRcaDocumentByKey", e);
     }
     String errorMessage = response.getErrorMessage();
     if (errorMessage != null) {
-      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, id: %s", errorMessage, id));
+      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
       throw RcaDataException.of("Could not get getRcaDocumentByKey", errorMessage);
     }
     return from(response.getItem());
@@ -100,12 +141,12 @@ public class RcaDataServicePort implements RcaDataService {
       request.setDocumentType(DocumentType.INSURANCE_POLICY);
       fileResponseModel = rcaServicePort.getFile(rcaTokenHolder.getToken(), request);
     } catch (Exception e) {
-      log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", e.getMessage(), id));
+      log.severe(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
       throw new RcaDataException("Could not invoke getFile", e);
     }
     if (!fileResponseModel.isIsSuccess()) {
       String errorMessage = fileResponseModel.getErrorMessage();
-      log.severe(String.format("getFile failed with ErrorMessage: %s, id: %s", errorMessage, id));
+      log.severe(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
       throw RcaDataException.of("Could not get file", errorMessage);
     }
     return new DocumentFile(fileResponseModel.getFileContent(), fileResponseModel.getURL());
@@ -126,7 +167,7 @@ public class RcaDataServicePort implements RcaDataService {
     JuridicalPersonModel juridicalPersonModel = null;
     if (rcaInsuranceModel.physicalPersonModel() != null) {
       physicalPersonModel = new PhysicalPersonModel();
-      physicalPersonModel.setIdentificationCode(rcaInsuranceModel.physicalPersonModel().civilNumber());
+      physicalPersonModel.setIdentificationCode(rcaInsuranceModel.physicalPersonModel().idnx().value());
       physicalPersonModel.setFirstName(rcaInsuranceModel.physicalPersonModel().firstName());
       physicalPersonModel.setLastName(rcaInsuranceModel.physicalPersonModel().lastName());
       physicalPersonModel.setBirthDate(DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.physicalPersonModel().birthDate()));
@@ -135,8 +176,8 @@ public class RcaDataServicePort implements RcaDataService {
     }
 
     VehicleModel vehicleModel = new VehicleModel();
-    vehicleModel.setRegistrationNumber(rcaInsuranceModel.vehicleModel().plateNr());
-    vehicleModel.setRegistrationCertificateNumber(rcaInsuranceModel.vehicleModel().registrationCertificateNr());
+    vehicleModel.setRegistrationNumber(rcaInsuranceModel.insuredVehicleModel().plateNr());
+    vehicleModel.setRegistrationCertificateNumber(rcaInsuranceModel.insuredVehicleModel().registrationCertificateNr());
 
     XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.startDate());
     XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.paymentDate());
@@ -217,8 +258,8 @@ public class RcaDataServicePort implements RcaDataService {
     );
   }
 
-  private static com.odgi.broker.services.model.VehicleModel from(Vehicle vehicle) {
-    return new com.odgi.broker.services.model.VehicleModel(
+  private static InsuredVehicleModel from(Vehicle vehicle) {
+    return new InsuredVehicleModel(
       null,
       vehicle.getRegistrationCertificateNumber(),
       vehicle.getRegistrationNumber(),

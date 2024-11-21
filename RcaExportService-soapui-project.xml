@@ -2265,15 +2265,17 @@
    <soap:Header/>\r
    <soap:Body>\r
       <rca:CalculateRCAIPremium>\r
-         <rca:SecurityToken>2d1d1488-3343-4ce4-af05-e21ea19b1ce9</rca:SecurityToken>
+         <rca:SecurityToken>bbe405c4-c827-405f-928c-d7622b976ba8</rca:SecurityToken>
          <rca:request>
             <rca:Employee>
                <rca:IDNP>0971710032310</rca:IDNP>
             </rca:Employee>
-            <rca:OperatingModes>1</rca:OperatingModes>
-            <rca:PersonIsJuridical>false</rca:PersonIsJuridical>
-            <rca:IDNX>2002003108639</rca:IDNX>
+<!--Usual, Minibus, IntercityBus, Taxi, RentACar not sure if is this????-->
+            <rca:OperatingModes>4</rca:OperatingModes>
+            <rca:PersonIsJuridical>true</rca:PersonIsJuridical>
+            <rca:IDNX>1013600029529</rca:IDNX>
             <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
+<!--  EMPTY,C,BL,HN,OR,ST,IL,AN,CR,OTHER;-->
             <rca:Territory>OTHER</rca:Territory>
          </rca:request>\r
       </rca:CalculateRCAIPremium>\r
@@ -2329,11 +2331,11 @@
    <soap:Body>\r
       <rca:GetFile>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>\r
+         <rca:SecurityToken>ae229464-4860-4f10-ac3b-16f767124ff4</rca:SecurityToken>\r
          
          <rca:fileRequest>\r
             <!--type: long-->\r
-            <rca:DocumentId>3744170</rca:DocumentId>\r
+            <rca:DocumentId>3744518</rca:DocumentId>\r
             <!--type: DocumentType - enumeration: [Contract,Demand,InsurancePolicy]-->\r
             <rca:DocumentType>InsurancePolicy</rca:DocumentType>\r
             <!--type: ContractType - enumeration: [RCAI,CV]-->\r
@@ -2495,7 +2497,7 @@
    <soap:Body>\r
       <rca:GetLastContractExpirationDate>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>\r
+         <rca:SecurityToken>2e253806-1727-44cc-8868-6b2b030642cf</rca:SecurityToken>\r
          
          <rca:request>\r
             <!--type: string IDNP -->\r
@@ -2613,8 +2615,8 @@
    <soap:Header/>\r
    <soap:Body>\r
       <rca:GetRcaDocumentByKey>\r
-         <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>
-         <rca:rcaDocumentId>8767606</rca:rcaDocumentId>
+         <rca:SecurityToken>ae229464-4860-4f10-ac3b-16f767124ff4</rca:SecurityToken>
+         <rca:rcaDocumentId>8768075</rca:rcaDocumentId>
       </rca:GetRcaDocumentByKey>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
@@ -2851,7 +2853,7 @@
    <soap:Body>\r
       <rca:SaveGreenCardDocument>\r
          <!--type: guid-->\r
-         <rca:SecurityToken>b404896e-4ea9-406d-beba-74999eb9a992</rca:SecurityToken>\r
+         <rca:SecurityToken>ae229464-4860-4f10-ac3b-16f767124ff4</rca:SecurityToken>\r
          
          <rca:request>\r
             <rca:Employee>
@@ -3055,7 +3057,7 @@
    <soap:Header/>\r
    <soap:Body>\r
       <rca:SaveRcaDocument>
-         <rca:SecurityToken>98df8ade-1ba4-4b1c-ac13-66f2b5a52448</rca:SecurityToken>
+         <rca:SecurityToken>2e253806-1727-44cc-8868-6b2b030642cf</rca:SecurityToken>
          <rca:request>
       
             <rca:Employee>

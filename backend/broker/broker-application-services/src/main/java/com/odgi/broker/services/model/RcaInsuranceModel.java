@@ -3,14 +3,14 @@ package com.odgi.broker.services.model;
 import java.time.LocalDateTime;
 
 public record RcaInsuranceModel(
-  long id,
+  long rcaDocumentId,
   String contractNr,
   EmployeeModel employeeModel,
   CompanyModel brokerModel,
   CompanyModel companyModel,
   PhysicalPersonModel physicalPersonModel,
   JuridicalPersonModel juridicalPersonModel,
-  VehicleModel vehicleModel,
+  InsuredVehicleModel insuredVehicleModel,
   LocalDateTime startDate,
   LocalDateTime expireDate,
   LocalDateTime paymentDate,
@@ -27,7 +27,7 @@ public record RcaInsuranceModel(
    * @param companyModel the insurance company who issues the insurance policies
    * @param physicalPersonModel info about physical person
    * @param juridicalPersonModel info about juridical person
-   * @param vehicleModel info about the car
+   * @param insuredVehicleModel info about the car
    * @param startDate the date when insurance is active
    * @param paymentDate the date when the payment was made
    */
@@ -37,43 +37,43 @@ public record RcaInsuranceModel(
     CompanyModel companyModel,
     PhysicalPersonModel physicalPersonModel,
     JuridicalPersonModel juridicalPersonModel,
-    VehicleModel vehicleModel,
+    InsuredVehicleModel insuredVehicleModel,
     LocalDateTime startDate,
     LocalDateTime paymentDate
   ) {
-    this(0, null, employeeModel, brokerModel, companyModel, physicalPersonModel, juridicalPersonModel, vehicleModel, startDate, null,
+    this(0, null, employeeModel, brokerModel, companyModel, physicalPersonModel, juridicalPersonModel, insuredVehicleModel, startDate, null,
       paymentDate, null, null);
   }
 
   /**
    * Constructor used for response
    *
-   * @param id internal identifier of rca system, returned by response
+   * @param rcaDocumentId internal identifier of rca system, returned by response
    * @param contractNr insurance contract number
    * @param brokerModel info about broker agent
    * @param companyModel info about insurance company
    * @param physicalPersonModel info about physical person
    * @param juridicalPersonModel info about juridical person
-   * @param vehicleModel info about the car
+   * @param insuredVehicleModel info about the car
    * @param startDate the date when insurance is active
    * @param expireDate the date when insurance expires
    * @param isUnlimitedPersons is unlimited
    * @param canceledModel is cancelled
    */
   public RcaInsuranceModel(
-    long id,
+    long rcaDocumentId,
     String contractNr,
     CompanyModel brokerModel,
     CompanyModel companyModel,
     PhysicalPersonModel physicalPersonModel,
     JuridicalPersonModel juridicalPersonModel,
-    VehicleModel vehicleModel,
+    InsuredVehicleModel insuredVehicleModel,
     LocalDateTime startDate,
     LocalDateTime expireDate,
     Boolean isUnlimitedPersons,
     CanceledModel canceledModel
   ) {
-    this(id, contractNr, null, brokerModel, companyModel, physicalPersonModel, juridicalPersonModel, vehicleModel, startDate, expireDate,
+    this(rcaDocumentId, contractNr, null, brokerModel, companyModel, physicalPersonModel, juridicalPersonModel, insuredVehicleModel, startDate, expireDate,
       null, isUnlimitedPersons, canceledModel);
   }
 }
