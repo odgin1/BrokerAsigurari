@@ -22,6 +22,13 @@ public final class JuridicalPersonModel implements IDNXIdentifiable {
     this.address = address;
   }
 
+  public JuridicalPersonModel(
+    String companyName,
+    String address
+  ) {
+    this(null, null, companyName, address);
+  }
+
   public UUID id() {
     return id;
   }

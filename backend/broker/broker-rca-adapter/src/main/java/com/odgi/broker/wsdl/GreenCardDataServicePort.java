@@ -1,13 +1,17 @@
 package com.odgi.broker.wsdl;
 
+import com.odgi.broker.services.model.CanceledModel;
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
 import com.odgi.broker.services.model.GreenCardInsuranceModel.GreenCardZoneId;
+import com.odgi.broker.services.model.TermInsurancePeriod;
 import md.rcaapi.generated.*;
 import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.logging.Logger;
+
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.*;
 
 public class GreenCardDataServicePort implements GreenCardDataService {
 
@@ -87,59 +91,33 @@ public class GreenCardDataServicePort implements GreenCardDataService {
 
   @Override
   public GreenCardInsuranceModel createGreenCardInsurance(GreenCardInsuranceModel greenCardInsuranceModel) {
-    EmployeeInput employeeInput = new EmployeeInput();
-    employeeInput.setIDNP(greenCardInsuranceModel.employeeModel().idnp().value());
-
-    CompanyModel brokerModel = new CompanyModel();
-    brokerModel.setIDNO(greenCardInsuranceModel.brokerModel().idno().value());
-
-    CompanyModel companyModel = new CompanyModel();
-    companyModel.setIDNO(greenCardInsuranceModel.companyModel().idno().value());
-
-    PhysicalPersonModel physicalPersonModel = null;
-    JuridicalPersonModel juridicalPersonModel = null;
-    if (greenCardInsuranceModel.physicalPersonModel() != null) {
-      physicalPersonModel = new PhysicalPersonModel();
-      physicalPersonModel.setIdentificationCode(greenCardInsuranceModel.physicalPersonModel().idnx().value());
-      physicalPersonModel.setFirstName(greenCardInsuranceModel.physicalPersonModel().firstName());
-      physicalPersonModel.setLastName(greenCardInsuranceModel.physicalPersonModel().lastName());
-      physicalPersonModel.setBirthDate(DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.physicalPersonModel().birthDate()));
-    } else if (greenCardInsuranceModel.juridicalPersonModel() != null) {
-      juridicalPersonModel = new JuridicalPersonModel(); //TODO add juridical data
-    }
-
-    VehicleModel vehicleModel = new VehicleModel();
-    vehicleModel.setRegistrationNumber(greenCardInsuranceModel.insuredVehicleModel().plateNr());
-    vehicleModel.setRegistrationCertificateNumber(greenCardInsuranceModel.insuredVehicleModel().registrationCertificateNr());
-
-    GreenCardZoneEnum greenCardZone = null;
-    if (greenCardInsuranceModel.greenCardZoneId().equals(GreenCardZoneId.EU)) {
-      greenCardZone = GreenCardZoneEnum.Z_3;
-    } else if (greenCardInsuranceModel.greenCardZoneId().equals(GreenCardZoneId.UKRAINE)) {
-      greenCardZone = GreenCardZoneEnum.Z_1;
-    }
-
-    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.startDate());
-    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.paymentDate());
-
     GreenCardDocumentModel greenCardDocumentModel = new GreenCardDocumentModel();
-    greenCardDocumentModel.setEmployee(employeeInput);
-    greenCardDocumentModel.setBroker(brokerModel);
-    greenCardDocumentModel.setCompany(companyModel);
-    greenCardDocumentModel.setInsuredPhysicalPerson(physicalPersonModel);
-    greenCardDocumentModel.setInsuredJuridicalPerson(juridicalPersonModel);
-
-    //TODO add optional InsuredTrailer
-    greenCardDocumentModel.setInsuredVehicle(vehicleModel);
+    greenCardDocumentModel.setEmployee(createEmployeeInput(greenCardInsuranceModel));
+    greenCardDocumentModel.setBroker(createBrokerModel(greenCardInsuranceModel));
+    greenCardDocumentModel.setCompany(createCompanyModel(greenCardInsuranceModel));
+    greenCardDocumentModel.setInsuredPhysicalPerson(createPhysicalPersonModel(greenCardInsuranceModel));
+    greenCardDocumentModel.setInsuredJuridicalPerson(createJuridicalPersonModel(greenCardInsuranceModel));
+    greenCardDocumentModel.setInsuredTrailer(null); //TODO add optional InsuredTrailer
+    greenCardDocumentModel.setInsuredVehicle(createVehicleModel(greenCardInsuranceModel));
+    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.getStartDate());
     greenCardDocumentModel.setStartDate(startDate);
+    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.getPaymentDate());
     greenCardDocumentModel.setPaymentDate(paymentDate);
-    greenCardDocumentModel.setTermInsurance(TermInsuranceEnum.M_12);
+    TermInsurancePeriod termInsurancePeriod = greenCardInsuranceModel.getTermInsurancePeriod();
+    TermInsuranceEnum termInsurance = TermInsuranceEnum.fromValue(termInsurancePeriod.value());
+    greenCardDocumentModel.setTermInsurance(termInsurance);
     greenCardDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
     greenCardDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
-
+    GreenCardZoneEnum greenCardZone = null;
+    if (greenCardInsuranceModel.getGreenCardZoneId().equals(GreenCardZoneId.EU)) {
+      greenCardZone = GreenCardZoneEnum.Z_3;
+    } else if (greenCardInsuranceModel.getGreenCardZoneId().equals(GreenCardZoneId.UKRAINE)) {
+      greenCardZone = GreenCardZoneEnum.Z_1;
+    }
     greenCardDocumentModel.setGreenCardZone(greenCardZone);
+
     GreenCardDocument greenCardDocument = saveGreenCardDocument(greenCardDocumentModel);
-    return new GreenCardInsuranceModel(greenCardDocument.getId(), greenCardDocument.getContractNumber());
+    return from(greenCardDocument);
   }
 
   private GreenCardDocument saveGreenCardDocument(GreenCardDocumentModel greenCardDocumentModel) {
@@ -163,10 +141,38 @@ public class GreenCardDataServicePort implements GreenCardDataService {
   }
 
   private static GreenCardInsuranceModel from(GreenCardDocument greenCardDocument) {
+    com.odgi.broker.services.model.PhysicalPersonModel physicalPersonModel = null;
+    com.odgi.broker.services.model.JuridicalPersonModel juridicalPersonModel = null;
+    Person person = greenCardDocument.getPerson();
+    if (person != null) {
+      if (person.isIsJuridical()) {
+        juridicalPersonModel = toJuridical(person);
+      } else {
+        physicalPersonModel = toPhysical(person);
+      }
+    }
+
+    CanceledModel canceledModel = null;
+    if (greenCardDocument.isIsCanceled()) {
+      canceledModel = new CanceledModel(
+        DateUtils.toLocalDateTime(greenCardDocument.getCanceledDate()),
+        greenCardDocument.getCanceledSum(),
+        greenCardDocument.getCanceledCoefficient()
+      );
+    }
+
     return new GreenCardInsuranceModel(
       greenCardDocument.getId(),
-      greenCardDocument.getContractNumber());
-    //TODO add the rest info
+      greenCardDocument.getContractNumber(),
+      toCompany(greenCardDocument.getBrokerAgent()),
+      toCompany(greenCardDocument.getCompany()),
+      physicalPersonModel,
+      juridicalPersonModel,
+      toVehicle(greenCardDocument.getVehicle()),
+      DateUtils.toLocalDateTime(greenCardDocument.getStartDate()),
+      DateUtils.toLocalDateTime(greenCardDocument.getExpiryDate()),
+      canceledModel
+    );
   }
 
 //  private static boolean validate(ArrayOfString arrayOfString) {

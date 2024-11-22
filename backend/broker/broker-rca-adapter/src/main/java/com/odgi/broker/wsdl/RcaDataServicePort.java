@@ -5,26 +5,20 @@ import com.odgi.broker.services.model.CalculateRCAIPremiumModel;
 import com.odgi.broker.services.model.CalculateRCAIPremiumResultModel;
 import com.odgi.broker.services.model.CanceledModel;
 import com.odgi.broker.services.model.DocumentFile;
-import com.odgi.broker.services.model.IDNX;
-import com.odgi.broker.services.model.InsuredVehicleModel;
 import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
 import md.rcaapi.generated.CalculateRCAIPremiumRequest;
 import md.rcaapi.generated.CalculateRCAIPremiumResponseModel;
-import md.rcaapi.generated.Company;
-import md.rcaapi.generated.CompanyModel;
 import md.rcaapi.generated.ContractType;
 import md.rcaapi.generated.DocumentType;
 import md.rcaapi.generated.EmployeeInput;
 import md.rcaapi.generated.GetFileRequest;
 import md.rcaapi.generated.GetFileResponseModel;
-import md.rcaapi.generated.JuridicalPersonModel;
 import md.rcaapi.generated.OperatingModeEnum;
 import md.rcaapi.generated.PaymentModeEnum;
 import md.rcaapi.generated.Person;
-import md.rcaapi.generated.PhysicalPersonModel;
 import md.rcaapi.generated.PossessionBaseEnum;
 import md.rcaapi.generated.RcaDocument;
 import md.rcaapi.generated.RcaDocumentByKeyResult;
@@ -33,13 +27,21 @@ import md.rcaapi.generated.RcaDocumentModel;
 import md.rcaapi.generated.RcaExportServiceSoap;
 import md.rcaapi.generated.TermInsuranceEnum;
 import md.rcaapi.generated.TerritoriesEnum;
-import md.rcaapi.generated.Vehicle;
-import md.rcaapi.generated.VehicleModel;
 import javax.xml.datatype.XMLGregorianCalendar;
-import java.time.Year;
 import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.logging.Logger;
+
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createBrokerModel;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createCompanyModel;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createEmployeeInput;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createJuridicalPersonModel;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createPhysicalPersonModel;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createVehicleModel;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toCompany;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toJuridical;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toPhysical;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toVehicle;
 
 public class RcaDataServicePort implements RcaDataService {
 
@@ -154,49 +156,22 @@ public class RcaDataServicePort implements RcaDataService {
 
   @Override
   public RcaInsuranceModel createRCAInsurance(RcaInsuranceModel rcaInsuranceModel) {
-    EmployeeInput employeeInput = new EmployeeInput();
-    employeeInput.setIDNP(rcaInsuranceModel.employeeModel().idnp().value());
-
-    CompanyModel brokerModel = new CompanyModel();
-    brokerModel.setIDNO(rcaInsuranceModel.brokerModel().idno().value());
-
-    CompanyModel companyModel = new CompanyModel();
-    companyModel.setIDNO(rcaInsuranceModel.companyModel().idno().value());
-
-    PhysicalPersonModel physicalPersonModel = null;
-    JuridicalPersonModel juridicalPersonModel = null;
-    if (rcaInsuranceModel.physicalPersonModel() != null) {
-      physicalPersonModel = new PhysicalPersonModel();
-      physicalPersonModel.setIdentificationCode(rcaInsuranceModel.physicalPersonModel().idnx().value());
-      physicalPersonModel.setFirstName(rcaInsuranceModel.physicalPersonModel().firstName());
-      physicalPersonModel.setLastName(rcaInsuranceModel.physicalPersonModel().lastName());
-      physicalPersonModel.setBirthDate(DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.physicalPersonModel().birthDate()));
-    } else if (rcaInsuranceModel.juridicalPersonModel() != null) {
-      juridicalPersonModel = new JuridicalPersonModel(); //TODO add juridical data
-    }
-
-    VehicleModel vehicleModel = new VehicleModel();
-    vehicleModel.setRegistrationNumber(rcaInsuranceModel.insuredVehicleModel().plateNr());
-    vehicleModel.setRegistrationCertificateNumber(rcaInsuranceModel.insuredVehicleModel().registrationCertificateNr());
-
-    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.startDate());
-    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.paymentDate());
-
     RcaDocumentModel rcaDocumentModel = new RcaDocumentModel();
-    rcaDocumentModel.setEmployee(employeeInput);
-    rcaDocumentModel.setBroker(brokerModel);
-    rcaDocumentModel.setCompany(companyModel);
-    rcaDocumentModel.setInsuredPhysicalPerson(physicalPersonModel);
-    rcaDocumentModel.setInsuredJuridicalPerson(juridicalPersonModel);
-
-    //TODO add optional InsuredTrailer
-    rcaDocumentModel.setInsuredVehicle(vehicleModel);
+    rcaDocumentModel.setEmployee(createEmployeeInput(rcaInsuranceModel));
+    rcaDocumentModel.setBroker(createBrokerModel(rcaInsuranceModel));
+    rcaDocumentModel.setCompany(createCompanyModel(rcaInsuranceModel));
+    rcaDocumentModel.setInsuredPhysicalPerson(createPhysicalPersonModel(rcaInsuranceModel));
+    rcaDocumentModel.setInsuredJuridicalPerson(createJuridicalPersonModel(rcaInsuranceModel));
+    rcaDocumentModel.setInsuredTrailer(null);//TODO add optional InsuredTrailer
+    rcaDocumentModel.setInsuredVehicle(createVehicleModel(rcaInsuranceModel));
+    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.getStartDate());
     rcaDocumentModel.setStartDate(startDate);
+    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.getPaymentDate());
     rcaDocumentModel.setPaymentDate(paymentDate);
     rcaDocumentModel.setTermInsurance(TermInsuranceEnum.M_12);
     rcaDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
-    rcaDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
     rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
+    rcaDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
 
     RcaDocument rcaDocumentResponse = saveRcaDocument(rcaDocumentModel);
     return from(rcaDocumentResponse);
@@ -228,9 +203,9 @@ public class RcaDataServicePort implements RcaDataService {
     Person person = rcaDocument.getPerson();
     if (person != null) {
       if (person.isIsJuridical()) {
-        juridicalPersonModel = fromJuridical(person);
+        juridicalPersonModel = toJuridical(person);
       } else {
-        physicalPersonModel = from(person);
+        physicalPersonModel = toPhysical(person);
       }
     }
 
@@ -246,47 +221,15 @@ public class RcaDataServicePort implements RcaDataService {
     return new RcaInsuranceModel(
       rcaDocument.getId(),
       rcaDocument.getContractNumber(),
-      from(rcaDocument.getBrokerAgent()),
-      from(rcaDocument.getCompany()),
+      toCompany(rcaDocument.getBrokerAgent()),
+      toCompany(rcaDocument.getCompany()),
       physicalPersonModel,
       juridicalPersonModel,
-      from(rcaDocument.getVehicle()),
+      toVehicle(rcaDocument.getVehicle()),
       DateUtils.toLocalDateTime(rcaDocument.getStartDate()),
       DateUtils.toLocalDateTime(rcaDocument.getExpiryDate()),
       rcaDocument.isUnlimitedPersons(),
       canceledModel
-    );
-  }
-
-  private static InsuredVehicleModel from(Vehicle vehicle) {
-    return new InsuredVehicleModel(
-      null,
-      vehicle.getRegistrationCertificateNumber(),
-      vehicle.getRegistrationNumber(),
-      vehicle.getMarkName(),
-      vehicle.getModel(),
-      Year.of(vehicle.getProductionYear()),
-      vehicle.getVinCode()
-    );
-  }
-
-  private static com.odgi.broker.services.model.PhysicalPersonModel from(Person person) {
-    return new com.odgi.broker.services.model.PhysicalPersonModel(null, person.getFirstName(), person.getLastName(), null, null);
-  }
-
-  private static com.odgi.broker.services.model.JuridicalPersonModel fromJuridical(Person person) {
-    return null; //TODO add juridical info
-  }
-
-  private static com.odgi.broker.services.model.CompanyModel from(Company company) {
-    return new com.odgi.broker.services.model.CompanyModel(
-      new IDNX(company.getCompanyIDNO()),
-      company.getName(),
-      company.getFullName(),
-      company.getAddress(),
-      company.getEmail(),
-      company.getWebPage(),
-      company.getPhone()
     );
   }
 

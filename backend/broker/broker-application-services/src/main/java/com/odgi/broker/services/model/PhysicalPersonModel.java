@@ -27,6 +27,13 @@ public final class PhysicalPersonModel implements IDNXIdentifiable {
     this.birthDate = birthDate;
   }
 
+  public PhysicalPersonModel(
+    @NotNull String firstName,
+    @NotNull String lastName
+  ) {
+    this(null, firstName, lastName, null, null);
+  }
+
   public static PhysicalPersonModel createPerson(
     String name,
     String surname,

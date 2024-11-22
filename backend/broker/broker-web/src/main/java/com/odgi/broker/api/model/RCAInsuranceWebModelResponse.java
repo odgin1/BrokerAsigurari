@@ -10,36 +10,36 @@ public record RCAInsuranceWebModelResponse(
 
   public static RCAInsuranceWebModelResponse from(RcaInsuranceModel rcaInsuranceModel) {
 
-    String id = null;
-    String firstName = null;
-    String lastName = null;
-    String companyName = null;
-    String idno = null;
+    String id;
+    String firstName;
+    String lastName;
+    String companyName;
+    String idno;
     PhysicalPersonWebModel physicalPersonWebModel = null;
     JuridicalPersonWebModel juridicalPersonWebModel = null;
-    if (rcaInsuranceModel.physicalPersonModel() != null) {
-      id = rcaInsuranceModel.physicalPersonModel().id().toString();
-      lastName = rcaInsuranceModel.physicalPersonModel().lastName();
-      firstName = rcaInsuranceModel.physicalPersonModel().firstName();
+    if (rcaInsuranceModel.getPhysicalPersonModel() != null) {
+      id = rcaInsuranceModel.getPhysicalPersonModel().id().toString();
+      lastName = rcaInsuranceModel.getPhysicalPersonModel().lastName();
+      firstName = rcaInsuranceModel.getPhysicalPersonModel().firstName();
       physicalPersonWebModel = new PhysicalPersonWebModel(id, firstName, lastName);
-    } else if (rcaInsuranceModel.juridicalPersonModel() != null) {
-      id = rcaInsuranceModel.juridicalPersonModel().id().toString();
-      companyName = rcaInsuranceModel.juridicalPersonModel().companyName();
-      idno = rcaInsuranceModel.juridicalPersonModel().idnx().value();
+    } else if (rcaInsuranceModel.getJuridicalPersonModel() != null) {
+      id = rcaInsuranceModel.getJuridicalPersonModel().id().toString();
+      companyName = rcaInsuranceModel.getJuridicalPersonModel().companyName();
+      idno = rcaInsuranceModel.getJuridicalPersonModel().idnx().value();
       juridicalPersonWebModel = new JuridicalPersonWebModel(id, companyName, idno);
     }
 
     VehicleWebModel vehicleWebModel = new VehicleWebModel(
-      rcaInsuranceModel.insuredVehicleModel().id().toString(),
-      rcaInsuranceModel.insuredVehicleModel().plateNr(),
-      rcaInsuranceModel.insuredVehicleModel().brand(),
-      rcaInsuranceModel.insuredVehicleModel().model(),
-      String.valueOf(rcaInsuranceModel.insuredVehicleModel().manufactureYear().getValue())
+      rcaInsuranceModel.getInsuredVehicleModel().id().toString(),
+      rcaInsuranceModel.getInsuredVehicleModel().plateNr(),
+      rcaInsuranceModel.getInsuredVehicleModel().brand(),
+      rcaInsuranceModel.getInsuredVehicleModel().model(),
+      String.valueOf(rcaInsuranceModel.getInsuredVehicleModel().manufactureYear().getValue())
     );
     return new RCAInsuranceWebModelResponse(
-      rcaInsuranceModel.contractNr(),
-      rcaInsuranceModel.startDate(),
-      rcaInsuranceModel.expireDate(),
+      rcaInsuranceModel.getContractNr(),
+      rcaInsuranceModel.getStartDate(),
+      rcaInsuranceModel.getExpireDate(),
       physicalPersonWebModel,
       juridicalPersonWebModel,
       vehicleWebModel
