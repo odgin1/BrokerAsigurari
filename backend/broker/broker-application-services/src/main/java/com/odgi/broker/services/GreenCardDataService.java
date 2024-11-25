@@ -1,4 +1,4 @@
-package com.odgi.broker.wsdl;
+package com.odgi.broker.services;
 
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;

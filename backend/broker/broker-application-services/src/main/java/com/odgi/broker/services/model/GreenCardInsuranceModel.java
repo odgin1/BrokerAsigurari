@@ -101,8 +101,4 @@ public final class GreenCardInsuranceModel extends BaseInsuranceModel {
       "} " + super.toString();
   }
 
-  public enum GreenCardZoneId {
-    EU, UKRAINE
-  }
-
 }

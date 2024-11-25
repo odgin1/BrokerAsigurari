@@ -15,6 +15,9 @@ import com.odgi.broker.dao.VehicleRepositoryImpl;
 import com.odgi.broker.dao.dto.PersonInsuranceDto;
 import com.odgi.broker.services.GeneralSettingsService;
 import com.odgi.broker.services.GeneralSettingsServiceImpl;
+import com.odgi.broker.services.GreenCardDataService;
+import com.odgi.broker.services.GreenCardInsuranceService;
+import com.odgi.broker.services.GreenCardInsuranceServiceImpl;
 import com.odgi.broker.services.InsuranceCompanyProviderService;
 import com.odgi.broker.services.InsuranceCompanyProviderServiceImpl;
 import com.odgi.broker.services.PersonService;
@@ -24,6 +27,7 @@ import com.odgi.broker.services.RcaInsuranceService;
 import com.odgi.broker.services.RcaInsuranceServiceImpl;
 import com.odgi.broker.services.VehicleService;
 import com.odgi.broker.services.VehicleServiceImpl;
+import com.odgi.broker.wsdl.GreenCardDataServicePort;
 import com.odgi.broker.wsdl.RcaDataServicePort;
 import com.odgi.broker.wsdl.RcaTokenHandler;
 import com.odgi.broker.wsdl.RcaTokenHolder;
@@ -65,7 +69,8 @@ public class BrokerApplication {
     return new InMemoryVehicleRepositoryImpl();
   }
 
-  @Bean PersonInsuranceRepository personInsuranceRepository() {
+  @Bean
+  PersonInsuranceRepository personInsuranceRepository() {
     return new PersonInsuranceRepository() {
       @Override
       public PersonInsuranceDto save(PersonInsuranceDto personInsuranceDto) {
@@ -76,8 +81,10 @@ public class BrokerApplication {
 
   @Bean
   public RcaInsuranceService rcaInsuranceService(RcaDataService rcaDataService, PersonService personService, VehicleService vehicleService,
-    InsuranceCompanyProviderService insuranceProviderService, GeneralSettingsService generalSettingsService, PersonInsuranceRepository personInsuranceRepository) {
-    return new RcaInsuranceServiceImpl(rcaDataService, personService, vehicleService, insuranceProviderService, generalSettingsService, personInsuranceRepository);
+    InsuranceCompanyProviderService insuranceProviderService, GeneralSettingsService generalSettingsService,
+    PersonInsuranceRepository personInsuranceRepository) {
+    return new RcaInsuranceServiceImpl(rcaDataService, personService, vehicleService, insuranceProviderService, generalSettingsService,
+      personInsuranceRepository);
   }
 
   @Bean
@@ -92,7 +99,20 @@ public class BrokerApplication {
 
   @Bean
   public RcaTokenHolder rcaTokenHolder(RcaExportServiceSoap rcaServicePort) {
-  return new RcaTokenHandler(TOKEN_REFRESH_ATTEMPT_55_SECONDS, rcaServicePort, Executors.newScheduledThreadPool(1));
+    return new RcaTokenHandler(TOKEN_REFRESH_ATTEMPT_55_SECONDS, rcaServicePort, Executors.newScheduledThreadPool(1));
+  }
+
+  @Bean
+  public GreenCardInsuranceService greenCardInsuranceService(GreenCardDataService greenCardDataService, PersonService personService, VehicleService vehicleService,
+    InsuranceCompanyProviderService insuranceProviderService, GeneralSettingsService generalSettingsService,
+    PersonInsuranceRepository personInsuranceRepository) {
+    return new GreenCardInsuranceServiceImpl(greenCardDataService, personService, vehicleService, insuranceProviderService, generalSettingsService,
+      personInsuranceRepository);
+  }
+
+  @Bean
+  public GreenCardDataService greenCardDataService (RcaTokenHolder rcaTokenHolder, RcaExportServiceSoap rcaServicePort) {
+    return new GreenCardDataServicePort(rcaTokenHolder, rcaServicePort);
   }
 
   @Bean
@@ -101,7 +121,7 @@ public class BrokerApplication {
   }
 
   @Bean
-  public InsuranceProviderCompanyRepository insuranceProviderCompanyRepository(){
+  public InsuranceProviderCompanyRepository insuranceProviderCompanyRepository() {
     return new InMemoryInsuranceProviderCompanyRepository(); //TODO add proper repo
   }
 
@@ -111,8 +131,8 @@ public class BrokerApplication {
   }
 
   @Bean
-  public GeneralSettingsRepository generalSettingsRepository(){
-  //    return new GeneralSettingsRepositoryImpl();
+  public GeneralSettingsRepository generalSettingsRepository() {
+    //    return new GeneralSettingsRepositoryImpl();
     return new InMemoryGeneralSettingsRepositoryImpl();
   }
 }

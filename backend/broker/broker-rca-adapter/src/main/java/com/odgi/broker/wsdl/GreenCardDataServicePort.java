@@ -1,9 +1,10 @@
 package com.odgi.broker.wsdl;
 
+import com.odgi.broker.services.GreenCardDataService;
 import com.odgi.broker.services.model.CanceledModel;
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
-import com.odgi.broker.services.model.GreenCardInsuranceModel.GreenCardZoneId;
+import com.odgi.broker.services.model.GreenCardZoneId;
 import com.odgi.broker.services.model.TermInsurancePeriod;
 import md.rcaapi.generated.*;
 import javax.xml.datatype.XMLGregorianCalendar;
@@ -115,7 +116,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
       greenCardZone = GreenCardZoneEnum.Z_1;
     }
     greenCardDocumentModel.setGreenCardZone(greenCardZone);
-
+    greenCardDocumentModel.setFiscalDocumentNumber("0015");//TODO Where to take this from??? Cec de casa sau nr contului catre plata
     GreenCardDocument greenCardDocument = saveGreenCardDocument(greenCardDocumentModel);
     return from(greenCardDocument);
   }

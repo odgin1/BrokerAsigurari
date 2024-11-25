@@ -2176,23 +2176,23 @@
          <!--type: guid-->
          <rca:SecurityToken>680a47a1-c3ac-4d41-b723-ed74c02573a6</rca:SecurityToken>
          <rca:request>
-         
+
             <rca:Employee>
                <!--type: string-->
                <rca:IDNP>0971710032310</rca:IDNP>
             </rca:Employee>
-            
+
             <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->
             <rca:GreenCardZone>Z1</rca:GreenCardZone>
-            
+
             <!--type: string-->
             <rca:IDNX>2002003108639</rca:IDNX>
-            
+
             <!--type: string-->
             <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
             <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->
             <rca:TermInsurance>d15</rca:TermInsurance>
-            
+
          </rca:request>
       </rca:CalculateRCAEPremium>
    </soap:Body>
@@ -2220,7 +2220,7 @@
       <rca:CalculateRCAI>\r
          <!--type: guid-->\r
          <rca:SecurityToken>2d1d1488-3343-4ce4-af05-e21ea19b1ce9t</rca:SecurityToken>\r
-         
+
          <rca:request>\r
             <!--type: boolean-->\r
             <rca:UnlimitedPersons>true</rca:UnlimitedPersons>\r
@@ -2228,13 +2228,13 @@
             <rca:OperatingModes>1</rca:OperatingModes>\r
             <!--type: boolean-->\r
             <rca:PersonIsJuridical>true</rca:PersonIsJuridical>\r
-            
+
             <!--type: string-->\r
             <rca:IDNX>quae divum incedo</rca:IDNX>\r
-            
+
             <!--type: string-->\r
             <rca:VehicleRegistrationCertificateNumber>verrantque per auras</rca:VehicleRegistrationCertificateNumber>\r
-            
+
             <rca:DrivingPersons>\r
                <!--Zero or more repetitions:-->\r
                <!--type: string-->\r
@@ -2272,11 +2272,49 @@
             </rca:Employee>
 <!--Usual, Minibus, IntercityBus, Taxi, RentACar not sure if is this????-->
             <rca:OperatingModes>4</rca:OperatingModes>
-            <rca:PersonIsJuridical>true</rca:PersonIsJuridical>
             <rca:IDNX>1013600029529</rca:IDNX>
             <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
 <!--  EMPTY,C,BL,HN,OR,ST,IL,AN,CR,OTHER;-->
             <rca:Territory>OTHER</rca:Territory>
+         </rca:request>\r
+      </rca:CalculateRCAIPremium>\r
+   </soap:Body>\r
+</soap:Envelope>]]></con:request>
+        <con:credentials>
+          <con:authType>No Authorization</con:authType>
+        </con:credentials>
+        <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+        <con:jmsPropertyConfig/>
+        <con:wsaConfig mustUnderstand="NONE" version="200508" action="http://172.30.255.11:5368/RcaExportService.asmx/RcaExportServiceSoap/CalculateRCAIPremiumRequest"/>
+        <con:wsrmConfig version="1.2"/>
+      </con:call>
+      <con:call id="45c644d0-5b44-4197-abc6-cb769b425739" name="Physical">
+        <con:settings>
+          <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+        </con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>https://rcaapi-test.bnm.md/RcaExportService.asmx</con:endpoint>
+        <con:request><![CDATA[<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:rca="http://172.30.255.11:5368/RcaExportService.asmx">\r
+   <soap:Header/>\r
+   <soap:Body>\r
+      <rca:CalculateRCAIPremium>\r
+               <!--type: guid-->
+         <rca:SecurityToken>3020ae8e-6ac2-4cab-89a7-f7c6e2261686</rca:SecurityToken>
+         <rca:request>
+
+            <rca:Employee>
+               <rca:IDNP>0971710032310</rca:IDNP>
+            </rca:Employee>
+
+<!--Usual, Minibus, IntercityBus, Taxi, RentACar not sure if is this????-->
+            <rca:OperatingModes>4</rca:OperatingModes>
+
+            <rca:IDNX>2002003108639</rca:IDNX>
+
+            <rca:VehicleRegistrationCertificateNumber>167105645</rca:VehicleRegistrationCertificateNumber>
+<!--  EMPTY,C,BL,HN,OR,ST,IL,AN,CR,OTHER;-->
+            <rca:Territory>OTHER</rca:Territory>
+
          </rca:request>\r
       </rca:CalculateRCAIPremium>\r
    </soap:Body>\r
@@ -2300,10 +2338,10 @@
    <soap:Header/>\r
    <soap:Body>\r
       <rca:CheckAccess>\r
-         
+
          <!--type: string-->\r
          <rca:login>gero et</rca:login>\r
-         
+
          <!--type: string-->\r
          <rca:password>sonoras imperio</rca:password>\r
       </rca:CheckAccess>\r
@@ -2332,7 +2370,7 @@
       <rca:GetFile>\r
          <!--type: guid-->\r
          <rca:SecurityToken>ae229464-4860-4f10-ac3b-16f767124ff4</rca:SecurityToken>\r
-         
+
          <rca:fileRequest>\r
             <!--type: long-->\r
             <rca:DocumentId>3744518</rca:DocumentId>\r
@@ -2341,7 +2379,7 @@
             <!--type: ContractType - enumeration: [RCAI,CV]-->\r
             <rca:ContractType>CV</rca:ContractType>\r
          </rca:fileRequest>\r
-         
+
       </rca:GetFile>\r
    </soap:Body>\r
 </soap:Envelope>]]></con:request>
@@ -2498,7 +2536,7 @@
       <rca:GetLastContractExpirationDate>\r
          <!--type: guid-->\r
          <rca:SecurityToken>2e253806-1727-44cc-8868-6b2b030642cf</rca:SecurityToken>\r
-         
+
          <rca:request>\r
             <!--type: string IDNP -->\r
             <rca:IDNX>2002003108639</rca:IDNX>\r
@@ -2532,7 +2570,7 @@
       <rca:GetLastContractExpirationDate>
          <!--type: guid-->
          <rca:SecurityToken>12b4500b-6292-4d6b-868a-91966d973a5e</rca:SecurityToken>
-         
+
          <rca:request>
             <!--type: string IDNP -->
             <rca:IDNX>2002003108639</rca:IDNX>
@@ -2701,7 +2739,7 @@
       <rca:SaveGreenCardCompensation>\r
          <!--type: guid-->\r
          <rca:SecurityToken>gero et</rca:SecurityToken>\r
-         
+
          <rca:record>\r
             <!--type: long-->\r
             <rca:Id>10</rca:Id>\r
@@ -2713,7 +2751,7 @@
             <rca:CountryId>10</rca:CountryId>\r
             <!--type: long-->\r
             <rca:CurrencyId>10</rca:CurrencyId>\r
-            
+
             <!--type: string-->\r
             <rca:ContractNumber>ventos tempestatesque</rca:ContractNumber>\r
             <!--type: dateTime-->\r
@@ -2732,15 +2770,15 @@
             <rca:PreliminaryDamageSum>1000.00</rca:PreliminaryDamageSum>\r
             <!--type: decimal-->\r
             <rca:PreliminaryDamageSumLei>1000.00</rca:PreliminaryDamageSumLei>\r
-            
+
             <!--type: string-->\r
             <rca:ReferenceNumberInternal>iovis rapidum iaculata</rca:ReferenceNumberInternal>\r
-            
+
             <!--type: string-->\r
             <rca:ReferenceNumberExternal>speluncis abdidit</rca:ReferenceNumberExternal>\r
             <!--type: boolean-->\r
             <rca:HasAccidentTime>true</rca:HasAccidentTime>\r
-            
+
             <rca:DamageModifications>\r
                <!--Zero or more repetitions:-->\r
                <rca:GreenCardDamageModificationInput>\r
@@ -2756,13 +2794,13 @@
                   <rca:Date>2018-02-04T16:35:59+02:00</rca:Date>\r
                </rca:GreenCardDamageModificationInput>\r
             </rca:DamageModifications>\r
-            
+
             <rca:LegitimatePersons>\r
                <!--Zero or more repetitions:-->\r
                <rca:GCCompensationLegitimatePersonInput>\r
                   <!--type: boolean-->\r
                   <rca:IsRefused>true</rca:IsRefused>\r
-                  
+
                   <!--type: string-->\r
                   <rca:Description>rapidum iaculata e</rca:Description>\r
                   <!--type: dateTime-->\r
@@ -2771,25 +2809,25 @@
                   <rca:PaymentDate>2015-08-24T02:09:23</rca:PaymentDate>\r
                   <!--type: dateTime-->\r
                   <rca:DecisionDate>2015-06-18T01:07:00+03:00</rca:DecisionDate>\r
-                  
+
                   <rca:Person>\r
-                     
+
                      <!--type: string-->\r
                      <rca:PersonalCode>imperio premit</rca:PersonalCode>\r
-                     
+
                      <!--type: string-->\r
                      <rca:AlternativePersonalCode>quisquam numen</rca:AlternativePersonalCode>\r
                   </rca:Person>\r
-                  
+
                   <rca:Vehicle>\r
-                     
+
                      <!--type: string-->\r
                      <rca:RegistrationCertificateNumber>ac vinclis</rca:RegistrationCertificateNumber>\r
-                     
+
                      <!--type: string-->\r
                      <rca:RegistrationNumber>ac vinclis</rca:RegistrationNumber>\r
                   </rca:Vehicle>\r
-                  
+
                   <rca:DamageSums>\r
                      <!--Zero or more repetitions:-->\r
                      <rca:GreenCardDamageSumInput>\r
@@ -2809,27 +2847,27 @@
                   </rca:DamageSums>\r
                </rca:GCCompensationLegitimatePersonInput>\r
             </rca:LegitimatePersons>\r
-            
+
             <rca:InsuredPerson>\r
-               
+
                <!--type: string-->\r
                <rca:PersonalCode>austris aeoliam</rca:PersonalCode>\r
-               
+
                <!--type: string-->\r
                <rca:AlternativePersonalCode>sciret dare</rca:AlternativePersonalCode>\r
             </rca:InsuredPerson>\r
-            
+
             <rca:InsuredVehicle>\r
-               
+
                <!--type: string-->\r
                <rca:RegistrationCertificateNumber>dare iussus</rca:RegistrationCertificateNumber>\r
-               
+
                <!--type: string-->\r
                <rca:RegistrationNumber>bella gero</rca:RegistrationNumber>\r
             </rca:InsuredVehicle>\r
-            
+
             <rca:Employee>\r
-               
+
                <!--type: string-->\r
                <rca:IDNP>dedit qui foedere</rca:IDNP>\r
             </rca:Employee>\r
@@ -2854,43 +2892,43 @@
       <rca:SaveGreenCardDocument>\r
          <!--type: guid-->\r
          <rca:SecurityToken>ae229464-4860-4f10-ac3b-16f767124ff4</rca:SecurityToken>\r
-         
+
          <rca:request>\r
             <rca:Employee>
                <!-- Sveta -->
                <rca:IDNP>0971710032310</rca:IDNP>
             </rca:Employee>
-     
+
             <rca:Company>
                <!-- Astera-->
                <rca:IDNO>1006600032750</rca:IDNO>
             </rca:Company>
-    
+
             <rca:Broker>
                <rca:IDNO>1013600029529</rca:IDNO>
             </rca:Broker>
-            
+
             <rca:InsuredPhysicalPerson>
                <rca:IdentificationCode>2002003108639</rca:IdentificationCode>
                <rca:LastName>vARSILOvSCHI</rca:LastName>
                <rca:FirstName>IULIAn</rca:FirstName>
                <rca:BirthDate>1986-08-12</rca:BirthDate>
             </rca:InsuredPhysicalPerson>
-  
+
             <rca:InsuredVehicle>
                <rca:RegistrationNumber>JYL937</rca:RegistrationNumber>
                <rca:RegistrationCertificateNumber>167105645</rca:RegistrationCertificateNumber>
             </rca:InsuredVehicle>
- 
+
 
             <rca:StartDate>2024-11-30T06:54:29</rca:StartDate>
             <rca:PaymentDate>2024-11-11T18:59:19+03:00</rca:PaymentDate>
             <!--type: TermInsuranceEnum - enumeration: [d15,m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11,m12]-->
-<!--            <rca:TermInsurance>d15</rca:TermInsurance>-->
+            <rca:TermInsurance>d15</rca:TermInsurance>
             <!--type: PaymentModeEnum - enumeration: [Cash,Transfer]-->
-<!--            <rca:PaymentMode>Cash</rca:PaymentMode>-->
-<!--            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>-->
-<!--            <rca:PossessionBase>Property</rca:PossessionBase>-->
+            <rca:PaymentMode>Cash</rca:PaymentMode>
+            <rca:FiscalDocumentNumber>0014</rca:FiscalDocumentNumber>
+            <rca:PossessionBase>Property</rca:PossessionBase>
             <!--type: GreenCardZoneEnum - enumeration: [Z1,Z3]-->\r
             <rca:GreenCardZone>Z3</rca:GreenCardZone>\r
          </rca:request>\r
@@ -2918,7 +2956,7 @@
       <rca:SaveRcaCompensation>\r
          <!--type: guid-->\r
          <rca:SecurityToken>gero et</rca:SecurityToken>\r
-         
+
          <rca:record>\r
             <!--type: long-->\r
             <rca:Id>10</rca:Id>\r
@@ -2928,7 +2966,7 @@
             <rca:AccidentDate>2013-11-23T16:44:07</rca:AccidentDate>\r
             <!--type: long-->\r
             <rca:RegionId>10</rca:RegionId>\r
-            
+
             <!--type: string-->\r
             <rca:ContractNumber>ventos tempestatesque</rca:ContractNumber>\r
             <!--type: dateTime-->\r
@@ -2941,42 +2979,42 @@
             <rca:DemandDate>2002-06-24T18:46:32+03:00</rca:DemandDate>\r
             <!--type: boolean-->\r
             <rca:IsSolved>true</rca:IsSolved>\r
-            
+
             <!--type: string-->\r
             <rca:ReferenceNumberInternal>iovis rapidum iaculata</rca:ReferenceNumberInternal>\r
             <!--type: decimal-->\r
             <rca:PreliminaryDamageSum>1000.00</rca:PreliminaryDamageSum>\r
             <!--type: boolean-->\r
             <rca:HasAccidentTime>true</rca:HasAccidentTime>\r
-            
+
             <rca:Employee>\r
-               
+
                <!--type: string-->\r
                <rca:IDNP>profundum quippe ferant</rca:IDNP>\r
             </rca:Employee>\r
-            
+
             <rca:GuiltyPerson>\r
-               
+
                <!--type: string-->\r
                <rca:PersonalCode>nubibus ignem disiecitque</rca:PersonalCode>\r
-               
+
                <!--type: string-->\r
                <rca:AlternativePersonalCode>ac vinclis et</rca:AlternativePersonalCode>\r
             </rca:GuiltyPerson>\r
-            
+
             <rca:InsuredPerson>\r
-               
+
                <!--type: string-->\r
                <rca:PersonalCode>rapidum iaculata e</rca:PersonalCode>\r
-               
+
                <!--type: string-->\r
                <rca:AlternativePersonalCode>caelumque profundum</rca:AlternativePersonalCode>\r
             </rca:InsuredPerson>\r
-            
+
             <rca:LegitimatePersons>\r
                <!--Zero or more repetitions:-->\r
                <rca:RcaCompensationLegitimatePersonInput>\r
-                  
+
                   <!--type: string-->\r
                   <rca:Description>circum claustra</rca:Description>\r
                   <!--type: dateTime-->\r
@@ -2985,16 +3023,16 @@
                   <rca:IsRefused>true</rca:IsRefused>\r
                   <!--type: dateTime-->\r
                   <rca:RefusalDate>2015-11-05T06:47:14</rca:RefusalDate>\r
-                  
+
                   <rca:Person>\r
-                     
+
                      <!--type: string-->\r
                      <rca:PersonalCode>quisquam numen</rca:PersonalCode>\r
-                     
+
                      <!--type: string-->\r
                      <rca:AlternativePersonalCode>ac vinclis</rca:AlternativePersonalCode>\r
                   </rca:Person>\r
-                  
+
                   <rca:DamageSums>\r
                      <!--Zero or more repetitions:-->\r
                      <rca:RcaCompensationDamageSumInput>\r
@@ -3006,18 +3044,18 @@
                         <rca:DamageDate>2008-08-06T17:17:00+03:00</rca:DamageDate>\r
                      </rca:RcaCompensationDamageSumInput>\r
                   </rca:DamageSums>\r
-                  
+
                   <rca:Vehicle>\r
-                     
+
                      <!--type: string-->\r
                      <rca:RegistrationCertificateNumber>talia flammato secum</rca:RegistrationCertificateNumber>\r
-                     
+
                      <!--type: string-->\r
                      <rca:RegistrationNumber>austris aeoliam</rca:RegistrationNumber>\r
                   </rca:Vehicle>\r
                </rca:RcaCompensationLegitimatePersonInput>\r
             </rca:LegitimatePersons>\r
-            
+
             <rca:DamageModifications>\r
                <!--Zero or more repetitions:-->\r
                <rca:RcaDamageModificationInput>\r
@@ -3027,12 +3065,12 @@
                   <rca:Date>2016-02-07T20:34:15+02:00</rca:Date>\r
                </rca:RcaDamageModificationInput>\r
             </rca:DamageModifications>\r
-            
+
             <rca:InsuredVehicle>\r
-               
+
                <!--type: string-->\r
                <rca:RegistrationCertificateNumber>rates evertitque aequora</rca:RegistrationCertificateNumber>\r
-               
+
                <!--type: string-->\r
                <rca:RegistrationNumber>volutans nimborum in</rca:RegistrationNumber>\r
             </rca:InsuredVehicle>\r
@@ -3092,10 +3130,10 @@
             <!-- Provided after payment -->
             <rca:PaymentDate>2024-11-30T00:00:00.000</rca:PaymentDate>
             
-<!-- Optional 12 default     <rca:TermInsurance>m12</rca:TermInsurance>  -->
-<!-- Optional  Numerar         <rca:PaymentMode>Transfer</rca:PaymentMode>-->
-<!-- Optional     PossessionBaseId 1       <rca:PossessionBase>Property</rca:PossessionBase>-->
-<!--Optional      Mod obisnuit       <rca:OperatingMode>Usual</rca:OperatingMode>-->
+            <rca:TermInsurance>m12</rca:TermInsurance>  
+            <rca:PaymentMode>Transfer</rca:PaymentMode>
+            <rca:PossessionBase>Property</rca:PossessionBase>
+            <rca:OperatingMode>Usual</rca:OperatingMode>
          </rca:request>
       </rca:SaveRcaDocument>
    </soap:Body>\r

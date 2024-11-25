@@ -4,12 +4,12 @@ import com.odgi.broker.services.model.CalculateRCAEPremiumResultModel;
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceDto;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
-import com.odgi.broker.services.model.GreenCardInsuranceModel.GreenCardZoneId;
+import com.odgi.broker.services.model.GreenCardZoneId;
 import com.odgi.broker.services.model.TermInsurancePeriod;
 
 public interface GreenCardInsuranceService {
 
-  GreenCardInsuranceModel createRCAInsurance(GreenCardInsuranceDto gcInsuranceDto);
+  GreenCardInsuranceModel createGreenCardInsurance(GreenCardInsuranceDto gcInsuranceDto);
 
   DocumentFile getDocumentFile(long documentId);
 

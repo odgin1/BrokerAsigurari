@@ -172,6 +172,7 @@ public class RcaDataServicePort implements RcaDataService {
     rcaDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
     rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
     rcaDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
+    rcaDocumentModel.setFiscalDocumentNumber("0014"); //TODO Where to take this from??? Cec de casa sau nr contului catre plata
 
     RcaDocument rcaDocumentResponse = saveRcaDocument(rcaDocumentModel);
     return from(rcaDocumentResponse);
