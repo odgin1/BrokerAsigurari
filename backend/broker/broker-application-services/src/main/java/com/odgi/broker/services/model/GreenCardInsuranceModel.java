@@ -37,6 +37,35 @@ public final class GreenCardInsuranceModel extends BaseInsuranceModel {
   }
 
   /**
+   * Constructor used for request
+   *
+   * @param employeeModel the employee user responsible for using rca services
+   * @param brokerModel the broker on behalf of who issues the insurance policies
+   * @param companyModel the insurance company who issues the insurance policies
+   * @param physicalPersonModel info about physical person
+   * @param juridicalPersonModel info about juridical person
+   * @param insuredVehicleModel info about the car
+   * @param startDate the date when insurance is active
+   * @param paymentDate the date when the payment was made
+   */
+  public GreenCardInsuranceModel(
+    EmployeeModel employeeModel,
+    CompanyModel brokerModel,
+    CompanyModel companyModel,
+    PhysicalPersonModel physicalPersonModel,
+    JuridicalPersonModel juridicalPersonModel,
+    InsuredVehicleModel insuredVehicleModel,
+    LocalDateTime startDate,
+    LocalDateTime paymentDate,
+    GreenCardZoneId greenCardZoneId,
+    TermInsurancePeriod termInsurancePeriod
+    ) {
+    this(0, null, employeeModel, brokerModel, companyModel,
+      physicalPersonModel, juridicalPersonModel, insuredVehicleModel,
+      startDate, null, paymentDate, greenCardZoneId, termInsurancePeriod, null);
+  }
+
+  /**
    * Constructor used for response
    *
    * @param documentId internal identifier of gc system, returned by response

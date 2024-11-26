@@ -97,7 +97,7 @@ public class RcaDataServicePort implements RcaDataService {
       response = rcaServicePort.calculateRCAIPremium(rcaTokenHolder.getToken(), request);
     } catch (Exception e) {
       log.severe(String.format("calculateRCAIPremium failed with ErrorMessage: %s", e.getMessage()));
-      throw new RcaDataException("Could not get getRcaDocumentByKey", e);
+      throw new RcaDataException("Could not get calculateRCAIPremium", e);
     }
     if (!response.isIsSuccess()) {
       String errorMessage = response.getErrorMessage();

@@ -1,9 +1,12 @@
 package com.odgi.broker.wsdl;
 
 import com.odgi.broker.services.GreenCardDataService;
+import com.odgi.broker.services.model.CalculateRCAEPremiumModel;
+import com.odgi.broker.services.model.CalculateRCAEPremiumResultModel;
 import com.odgi.broker.services.model.CanceledModel;
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
+import com.odgi.broker.services.model.GreenCardVehicleCategory;
 import com.odgi.broker.services.model.GreenCardZoneId;
 import com.odgi.broker.services.model.TermInsurancePeriod;
 import md.rcaapi.generated.*;
@@ -53,6 +56,40 @@ public class GreenCardDataServicePort implements GreenCardDataService {
   }
 
   @Override
+  public CalculateRCAEPremiumResultModel calculateRCAEPremium(CalculateRCAEPremiumModel calculateRCAEPremiumModel) {
+    CalculateRCAEPremiumResponseModel response;
+    try {
+      CalculateRCAEPremiumRequest request = new CalculateRCAEPremiumRequest();
+      EmployeeInput employeeInput = new EmployeeInput();
+      employeeInput.setIDNP(calculateRCAEPremiumModel.employeeModel().idnp().value());
+      request.setEmployee(employeeInput);
+      request.setIDNX(calculateRCAEPremiumModel.personIdnx().value());
+      request.setGreenCardZone(GreenCardZoneEnum.fromValue(calculateRCAEPremiumModel.greenCardZoneId().value()));
+      request.setTermInsurance(TermInsuranceEnum.fromValue(calculateRCAEPremiumModel.termInsurance().value()));
+      request.setVehicleRegistrationCertificateNumber(calculateRCAEPremiumModel.vehicleRegistrationCertificateNumber());
+      response = rcaServicePort.calculateRCAEPremium(rcaTokenHolder.getToken(), request);
+    } catch (Exception e) {
+      log.severe(String.format("calculateRCAEPremium failed with ErrorMessage: %s", e.getMessage()));
+      throw new RcaDataException("Could not get calculateRCAEPremium", e);
+    }
+    if (!response.isIsSuccess()) {
+      String errorMessage = response.getErrorMessage();
+      log.severe(String.format("calculateRCAEPremium failed with ErrorMessage: %s", errorMessage));
+      throw RcaDataException.of("Could not get calculateRCAEPremium", errorMessage);
+    }
+    return new CalculateRCAEPremiumResultModel(
+      response.getPrimeSum(),
+      response.getPrimeSumMDL(),
+      response.getExchangeRate(),
+      GreenCardVehicleCategory.valueOf(response.getVehicleCategory().value()),
+      response.getPersonName(),
+      response.getVehicleMark(),
+      response.getVehicleModel(),
+      response.getVehicleRegistrationNumber()
+    );
+  }
+
+  @Override
   public GreenCardInsuranceModel getGreenCardDocumentById(long id) {
     GreenCardDocumentByKeyResult response;
     try {
@@ -70,7 +107,7 @@ public class GreenCardDataServicePort implements GreenCardDataService {
   }
 
   @Override
-  public DocumentFile getDocumentContent(long id) {
+  public DocumentFile getDocumentFile(long id) {
     GetFileResponseModel fileResponseModel;
     try {
       GetFileRequest request = new GetFileRequest();
@@ -176,17 +213,4 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     );
   }
 
-//  private static boolean validate(ArrayOfString arrayOfString) {
-//    List<String> errors = arrayOfString.getString();
-//    for (String error : errors) {
-//      if (validate(error)) {
-//        return true;
-//      }
-//    }
-//    return false;
-//  }
-//
-//  private static boolean validate(String errorMessage) {
-//    return errorMessage == null || !errorMessage.equals(RcaTokenHandler.NOT_AUTHORIZED_FOR_IP_ERROR_MESSAGE);
-//  }
 }

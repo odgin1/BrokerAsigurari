@@ -12,3 +12,4 @@
 ### Verify what kind of data can/has to be saved and persisted
 ### Create consent page
 ### Caching
+### Check all mandatory fields in RCA soap context
