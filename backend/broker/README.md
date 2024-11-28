@@ -13,3 +13,4 @@
 ### Create consent page
 ### Caching
 ### Check all mandatory fields in RCA soap context
+### Do an authorization check on each of REST operations to verify if the operation is allowed to be done by the user in the context of his identity. Ex: the user cannot access, or modify data of a resource (vehicles) he is not allowed for. Do we need a ResourceAccessTable?
