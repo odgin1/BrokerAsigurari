@@ -1,7 +1,9 @@
 package com.odgi.broker.api;
 
+import com.odgi.broker.api.model.VehicleWebModel;
 import com.odgi.broker.services.model.InsuredVehicleModel;
 import com.odgi.broker.services.VehicleService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,24 +26,40 @@ public class VehicleController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<InsuredVehicleModel> getVehicleById(@PathVariable UUID id) {
-    Optional<InsuredVehicleModel> vehicleModel = vehicleService.getVehicleById(id);
-    return ResponseEntity.of(vehicleModel);
+  public ResponseEntity<VehicleWebModel> getVehicleById(@PathVariable UUID id) {
+    Optional<InsuredVehicleModel> vehicleModelOpt = vehicleService.getVehicleById(id);
+    if (vehicleModelOpt.isPresent()) {
+      // Map domain model to web model
+      VehicleWebModel webModel = VehicleWebModel.toWebModel(vehicleModelOpt.get());
+      return ResponseEntity.ok(webModel);
+    } else {
+      return ResponseEntity.notFound().build();
+    }
   }
 
   @PostMapping
-  public ResponseEntity<InsuredVehicleModel> createVehicle(@Validated @RequestBody InsuredVehicleModel insuredVehicleModel) {
-    InsuredVehicleModel createdInsuredVehicleModel = vehicleService.createVehicle(insuredVehicleModel);
-    return new ResponseEntity<>(createdInsuredVehicleModel, HttpStatus.CREATED);
+  public ResponseEntity<VehicleWebModel> createVehicle(@Validated @RequestBody VehicleWebModel vehicleWebModel) {
+    // Map web model to domain model
+    InsuredVehicleModel domainModel = VehicleWebModel.toModel(vehicleWebModel);
+    InsuredVehicleModel createdDomainModel = vehicleService.createVehicle(domainModel);
+
+    // Map back to web model for response
+    VehicleWebModel createdWebModel = VehicleWebModel.toWebModel(createdDomainModel);
+    return new ResponseEntity<>(createdWebModel, HttpStatus.CREATED);
   }
 
   @PutMapping
-  public ResponseEntity<InsuredVehicleModel> updateVehicle(@Validated @RequestBody InsuredVehicleModel insuredVehicleModel) {
-    InsuredVehicleModel updatedInsuredVehicleModel = vehicleService.updateVehicle(insuredVehicleModel);
-    if (updatedInsuredVehicleModel != null) {
-      return new ResponseEntity<>(updatedInsuredVehicleModel, HttpStatus.OK);
+  public ResponseEntity<VehicleWebModel> updateVehicle(@Validated @Valid @RequestBody VehicleWebModel vehicleWebModel) {
+    // Map web model to domain model
+    InsuredVehicleModel domainModel = VehicleWebModel.toModel(vehicleWebModel);
+    InsuredVehicleModel updatedDomainModel = vehicleService.updateVehicle(domainModel);
+
+    if (updatedDomainModel != null) {
+      // Convert updated domain model back to web model
+      VehicleWebModel updatedWebModel = VehicleWebModel.toWebModel(updatedDomainModel);
+      return ResponseEntity.ok(updatedWebModel);
     } else {
-      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+      return ResponseEntity.notFound().build();
     }
   }
 
@@ -52,8 +70,11 @@ public class VehicleController {
   }
 
   @GetMapping
-  public ResponseEntity<List<InsuredVehicleModel>> getAllVehicles() {
-    List<InsuredVehicleModel> insuredVehicleModels = vehicleService.getAllVehicles();
-    return new ResponseEntity<>(insuredVehicleModels, HttpStatus.OK);
-  }
-}
+  public ResponseEntity<List<VehicleWebModel>> getAllVehicles() {
+    List<InsuredVehicleModel> domainModels = vehicleService.getAllVehicles();
+    // Map each to web model
+    List<VehicleWebModel> webModels = domainModels.stream()
+      .map(VehicleWebModel::toWebModel)
+      .toList();
+    return ResponseEntity.ok(webModels);
+  }}

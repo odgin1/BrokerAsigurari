@@ -49,7 +49,7 @@ public class PersonServiceImpl implements PersonService {
   }
 
   private PhysicalPersonModel toPerson(PersonDto personDto) {
-    return new PhysicalPersonModel(personDto.id(), personDto.name(), personDto.surname(), new IDNX(personDto.civilNumber()),
+    return new PhysicalPersonModel(personDto.id(), personDto.firstName(), personDto.lastName(), new IDNX(personDto.civilNumber()),
       personDto.birthDate());
   }
 

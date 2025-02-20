@@ -1,0 +1,48 @@
+### 1.Register User
+POST http://localhost:12000/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "firstname": "Ali",
+  "lastname": "Bouali",
+  "email":  "alibou@mail.com",
+  "password": "password",
+  "role":  "ADMIN"
+}
+
+> {% client.global.set("auth-token-var", response.body.access_token);  %}
+
+
+### 2.Create a new vehicle
+POST http://localhost:12000/api/v1/vehicles
+Authorization: Bearer {{auth-token-var}}
+Content-Type: application/json
+
+{
+  "registrationCertificateNr": "167105645",
+  "plateNr": "JYL937",
+  "brand": "Opel",
+  "model": "Astra",
+  "manufactureYear": "2010",
+  "vinCode": "WAUZZZ4L49D013701"
+}
+
+### Query vehicles
+GET http://localhost:12000/api/v1/vehicles
+Authorization: Bearer {{auth-token-var}}
+
+### Update one vehicle
+PUT http://localhost:12000/api/v1/vehicles
+Authorization: Bearer {{auth-token-var}}
+Content-Type: application/json
+
+{
+  "id": "4fdf33b7-c95e-40ea-835d-2a10e86650cc",
+  "plateNr": "JYD111",
+  "registrationCertificateNr": "167105111"
+}
+
+
+### Query vehicles one more time
+GET http://localhost:12000/api/v1/vehicles
+Authorization: Bearer {{auth-token-var}}

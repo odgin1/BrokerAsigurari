@@ -1,19 +1,23 @@
 package com.odgi.broker.services.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.Year;
 import java.util.Objects;
 import java.util.UUID;
 
 public class InsuredVehicleModel implements IDNXIdentifiable {
 
-  private final UUID id;
-  private final String registrationCertificateNr;
-  private final String plateNr;
-  private final String brand;
-  private final String model;
-  private final Year manufactureYear;
-  private final String vinCode;
-  private final IDNX idnv;
+  private UUID id;
+  private String registrationCertificateNr;
+  private String plateNr;
+  private String brand;
+  private String model;
+  private Year manufactureYear;
+  private String vinCode;
+  private IDNX idnv;
+
+  public InsuredVehicleModel() {
+  }
 
   public InsuredVehicleModel(
     UUID id,
@@ -80,6 +84,43 @@ public class InsuredVehicleModel implements IDNXIdentifiable {
 
   public IDNX idnx() {
     return idnv;
+  }
+
+  @JsonProperty("idnx")
+  public String getIdnxValue() {
+    return (idnv != null) ? idnv.value() : null;
+  }
+
+  public void setId(UUID id) {
+    this.id = id;
+  }
+
+  public void setRegistrationCertificateNr(String registrationCertificateNr) {
+    this.registrationCertificateNr = registrationCertificateNr;
+  }
+
+  public void setPlateNr(String plateNr) {
+    this.plateNr = plateNr;
+  }
+
+  public void setBrand(String brand) {
+    this.brand = brand;
+  }
+
+  public void setModel(String model) {
+    this.model = model;
+  }
+
+  public void setManufactureYear(Year manufactureYear) {
+    this.manufactureYear = manufactureYear;
+  }
+
+  public void setVinCode(String vinCode) {
+    this.vinCode = vinCode;
+  }
+
+  public void setIdnv(IDNX idnv) {
+    this.idnv = idnv;
   }
 
   @Override

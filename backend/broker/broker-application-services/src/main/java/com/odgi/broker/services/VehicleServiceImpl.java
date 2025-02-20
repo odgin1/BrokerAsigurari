@@ -24,8 +24,10 @@ public class VehicleServiceImpl implements VehicleService {
 
   @Override
   public InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel) {
-    VehicleDto vehicleDto = vehicleRepository.createVehicle(VehicleServiceImpl.toVehicleDto(insuredVehicleModel));
-    return VehicleServiceImpl.toVehicle(vehicleDto);
+    UUID id = UUID.randomUUID();
+    vehicleRepository.createVehicle(id, VehicleServiceImpl.toVehicleDto(insuredVehicleModel));
+    Optional<VehicleDto> vehicleDto = vehicleRepository.getVehicleById(id);
+    return vehicleDto.map(VehicleServiceImpl::toVehicle).orElse(null);
   }
 
   @Override

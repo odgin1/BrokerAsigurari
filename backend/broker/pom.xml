@@ -63,6 +63,7 @@
     <module>broker-web</module>
     <module>broker-rca-adapter</module>
     <module>broker-application-services</module>
+      <module>broker-server</module>
   </modules>
 
 </project>

@@ -9,7 +9,7 @@ public interface VehicleRepository {
 
   Optional<VehicleDto> getVehicleById(UUID id);
 
-  VehicleDto createVehicle(VehicleDto vehicle);
+  void createVehicle(UUID uuid, VehicleDto vehicle);
 
   VehicleDto updateVehicle(VehicleDto vehicle);
 

@@ -34,11 +34,13 @@ public record RCAInsuranceWebModelResponse(
     }
 
     VehicleWebModel vehicleWebModel = new VehicleWebModel(
-      rcaInsuranceModel.getInsuredVehicleModel().id().toString(),
+      rcaInsuranceModel.getInsuredVehicleModel().id(),
+      rcaInsuranceModel.getInsuredVehicleModel().registrationCertificateNr(),
       rcaInsuranceModel.getInsuredVehicleModel().plateNr(),
       rcaInsuranceModel.getInsuredVehicleModel().brand(),
       rcaInsuranceModel.getInsuredVehicleModel().model(),
-      String.valueOf(rcaInsuranceModel.getInsuredVehicleModel().manufactureYear().getValue())
+      rcaInsuranceModel.getInsuredVehicleModel().manufactureYear(),
+      rcaInsuranceModel.getInsuredVehicleModel().vinCode()
     );
     return new RCAInsuranceWebModelResponse(
       rcaInsuranceModel.getContractNr(),
@@ -71,11 +73,13 @@ public record RCAInsuranceWebModelResponse(
     }
 
     VehicleWebModel vehicleWebModel = new VehicleWebModel(
-      greenCardInsuranceModel.getInsuredVehicleModel().id().toString(),
+      greenCardInsuranceModel.getInsuredVehicleModel().id(),
+      greenCardInsuranceModel.getInsuredVehicleModel().registrationCertificateNr(),
       greenCardInsuranceModel.getInsuredVehicleModel().plateNr(),
       greenCardInsuranceModel.getInsuredVehicleModel().brand(),
       greenCardInsuranceModel.getInsuredVehicleModel().model(),
-      String.valueOf(greenCardInsuranceModel.getInsuredVehicleModel().manufactureYear().getValue())
+      greenCardInsuranceModel.getInsuredVehicleModel().manufactureYear(),
+      greenCardInsuranceModel.getInsuredVehicleModel().vinCode()
     );
     return new RCAInsuranceWebModelResponse(
       greenCardInsuranceModel.getContractNr(),

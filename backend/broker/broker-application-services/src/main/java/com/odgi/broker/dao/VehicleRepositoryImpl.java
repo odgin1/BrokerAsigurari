@@ -1,26 +1,24 @@
 package com.odgi.broker.dao;
 
 import com.odgi.broker.dao.dto.VehicleDto;
-import com.odgi.broker.datasource.DataSourceFactory;
-
-import javax.sql.DataSource;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import javax.sql.DataSource;
 
 public class VehicleRepositoryImpl implements VehicleRepository {
 
   private final DataSource dataSource;
 
-  public VehicleRepositoryImpl() {
-    this.dataSource = DataSourceFactory.getDataSource();
-  }
-
-  private Connection getConnection() throws SQLException {
-    return dataSource.getConnection();
+  public VehicleRepositoryImpl(DataSource dataSource) {
+    this.dataSource = dataSource;
   }
 
   @Override
@@ -45,11 +43,11 @@ public class VehicleRepositoryImpl implements VehicleRepository {
   }
 
   @Override
-  public VehicleDto createVehicle(VehicleDto vehicle) {
-    String sql = "INSERT INTO vehicle (id, registration_certificate_nr, plate_nr, brand, model, manufacture_year, vin_code) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+  public void createVehicle(UUID id, VehicleDto vehicle) {
+    String sql = "INSERT INTO vehicle (id, registration_certificate_nr, plate_nr, brand, model, manufacture_year, vin_code) VALUES (?, ?, ?, ?, ?, ?, ?)";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-      pstmt.setString(1, vehicle.id().toString());
+      pstmt.setString(1, id.toString());
       pstmt.setString(2, vehicle.registrationCertificateNr());
       pstmt.setString(3, vehicle.plateNr());
       pstmt.setString(4, vehicle.brand());
@@ -58,12 +56,10 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       pstmt.setString(7, vehicle.vinCode());
 
       pstmt.executeUpdate();
-      return vehicle;
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
     }
-    return null;
   }
 
   @Override
@@ -108,9 +104,15 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     try (Connection conn = getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
 
       while (rs.next()) {
-        VehicleDto vehicle = new VehicleDto(UUID.fromString(rs.getString("id")), rs.getString("registration_certificate_nr"),
-          rs.getString("plate_nr"), rs.getString("brand"), rs.getString("model"), Year.parse(rs.getString("manufacture_year")),
-          rs.getString("vin_code"));
+        VehicleDto vehicle = new VehicleDto(
+          UUID.fromString(rs.getString("id")),
+          rs.getString("registration_certificate_nr"),
+          rs.getString("plate_nr"),
+          rs.getString("brand"),
+          rs.getString("model"),
+          rs.getString("manufacture_year") == null ? null :Year.parse(rs.getString("manufacture_year")),
+          rs.getString("vin_code")
+        );
         vehicles.add(vehicle);
       }
     } catch (SQLException e) {
@@ -118,5 +120,9 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       //TODO Log the exception, rethrow it, or handle it as needed
     }
     return vehicles;
+  }
+
+  private Connection getConnection() throws SQLException {
+    return dataSource.getConnection();
   }
 }

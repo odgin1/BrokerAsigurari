@@ -20,9 +20,8 @@ public class InMemoryVehicleRepositoryImpl implements VehicleRepository {
   }
 
   @Override
-  public VehicleDto createVehicle(VehicleDto vehicle) {
+  public void createVehicle(UUID uuid, VehicleDto vehicle) {
     vehicles.add(vehicle);
-    return vehicle;
   }
 
   @Override
