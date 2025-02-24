@@ -3,11 +3,11 @@ package com.odgi.broker.wsdl;
 import jakarta.xml.ws.Holder;
 import md.rcaapi.generated.AuthorizationInfo;
 import md.rcaapi.generated.RcaExportServiceSoap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.Scanner;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class RcaTokenHandler implements RcaTokenHolder {
 
@@ -15,7 +15,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
   private static final String USERNAME = "USER474TEST6927";
   private static final String PASSWORD = "gbdkEPEs8k32Zj";
   private static final AuthorizationInfo authorizationInfo;
-  private static final Logger logger = Logger.getLogger(RcaTokenHandler.class.getName());
+  private static final Logger LOGGER = LoggerFactory.getLogger(RcaTokenHandler.class);
 
   private final RcaExportServiceSoap port;
   private final ScheduledExecutorService scheduler;
@@ -67,11 +67,9 @@ public class RcaTokenHandler implements RcaTokenHolder {
       port.authenticate(new Holder<>(authorizationInfo), authenticationResult);
       token = authenticationResult.value;
       System.out.println("Token created: " + token);
-      logger.log(
-        Level.CONFIG, String.format("Token created successfully, token: %s, thread: %s", token, Thread.currentThread().getName()));
+      LOGGER.info(String.format("Token created successfully, token: %s, thread: %s", token, Thread.currentThread().getName()));
     } catch (Exception e) {
-      logger.log(Level.SEVERE,
-        String.format("Failed to generate new token, old token %s, thread: %s", token, Thread.currentThread().getName()), e);
+      LOGGER.error(String.format("Failed to generate new token, old token %s, thread: %s", token, Thread.currentThread().getName()), e);
       token = INVALID_TOKEN_UUID;
     }
 

@@ -9,11 +9,11 @@ public interface VehicleService {
 
   Optional<InsuredVehicleModel> getVehicleById(UUID id);
 
-  InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel);
+  InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel) throws NotExecutedOperationException;
 
-  InsuredVehicleModel updateVehicle(InsuredVehicleModel insuredVehicleModel);
+  InsuredVehicleModel updateVehicle(InsuredVehicleModel insuredVehicleModel) throws NotExecutedOperationException;
 
-  void deleteVehicle(UUID id);
+  void deleteVehicle(UUID id) throws NotExecutedOperationException;
 
   List<InsuredVehicleModel> getAllVehicles(); // Method to retrieve all vehicles
 }

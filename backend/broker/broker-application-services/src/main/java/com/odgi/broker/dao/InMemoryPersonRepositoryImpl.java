@@ -20,19 +20,20 @@ public class InMemoryPersonRepositoryImpl implements PersonRepository {
   }
 
   @Override
-  public PersonDto createPerson(String id, PersonDto person) {
+  public int createPerson(String id, PersonDto person) {
     personDtos.add(person);
-    return person;
+    return 0;
   }
 
   @Override
-  public PersonDto updatePerson(PersonDto person) {
-    return null;
+  public int updatePerson(PersonDto person) {
+    return 0;
   }
 
   @Override
-  public void deletePerson(UUID id) {
+  public int deletePerson(UUID id) {
     personDtos.removeIf(personDto -> personDto.id().equals(id));
+    return 0;
   }
 
   @Override

@@ -43,6 +43,6 @@ Content-Type: application/json
 }
 
 
-### Query vehicles one more time
-GET http://localhost:12000/api/v1/vehicles
+### Delete vehicle by id
+DELETE http://localhost:12000/api/v1/vehicles/e32cec7f-b612-4725-8d78-4485cdf1c970
 Authorization: Bearer {{auth-token-var}}

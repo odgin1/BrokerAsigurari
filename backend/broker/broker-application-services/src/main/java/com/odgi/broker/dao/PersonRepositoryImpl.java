@@ -44,7 +44,7 @@ public class PersonRepositoryImpl implements PersonRepository {
   }
 
   @Override
-  public PersonDto createPerson(String id, PersonDto person) {
+  public int createPerson(String id, PersonDto person) {
     String sql = "INSERT INTO person (id, first_name, last_name, civil_number, birth_date) VALUES (?, ?, ?, ?, ?)";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -54,17 +54,16 @@ public class PersonRepositoryImpl implements PersonRepository {
       pstmt.setString(4, person.civilNumber());
       pstmt.setDate(5, person.birthDate() == null ? null : Date.valueOf(person.birthDate()));
 
-      pstmt.executeUpdate();
-      return person.cloneIt(UUID.fromString(id));
+      return pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
     }
-    return null;
+    return 0;
   }
 
   @Override
-  public PersonDto updatePerson(PersonDto person) {
+  public int updatePerson(PersonDto person) {
     String sql = "UPDATE person SET first_name = ?, last_name = ?, civil_number = ?, birth_date = ? WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -74,27 +73,27 @@ public class PersonRepositoryImpl implements PersonRepository {
       pstmt.setDate(4, Date.valueOf(person.birthDate()));
       pstmt.setString(5, person.id().toString());
 
-      pstmt.executeUpdate();
-      return person.cloneIt();
+      return pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
     }
-    return null;
+    return 0;
   }
 
   @Override
-  public void deletePerson(UUID id) {
+  public int deletePerson(UUID id) {
     String sql = "DELETE FROM person WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
       pstmt.setString(1, id.toString());
 
-      pstmt.executeUpdate();
+      return pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
     }
+    return 0;
   }
 
   @Override

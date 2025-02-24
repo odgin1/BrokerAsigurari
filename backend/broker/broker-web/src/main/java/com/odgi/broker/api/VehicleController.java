@@ -1,6 +1,7 @@
 package com.odgi.broker.api;
 
 import com.odgi.broker.api.model.VehicleWebModel;
+import com.odgi.broker.services.NotExecutedOperationException;
 import com.odgi.broker.services.model.InsuredVehicleModel;
 import com.odgi.broker.services.VehicleService;
 import jakarta.validation.Valid;
@@ -38,34 +39,48 @@ public class VehicleController {
   }
 
   @PostMapping
-  public ResponseEntity<VehicleWebModel> createVehicle(@Validated @RequestBody VehicleWebModel vehicleWebModel) {
-    // Map web model to domain model
-    InsuredVehicleModel domainModel = VehicleWebModel.toModel(vehicleWebModel);
-    InsuredVehicleModel createdDomainModel = vehicleService.createVehicle(domainModel);
+  public ResponseEntity<Object> createVehicle(@Validated @RequestBody VehicleWebModel vehicleWebModel) {
+    try {
+      // Map web model to domain model
+      InsuredVehicleModel domainModel = VehicleWebModel.toModel(vehicleWebModel);
+      InsuredVehicleModel createdDomainModel = null;
+      createdDomainModel = vehicleService.createVehicle(domainModel);
 
-    // Map back to web model for response
-    VehicleWebModel createdWebModel = VehicleWebModel.toWebModel(createdDomainModel);
-    return new ResponseEntity<>(createdWebModel, HttpStatus.CREATED);
-  }
-
-  @PutMapping
-  public ResponseEntity<VehicleWebModel> updateVehicle(@Validated @Valid @RequestBody VehicleWebModel vehicleWebModel) {
-    // Map web model to domain model
-    InsuredVehicleModel domainModel = VehicleWebModel.toModel(vehicleWebModel);
-    InsuredVehicleModel updatedDomainModel = vehicleService.updateVehicle(domainModel);
-
-    if (updatedDomainModel != null) {
-      // Convert updated domain model back to web model
-      VehicleWebModel updatedWebModel = VehicleWebModel.toWebModel(updatedDomainModel);
-      return ResponseEntity.ok(updatedWebModel);
-    } else {
-      return ResponseEntity.notFound().build();
+      // Map back to web model for response
+      VehicleWebModel createdWebModel = VehicleWebModel.toWebModel(createdDomainModel);
+      return new ResponseEntity<>(createdWebModel, HttpStatus.CREATED);
+    } catch (NotExecutedOperationException e) {
+      return ResponseEntity.status(HttpStatus.CONFLICT).body(e.get());
     }
   }
 
+  @PutMapping
+  public ResponseEntity<Object> updateVehicle(@Validated @Valid @RequestBody VehicleWebModel vehicleWebModel) {
+    try {
+      // Map web model to domain model
+      InsuredVehicleModel domainModel = VehicleWebModel.toModel(vehicleWebModel);
+      InsuredVehicleModel updatedDomainModel = null;
+      updatedDomainModel = vehicleService.updateVehicle(domainModel);
+      if (updatedDomainModel != null) {
+        // Convert updated domain model back to web model
+        VehicleWebModel updatedWebModel = VehicleWebModel.toWebModel(updatedDomainModel);
+        return ResponseEntity.ok(updatedWebModel);
+      } else {
+        return ResponseEntity.notFound().build();
+      }
+    } catch (NotExecutedOperationException e) {
+      return ResponseEntity.status(HttpStatus.CONFLICT).body(e.get());
+    }
+
+  }
+
   @DeleteMapping("/{id}")
-  public ResponseEntity<Void> deleteVehicle(@PathVariable UUID id) {
-    vehicleService.deleteVehicle(id);
+  public ResponseEntity<Object> deleteVehicle(@PathVariable UUID id) {
+    try {
+      vehicleService.deleteVehicle(id);
+    } catch (NotExecutedOperationException e) {
+      return ResponseEntity.status(HttpStatus.CONFLICT).body(e.get());
+    }
     return new ResponseEntity<>(HttpStatus.NO_CONTENT);
   }
 

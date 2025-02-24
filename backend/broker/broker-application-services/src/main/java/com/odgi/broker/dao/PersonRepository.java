@@ -9,11 +9,11 @@ public interface PersonRepository {
 
   Optional<PersonDto> getPersonById(UUID id);
 
-  PersonDto createPerson(String id, PersonDto person);
+  int createPerson(String id, PersonDto person);
 
-  PersonDto updatePerson(PersonDto person);
+  int updatePerson(PersonDto person);
 
-  void deletePerson(UUID id);
+  int deletePerson(UUID id);
 
   List<PersonDto> getAllPersons();
 

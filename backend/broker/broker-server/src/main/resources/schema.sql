@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS insurance_provider_company
   company_name VARCHAR(50)
 );
 
+-- INSERT INTO insurance_provider_company (id, idnx, company_name) VALUES ('8b8b3cb6-245f-498e-86cb-692fceb3a841', '1006600032751', 'Moldasig');
+-- INSERT INTO insurance_provider_company (id, idnx, company_name) VALUES ('01f8a611-d469-4db9-8476-05e5c6bf3d25', '1006600032750', 'Asterra');
 -- ========================================
 -- 4) person (maps to PersonDto)
 -- ========================================

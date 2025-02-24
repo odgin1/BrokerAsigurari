@@ -20,18 +20,23 @@ public class InMemoryVehicleRepositoryImpl implements VehicleRepository {
   }
 
   @Override
-  public void createVehicle(UUID uuid, VehicleDto vehicle) {
+  public int createVehicle(UUID uuid, VehicleDto vehicle) {
     vehicles.add(vehicle);
+    return 1;
   }
 
   @Override
-  public VehicleDto updateVehicle(VehicleDto vehicle) {
-    return null;
+  public int updateVehicle(VehicleDto vehicle) {
+    return 0;
   }
 
   @Override
-  public void deleteVehicle(UUID id) {
-    vehicles.removeIf(vehicle -> vehicle.id().equals(id));
+  public int deleteVehicle(UUID id) {
+    boolean removed = vehicles.removeIf(vehicle -> vehicle.id().equals(id));
+    if (removed) {
+      return 1;
+    }
+    return 0;
   }
 
   @Override

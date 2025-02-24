@@ -23,22 +23,29 @@ public class VehicleServiceImpl implements VehicleService {
   }
 
   @Override
-  public InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel) {
+  public InsuredVehicleModel createVehicle(InsuredVehicleModel insuredVehicleModel) throws NotExecutedOperationException {
     UUID id = UUID.randomUUID();
-    vehicleRepository.createVehicle(id, VehicleServiceImpl.toVehicleDto(insuredVehicleModel));
+    if (vehicleRepository.createVehicle(id, VehicleServiceImpl.toVehicleDto(insuredVehicleModel)) == 0) {
+      throw new NotExecutedOperationException("vehicle", insuredVehicleModel.id(), "create");
+    }
     Optional<VehicleDto> vehicleDto = vehicleRepository.getVehicleById(id);
     return vehicleDto.map(VehicleServiceImpl::toVehicle).orElse(null);
   }
 
   @Override
-  public InsuredVehicleModel updateVehicle(InsuredVehicleModel insuredVehicleModel) {
-    VehicleDto vehicleDto = vehicleRepository.updateVehicle(VehicleServiceImpl.toVehicleDto(insuredVehicleModel));
-    return VehicleServiceImpl.toVehicle(vehicleDto);
+  public InsuredVehicleModel updateVehicle(InsuredVehicleModel insuredVehicleModel) throws NotExecutedOperationException {
+    if (vehicleRepository.updateVehicle(VehicleServiceImpl.toVehicleDto(insuredVehicleModel)) == 0) {
+      throw new NotExecutedOperationException("vehicle", insuredVehicleModel.id(), "update");
+    }
+    Optional<VehicleDto> vehicleDto = vehicleRepository.getVehicleById(insuredVehicleModel.id());
+    return vehicleDto.map(VehicleServiceImpl::toVehicle).orElse(null);
   }
 
   @Override
-  public void deleteVehicle(UUID id) {
-    vehicleRepository.deleteVehicle(id);
+  public void deleteVehicle(UUID id) throws NotExecutedOperationException {
+    if (vehicleRepository.deleteVehicle(id) == 0) {
+      throw new NotExecutedOperationException("vehicle", id, "delete");
+    }
   }
 
   @Override

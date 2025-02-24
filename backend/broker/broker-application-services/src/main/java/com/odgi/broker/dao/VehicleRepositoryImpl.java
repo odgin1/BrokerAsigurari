@@ -43,7 +43,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
   }
 
   @Override
-  public void createVehicle(UUID id, VehicleDto vehicle) {
+  public int createVehicle(UUID id, VehicleDto vehicle) {
     String sql = "INSERT INTO vehicle (id, registration_certificate_nr, plate_nr, brand, model, manufacture_year, vin_code) VALUES (?, ?, ?, ?, ?, ?, ?)";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -55,15 +55,16 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       pstmt.setString(6, vehicle.manufactureYear() != null ? String.valueOf(vehicle.manufactureYear().getValue()) : null);
       pstmt.setString(7, vehicle.vinCode());
 
-      pstmt.executeUpdate();
+      return pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
     }
+    return 0;
   }
 
   @Override
-  public VehicleDto updateVehicle(VehicleDto vehicle) {
+  public int updateVehicle(VehicleDto vehicle) {
     String sql = "UPDATE vehicle SET registration_certificate_nr = ?, plate_nr = ?, brand = ?, model = ?, manufacture_year = ?, vin_code = ? WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
@@ -75,26 +76,26 @@ public class VehicleRepositoryImpl implements VehicleRepository {
       pstmt.setString(6, vehicle.vinCode());
       pstmt.setString(7, vehicle.id().toString());
 
-      pstmt.executeUpdate();
-      return vehicle;
+      return pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
     }
-    return null;
+    return 0;
   }
 
   @Override
-  public void deleteVehicle(UUID id) {
+  public int deleteVehicle(UUID id) {
     String sql = "DELETE FROM vehicle WHERE id = ?";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
       pstmt.setString(1, id.toString());
 
-      pstmt.executeUpdate();
+      return pstmt.executeUpdate();
     } catch (SQLException e) {
       e.printStackTrace();
     }
+    return 0;
   }
 
   @Override

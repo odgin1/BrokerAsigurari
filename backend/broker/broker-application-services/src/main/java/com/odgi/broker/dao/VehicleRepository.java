@@ -9,11 +9,11 @@ public interface VehicleRepository {
 
   Optional<VehicleDto> getVehicleById(UUID id);
 
-  void createVehicle(UUID uuid, VehicleDto vehicle);
+  int createVehicle(UUID uuid, VehicleDto vehicle);
 
-  VehicleDto updateVehicle(VehicleDto vehicle);
+  int updateVehicle(VehicleDto vehicle);
 
-  void deleteVehicle(UUID id);
+  int deleteVehicle(UUID id);
 
   List<VehicleDto> getAllVehicles(); // Method to retrieve all vehicles
 }

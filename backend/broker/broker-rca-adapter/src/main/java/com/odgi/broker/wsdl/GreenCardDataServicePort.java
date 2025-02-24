@@ -10,17 +10,18 @@ import com.odgi.broker.services.model.GreenCardVehicleCategory;
 import com.odgi.broker.services.model.GreenCardZoneId;
 import com.odgi.broker.services.model.TermInsurancePeriod;
 import md.rcaapi.generated.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.ZonedDateTime;
 import java.util.List;
-import java.util.logging.Logger;
 
 import static com.odgi.broker.wsdl.CommonDataServicePortHelper.*;
 
 public class GreenCardDataServicePort implements GreenCardDataService {
 
   //TODO: Add proper logging
-  Logger log = Logger.getLogger(this.getClass().getName());
+  private static final Logger LOGGER = LoggerFactory.getLogger(GreenCardDataServicePort.class);
   private final RcaTokenHolder rcaTokenHolder;
   private final RcaExportServiceSoap rcaServicePort;
 
@@ -39,14 +40,14 @@ public class GreenCardDataServicePort implements GreenCardDataService {
         DateUtils.toXMLGregorianCalendar(endDate)
       );
     } catch (Exception e) {
-      log.severe(
+      LOGGER.error(
         String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, expireDate: %s", e.getMessage(), startDate,
           endDate));
       throw new RcaDataException("Could not get RcaDocumentKeysList", e);
     }
     String errorMessage = rcaDocumentKeysList.getErrorMessage();
     if (errorMessage != null) {
-      log.severe(
+      LOGGER.error(
         String.format("getRcaDocumentKeysList failed with ErrorMessage: %s, startDate: %s, expireDate: %s", errorMessage, startDate,
           endDate));
       throw RcaDataException.of("Could not get RcaDocumentKeysList", errorMessage);
@@ -69,12 +70,12 @@ public class GreenCardDataServicePort implements GreenCardDataService {
       request.setVehicleRegistrationCertificateNumber(calculateRCAEPremiumModel.vehicleRegistrationCertificateNumber());
       response = rcaServicePort.calculateRCAEPremium(rcaTokenHolder.getToken(), request);
     } catch (Exception e) {
-      log.severe(String.format("calculateRCAEPremium failed with ErrorMessage: %s", e.getMessage()));
+      LOGGER.error(String.format("calculateRCAEPremium failed with ErrorMessage: %s", e.getMessage()));
       throw new RcaDataException("Could not get calculateRCAEPremium", e);
     }
     if (!response.isIsSuccess()) {
       String errorMessage = response.getErrorMessage();
-      log.severe(String.format("calculateRCAEPremium failed with ErrorMessage: %s", errorMessage));
+      LOGGER.error(String.format("calculateRCAEPremium failed with ErrorMessage: %s", errorMessage));
       throw RcaDataException.of("Could not get calculateRCAEPremium", errorMessage);
     }
     return new CalculateRCAEPremiumResultModel(
@@ -95,12 +96,12 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     try {
       response = rcaServicePort.getGreenCardDocumentByKey(rcaTokenHolder.getToken(), id);
     } catch (Exception e) {
-      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
+      LOGGER.error(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
       throw new RcaDataException("Could not get getRcaDocumentByKey", e);
     }
     String errorMessage = response.getErrorMessage();
     if (errorMessage != null) {
-      log.severe(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
+      LOGGER.error(String.format("getRcaDocumentByKey failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
       throw RcaDataException.of("Could not get getRcaDocumentByKey", errorMessage);
     }
     return from(response.getItem());
@@ -116,12 +117,12 @@ public class GreenCardDataServicePort implements GreenCardDataService {
       request.setDocumentType(DocumentType.INSURANCE_POLICY);
       fileResponseModel = rcaServicePort.getFile(rcaTokenHolder.getToken(), request);
     } catch (Exception e) {
-      log.severe(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
+      LOGGER.error(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", e.getMessage(), id));
       throw new RcaDataException("Could not invoke getFile", e);
     }
     if (!fileResponseModel.isIsSuccess()) {
       String errorMessage = fileResponseModel.getErrorMessage();
-      log.severe(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
+      LOGGER.error(String.format("getFile failed with ErrorMessage: %s, rcaDocumentId: %s", errorMessage, id));
       throw new RcaDataException("Could not get file");
     }
     return new DocumentFile(fileResponseModel.getFileContent(), fileResponseModel.getURL());
@@ -163,13 +164,13 @@ public class GreenCardDataServicePort implements GreenCardDataService {
     try {
       response = rcaServicePort.saveGreenCardDocument(rcaTokenHolder.getToken(), greenCardDocumentModel);
     } catch (Exception e) {
-      log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", e));
+      LOGGER.error(String.format("saveGreenCardDocument failed with ErrorMessage: %s", e));
       throw new RcaDataException("Failed to query saveGreenCardDocument", e);
     }
     if (!response.isSuccess()) {
       ArrayOfString errorMessage = response.getErrors();
       if (errorMessage != null) {
-        log.severe(String.format("saveGreenCardDocument failed with ErrorMessage: %s", errorMessage.getString()));
+        LOGGER.error(String.format("saveGreenCardDocument failed with ErrorMessage: %s", errorMessage.getString()));
         throw RcaDataException.of("Failed to query saveGreenCardDocument", errorMessage.getString());
       } else {
         throw new RcaDataException("Failed to query saveGreenCardDocument");

@@ -1,9 +1,9 @@
 package com.odgi.broker.services;
 
-import com.odgi.broker.services.model.IDNX;
-import com.odgi.broker.services.model.PhysicalPersonModel;
 import com.odgi.broker.dao.PersonRepository;
 import com.odgi.broker.dao.dto.PersonDto;
+import com.odgi.broker.services.model.IDNX;
+import com.odgi.broker.services.model.PhysicalPersonModel;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -24,22 +24,31 @@ public class PersonServiceImpl implements PersonService {
   }
 
   @Override
-  public PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel) {
+  public PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel) throws NotExecutedOperationException {
     PersonDto personDto = toPersonDto(physicalPersonModel);
-    PersonDto createdPersonDto = personRepository.createPerson(UUID.randomUUID().toString(), personDto);
-    return toPerson(createdPersonDto);
+    if (personRepository.createPerson(UUID.randomUUID().toString(), personDto) == 0) {
+      throw new NotExecutedOperationException("person", physicalPersonModel.id(), "create");
+    }
+    Optional<PersonDto> createdPersonDto = personRepository.getPersonById(physicalPersonModel.id());
+    return toPerson(createdPersonDto.get());
   }
 
   @Override
-  public PhysicalPersonModel updatePerson(PhysicalPersonModel physicalPersonModel) {
+  public PhysicalPersonModel updatePerson(PhysicalPersonModel physicalPersonModel) throws NotExecutedOperationException {
     PersonDto personDto = toPersonDto(physicalPersonModel);
-    PersonDto updatedPersonDto = personRepository.updatePerson(personDto);
-    return updatedPersonDto != null ? toPerson(updatedPersonDto) : null;
+    if (personRepository.updatePerson(personDto) == 0) {
+      throw new NotExecutedOperationException("person", physicalPersonModel.id(), "update");
+    }
+    Optional<PersonDto> updatedPersonDto = personRepository.getPersonById(physicalPersonModel.id());
+
+    return updatedPersonDto.map(this::toPerson).orElse(null);
   }
 
   @Override
-  public void deletePerson(UUID id) {
-    personRepository.deletePerson(id);
+  public void deletePerson(UUID id) throws NotExecutedOperationException {
+    if (personRepository.deletePerson(id) == 0) {
+      throw new NotExecutedOperationException("person", id, "delete");
+    }
   }
 
   @Override

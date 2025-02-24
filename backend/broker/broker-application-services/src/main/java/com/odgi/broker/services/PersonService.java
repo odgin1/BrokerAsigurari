@@ -9,11 +9,11 @@ public interface PersonService {
 
   Optional<PhysicalPersonModel> getPersonById(UUID id);
 
-  PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel);
+  PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel) throws NotExecutedOperationException;
 
-  PhysicalPersonModel updatePerson(PhysicalPersonModel physicalPersonModel);
+  PhysicalPersonModel updatePerson(PhysicalPersonModel physicalPersonModel) throws NotExecutedOperationException;
 
-  void deletePerson(UUID id);
+  void deletePerson(UUID id) throws NotExecutedOperationException;
 
   List<PhysicalPersonModel> getAllPersons();
 }

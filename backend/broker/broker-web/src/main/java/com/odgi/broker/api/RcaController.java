@@ -9,6 +9,11 @@ import com.odgi.broker.services.RcaInsuranceService;
 import com.odgi.broker.services.model.CalculateRCAIPremiumResultModel;
 import com.odgi.broker.services.model.DocumentFile;
 import com.odgi.broker.services.model.RcaInsuranceModel;
+import com.odgi.broker.wsdl.RcaDataException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,6 +25,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/rca-insurance")
 public class RcaController {
 
+  private static final Logger LOGGER = LoggerFactory.getLogger(RcaController.class);
+
   private final RcaInsuranceService rcaInsuranceService;
 
   public RcaController(RcaInsuranceService rcaInsuranceService) {
@@ -28,9 +35,14 @@ public class RcaController {
 
   //TODO Add user permissions
   @PostMapping
-  public RCAInsuranceWebModelResponse createRCAInsurance(@RequestBody RCAInsuranceWebModel rcaInsuranceWebModel) {
-    RcaInsuranceModel rcaInsuranceModel =  rcaInsuranceService.createRCAInsurance(rcaInsuranceWebModel.toRcaInsuranceDto());
-    return RCAInsuranceWebModelResponse.from(rcaInsuranceModel);
+  public ResponseEntity<Object> createRCAInsurance(@RequestBody RCAInsuranceWebModel rcaInsuranceWebModel) {
+    try {
+      RcaInsuranceModel rcaInsuranceModel =  rcaInsuranceService.createRCAInsurance(rcaInsuranceWebModel.toRcaInsuranceDto());
+      return new ResponseEntity<>(RCAInsuranceWebModelResponse.from(rcaInsuranceModel), HttpStatus.CREATED);
+    } catch (RcaDataException e) {
+      LOGGER.error(e.getMessage(), e);
+      return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).build();
+    }
     //TODO exception handling
   }
 
