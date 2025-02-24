@@ -20,7 +20,7 @@ public class InMemoryPersonRepositoryImpl implements PersonRepository {
   }
 
   @Override
-  public PersonDto createPerson(PersonDto person) {
+  public PersonDto createPerson(String id, PersonDto person) {
     personDtos.add(person);
     return person;
   }

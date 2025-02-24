@@ -1,6 +1,7 @@
 package com.odgi.broker.api;
 
-import com.odgi.broker.api.model.Persons;
+import com.odgi.broker.api.model.PhysicalPersonsWebModel;
+import com.odgi.broker.api.model.PhysicalPersonWebModel;
 import com.odgi.broker.services.PersonService;
 import com.odgi.broker.services.model.PhysicalPersonModel;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,37 +24,62 @@ public class PersonController {
     this.personService = personService;
   }
 
+  // GET /api/v1/persons/{id}
   @GetMapping("/{id}")
-  public ResponseEntity<PhysicalPersonModel> getPersonById(@PathVariable UUID id) {
-    return ResponseEntity.of(personService.getPersonById(id));
+  public ResponseEntity<PhysicalPersonWebModel> getPersonById(@PathVariable UUID id) {
+    return personService.getPersonById(id)
+      .map(PhysicalPersonWebModel::toWebModel)
+      .map(ResponseEntity::ok)
+      .orElseGet(() -> ResponseEntity.notFound().build());
   }
 
+  // POST /api/v1/persons
   @PostMapping
-  public ResponseEntity<PhysicalPersonModel> createPerson(@Validated @RequestBody PhysicalPersonModel physicalPersonModel) {
-    PhysicalPersonModel createdPhysicalPersonModel = personService.createPerson(physicalPersonModel);
-    return new ResponseEntity<>(createdPhysicalPersonModel, HttpStatus.CREATED);
+  public ResponseEntity<PhysicalPersonWebModel> createPerson(
+    @Validated @RequestBody PhysicalPersonWebModel personWebModel) {
+
+    PhysicalPersonModel domain = PhysicalPersonWebModel.toDomainModel(personWebModel);
+    PhysicalPersonModel createdDomain = personService.createPerson(domain);
+
+    PhysicalPersonWebModel createdWeb = PhysicalPersonWebModel.toWebModel(createdDomain);
+    return new ResponseEntity<>(createdWeb, HttpStatus.CREATED);
   }
 
+  // PUT /api/v1/persons
   @PutMapping
-  public ResponseEntity<PhysicalPersonModel> updatePerson(@Validated @RequestBody PhysicalPersonModel physicalPersonModel) {
-    PhysicalPersonModel updatedPhysicalPersonModel = personService.updatePerson(physicalPersonModel);
-    if (updatedPhysicalPersonModel != null) {
-      return new ResponseEntity<>(updatedPhysicalPersonModel, HttpStatus.OK);
+  public ResponseEntity<PhysicalPersonWebModel> updatePerson(
+    @Validated @RequestBody PhysicalPersonWebModel personWebModel) {
+
+    PhysicalPersonModel domain = PhysicalPersonWebModel.toDomainModel(personWebModel);
+    PhysicalPersonModel updatedDomain = personService.updatePerson(domain);
+
+    if (updatedDomain != null) {
+      PhysicalPersonWebModel updatedWeb = PhysicalPersonWebModel.toWebModel(updatedDomain);
+      return ResponseEntity.ok(updatedWeb);
     } else {
-      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+      return ResponseEntity.notFound().build();
     }
   }
 
+  // DELETE /api/v1/persons/{id}
   @DeleteMapping("/{id}")
   public ResponseEntity<Void> deletePerson(@PathVariable UUID id) {
     personService.deletePerson(id);
-    return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    return ResponseEntity.noContent().build();
   }
 
+  // GET /api/v1/persons
   @GetMapping
-  public ResponseEntity<Persons> getAllPersons() {
-    List<PhysicalPersonModel> physicalPersonModels = personService.getAllPersons();
-    return new ResponseEntity<>(new Persons(physicalPersonModels), HttpStatus.OK);
-  }
+  public ResponseEntity<PhysicalPersonsWebModel> getAllPersons() {
+    // Suppose 'Persons' is a simple wrapper around List<PhysicalPersonModel>
+    List<PhysicalPersonModel> domainList = personService.getAllPersons();
 
+    // Convert each domain object to the web model
+    List<PhysicalPersonWebModel> webList = domainList.stream()
+      .map(PhysicalPersonWebModel::toWebModel)
+      .toList();
+
+    PhysicalPersonsWebModel persons = new PhysicalPersonsWebModel(webList);
+    return ResponseEntity.ok(persons);
+  }
 }

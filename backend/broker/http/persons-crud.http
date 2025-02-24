@@ -1,0 +1,47 @@
+### 1.Authenticate User
+POST http://localhost:12000/api/v1/auth/authenticate
+Content-Type: application/json
+
+{
+"email":  "alibou@mail.com",
+"password": "newPassword"
+}
+
+> {% client.global.set("auth-token-var", response.body.access_token);  %}
+
+### 2.Create a new person
+POST http://localhost:12000/api/v1/persons
+Authorization: Bearer {{auth-token-var}}
+Content-Type: application/json
+
+{
+"firstName" : "Vasea1",
+"lastName" :  "Baba",
+"civilNumber" : "2002003100222",
+"birthDate" :  "1986-12-30"
+}
+
+### 3.Query persons
+GET http://localhost:12000/api/v1/persons
+Authorization: Bearer {{auth-token-var}}
+
+### 4.Delete person by ID
+DELETE http://localhost:12000/api/v1/persons/df46b647-d8b0-4f6c-a19c-e04da4544765
+Authorization: Bearer {{auth-token-var}}
+
+### 5.Update one person
+PUT http://localhost:12000/api/v1/persons
+Authorization: Bearer {{auth-token-var}}
+Content-Type: application/json
+
+{
+"id": "8beb85b4-07dd-4272-a1f0-aba59024e9c6",
+"firstName": "Vasea100",
+"lastName": "Babal",
+"civilNumber": "2002003100221",
+"birthDate": "1986-12-31"
+}
+
+### 6.Query person by ID
+GET http://localhost:12000/api/v1/persons/8beb85b4-07dd-4272-a1f0-aba59024e9c6
+Authorization: Bearer {{auth-token-var}}

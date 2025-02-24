@@ -44,18 +44,18 @@ public class PersonRepositoryImpl implements PersonRepository {
   }
 
   @Override
-  public PersonDto createPerson(PersonDto person) {
+  public PersonDto createPerson(String id, PersonDto person) {
     String sql = "INSERT INTO person (id, first_name, last_name, civil_number, birth_date) VALUES (?, ?, ?, ?, ?)";
     try (Connection conn = getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-      pstmt.setString(1, person.id().toString());
-      pstmt.setString(2, person.firstName());
-      pstmt.setString(3, person.lastName());
+      pstmt.setString(1, id);
+      pstmt.setString(2, person.firstName() == null ? null : person.firstName());
+      pstmt.setString(3, person.lastName() == null ? null : person.lastName());
       pstmt.setString(4, person.civilNumber());
-      pstmt.setDate(5, Date.valueOf(person.birthDate()));
+      pstmt.setDate(5, person.birthDate() == null ? null : Date.valueOf(person.birthDate()));
 
       pstmt.executeUpdate();
-      return person;
+      return person.cloneIt(UUID.fromString(id));
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
@@ -75,7 +75,7 @@ public class PersonRepositoryImpl implements PersonRepository {
       pstmt.setString(5, person.id().toString());
 
       pstmt.executeUpdate();
-      return person;
+      return person.cloneIt();
     } catch (SQLException e) {
       e.printStackTrace();
       //TODO Log the exception, rethrow it, or handle it as needed
@@ -100,7 +100,7 @@ public class PersonRepositoryImpl implements PersonRepository {
   @Override
   public List<PersonDto> getAllPersons() {
     List<PersonDto> persons = new ArrayList<>();
-    String sql = "SELECT id, first_name, last_name, civic_number, birth_date FROM person";
+    String sql = "SELECT id, first_name, last_name, civil_number, birth_date FROM person";
     try (Connection conn = getConnection();
       Statement stmt = conn.createStatement();
       ResultSet rs = stmt.executeQuery(sql)) {
@@ -110,8 +110,8 @@ public class PersonRepositoryImpl implements PersonRepository {
           UUID.fromString(rs.getString("id")),
           rs.getString("first_name"),
           rs.getString("last_name"),
-          rs.getString("civic_number"),
-          rs.getDate("birth_date").toLocalDate()
+          rs.getString("civil_number"),
+          rs.getDate("birth_date") == null ? null : rs.getDate("birth_date").toLocalDate()
         );
         persons.add(person);
       }

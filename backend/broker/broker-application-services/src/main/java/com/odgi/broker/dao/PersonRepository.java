@@ -9,7 +9,7 @@ public interface PersonRepository {
 
   Optional<PersonDto> getPersonById(UUID id);
 
-  PersonDto createPerson(PersonDto person);
+  PersonDto createPerson(String id, PersonDto person);
 
   PersonDto updatePerson(PersonDto person);
 

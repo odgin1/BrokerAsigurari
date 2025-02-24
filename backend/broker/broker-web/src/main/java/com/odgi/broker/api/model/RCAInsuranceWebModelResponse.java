@@ -2,6 +2,7 @@ package com.odgi.broker.api.model;
 
 import com.odgi.broker.services.model.GreenCardInsuranceModel;
 import com.odgi.broker.services.model.RcaInsuranceModel;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public record RCAInsuranceWebModelResponse(
@@ -18,6 +19,7 @@ public record RCAInsuranceWebModelResponse(
     String firstName;
     String lastName;
     String companyName;
+    LocalDate birthDate;
     String idno;
     PhysicalPersonWebModel physicalPersonWebModel = null;
     JuridicalPersonWebModel juridicalPersonWebModel = null;
@@ -25,7 +27,9 @@ public record RCAInsuranceWebModelResponse(
       id = rcaInsuranceModel.getPhysicalPersonModel().id().toString();
       lastName = rcaInsuranceModel.getPhysicalPersonModel().lastName();
       firstName = rcaInsuranceModel.getPhysicalPersonModel().firstName();
-      physicalPersonWebModel = new PhysicalPersonWebModel(id, firstName, lastName);
+      idno = rcaInsuranceModel.getPhysicalPersonModel().idnx().value();
+      birthDate = rcaInsuranceModel.getPhysicalPersonModel().birthDate();
+      physicalPersonWebModel = new PhysicalPersonWebModel(id, firstName, lastName, idno, birthDate);
     } else if (rcaInsuranceModel.getJuridicalPersonModel() != null) {
       id = rcaInsuranceModel.getJuridicalPersonModel().id().toString();
       companyName = rcaInsuranceModel.getJuridicalPersonModel().companyName();
@@ -57,6 +61,7 @@ public record RCAInsuranceWebModelResponse(
     String firstName;
     String lastName;
     String companyName;
+    LocalDate birthDate;
     String idno;
     PhysicalPersonWebModel physicalPersonWebModel = null;
     JuridicalPersonWebModel juridicalPersonWebModel = null;
@@ -64,7 +69,9 @@ public record RCAInsuranceWebModelResponse(
       id = greenCardInsuranceModel.getPhysicalPersonModel().id().toString();
       lastName = greenCardInsuranceModel.getPhysicalPersonModel().lastName();
       firstName = greenCardInsuranceModel.getPhysicalPersonModel().firstName();
-      physicalPersonWebModel = new PhysicalPersonWebModel(id, firstName, lastName);
+      idno = greenCardInsuranceModel.getPhysicalPersonModel().idnx().value();
+      birthDate = greenCardInsuranceModel.getPhysicalPersonModel().birthDate();
+      physicalPersonWebModel = new PhysicalPersonWebModel(id, firstName, lastName, idno, birthDate);
     } else if (greenCardInsuranceModel.getJuridicalPersonModel() != null) {
       id = greenCardInsuranceModel.getJuridicalPersonModel().id().toString();
       companyName = greenCardInsuranceModel.getJuridicalPersonModel().companyName();

@@ -26,7 +26,7 @@ public class PersonServiceImpl implements PersonService {
   @Override
   public PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel) {
     PersonDto personDto = toPersonDto(physicalPersonModel);
-    PersonDto createdPersonDto = personRepository.createPerson(personDto);
+    PersonDto createdPersonDto = personRepository.createPerson(UUID.randomUUID().toString(), personDto);
     return toPerson(createdPersonDto);
   }
 
