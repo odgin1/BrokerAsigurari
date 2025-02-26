@@ -2,16 +2,18 @@ package com.odgi.broker.wsdl;
 
 import jakarta.xml.ws.Holder;
 import md.rcaapi.generated.AuthorizationInfo;
+import md.rcaapi.generated.RcaExportService;
 import md.rcaapi.generated.RcaExportServiceSoap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.Scanner;
+import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 public class RcaTokenHandler implements RcaTokenHolder {
 
-  public static final String NOT_AUTHORIZED_FOR_IP_ERROR_MESSAGE = "Not authorized for IP";
   private static final String USERNAME = "USER474TEST6927";
   private static final String PASSWORD = "gbdkEPEs8k32Zj";
   private static final AuthorizationInfo authorizationInfo;
@@ -23,7 +25,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
   private final long tokenLifetime; // in seconds
   private volatile boolean running;
   private volatile boolean renewing;
-
+  ScheduledFuture<?> scheduledFuture;
   public static String username = USERNAME;
   public static String password = PASSWORD;
 
@@ -50,7 +52,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
 
   public void startTokenManagement() {
     // Schedule token renewal if renewing is true
-    scheduler.scheduleAtFixedRate(() -> {
+    scheduledFuture = scheduler.scheduleAtFixedRate(() -> {
       if (renewing && running) {
         createToken();
       }
@@ -58,7 +60,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
   }
 
   public synchronized String getToken() {
-    return token; // Return the current token
+    return token;
   }
 
   private void createToken() {
@@ -66,7 +68,6 @@ public class RcaTokenHandler implements RcaTokenHolder {
       Holder<String> authenticationResult = new Holder<>();
       port.authenticate(new Holder<>(authorizationInfo), authenticationResult);
       token = authenticationResult.value;
-      System.out.println("Token created: " + token);
       LOGGER.info(String.format("Token created successfully, token: %s, thread: %s", token, Thread.currentThread().getName()));
     } catch (Exception e) {
       LOGGER.error(String.format("Failed to generate new token, old token %s, thread: %s", token, Thread.currentThread().getName()), e);
@@ -76,19 +77,19 @@ public class RcaTokenHandler implements RcaTokenHolder {
   }
 
   private void clearToken() {
-    System.out.println("Token cleared: " + token);
+    LOGGER.info("Token cleared: {}", token);
     token = INVALID_TOKEN_UUID; // Clear the expired token
   }
 
   public void stopRenewal() {
     renewing = false; // Stop renewing tokens
     clearToken();
-    System.out.println("Token renewal stopped.");
+    LOGGER.info("Token renewal stopped.");
   }
 
   public void startRenewal() {
     renewing = true; // Start renewing tokens
-    System.out.println("Token renewal started.");
+    LOGGER.info("Token renewal started.");
     createToken(); // Create a token immediately
   }
 
@@ -98,8 +99,10 @@ public class RcaTokenHandler implements RcaTokenHolder {
   }
 
   public static void main(String[] args) {
+
     //TODO: expose token creation management as rest api
-    RcaTokenHandler rcaTokenHandler = new RcaTokenHandler(0, null, null);
+
+    RcaTokenHandler rcaTokenHandler = new RcaTokenHandler(55, new RcaExportService().getRcaExportServiceSoap(), Executors.newScheduledThreadPool(1));
     rcaTokenHandler.startTokenManagement();
 
     // Start a thread to handle user input for starting/stopping renewal
@@ -119,7 +122,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
     // Simulate multiple threads accessing the token
     new Thread(() -> {
       while (rcaTokenHandler.running) {
-        System.out.println("Current token: " + rcaTokenHandler.getToken());
+        LOGGER.info("Current token: {}", rcaTokenHandler.getToken());
         try {
           Thread.sleep(1000); // Print token every second
         } catch (InterruptedException e) {

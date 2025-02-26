@@ -1,0 +1,28 @@
+### 1.Authenticate User
+POST http://localhost:12000/api/v1/auth/authenticate
+Content-Type: application/json
+
+{
+"email":  "alibou@mail.com",
+"password": "newPassword"
+}
+
+> {% client.global.set("auth-token-var", response.body.access_token);  %}
+
+### 2.Start token renewal
+POST http://localhost:12000/api/v1/tokens/renewal/start
+Content-Type: application/json
+Authorization: Bearer {{auth-token-var}}
+
+> {% client.global.set("auth-token-var", response.body.access_token);  %}
+
+### 3.Stop token renewal
+POST http://localhost:12000/api/v1/tokens/renewal/stop
+Content-Type: application/json
+Authorization: Bearer {{auth-token-var}}
+
+> {% client.global.set("auth-token-var", response.body.access_token);  %}
+
+
+
+

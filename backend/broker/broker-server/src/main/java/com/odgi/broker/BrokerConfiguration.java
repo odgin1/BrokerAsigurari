@@ -35,6 +35,7 @@ import com.odgi.broker.services.PersonServiceImpl;
 import com.odgi.broker.services.RcaDataService;
 import com.odgi.broker.services.RcaInsuranceService;
 import com.odgi.broker.services.RcaInsuranceServiceImpl;
+import com.odgi.broker.services.RcaTokenHolderService;
 import com.odgi.broker.services.VehicleService;
 import com.odgi.broker.services.VehicleServiceImpl;
 import com.odgi.broker.wsdl.GreenCardDataServicePort;
@@ -68,7 +69,7 @@ public class BrokerConfiguration {
   private static final Logger LOGGER = LoggerFactory.getLogger(BrokerConfiguration.class);
 
   @Bean
-  public CommandLineRunner commandLineRunner(AuthenticationService authenticationService) {
+  public CommandLineRunner commandLineRunner(AuthenticationService authenticationService, RcaTokenHandler rcaTokenHandler) {
     return args -> {
       try {
         var admin = new RegisterRequest(
@@ -80,7 +81,7 @@ public class BrokerConfiguration {
         );
 
         String accessToken = authenticationService.register(admin).accessToken();
-        System.out.println("Admin token: " + accessToken);
+        LOGGER.info("Admin token: {}", accessToken);
         var manager = new RegisterRequest(
           "Admin",
           "Admin",
@@ -89,7 +90,10 @@ public class BrokerConfiguration {
           MANAGER
         );
         accessToken = authenticationService.register(manager).accessToken();
-        System.out.println("Manager token: " + accessToken);
+        LOGGER.info("Manager token: {}", accessToken);
+
+        rcaTokenHandler.startTokenManagement();
+
       } catch (UserAlreadyExistException e) {
         LOGGER.warn("User already exists: {}", e.getEmail());
       }
@@ -216,8 +220,13 @@ public class BrokerConfiguration {
   }
 
   @Bean
-  public RcaTokenHolder rcaTokenHolder(RcaExportServiceSoap rcaServicePort) {
+  public RcaTokenHandler rcaTokenHolder(RcaExportServiceSoap rcaServicePort) {
     return new RcaTokenHandler(TOKEN_REFRESH_ATTEMPT_55_SECONDS, rcaServicePort, Executors.newScheduledThreadPool(1));
+  }
+
+  @Bean
+  public RcaTokenHolderService rcaTokenHolderService(RcaTokenHandler rcaTokenHandler) {
+    return new RcaTokenHolderServiceImpl(rcaTokenHandler);
   }
 
   @Bean
@@ -256,17 +265,4 @@ public class BrokerConfiguration {
     return new InMemoryGeneralSettingsRepositoryImpl();
   }
 
-//  @Bean
-//  public DataSource dataSource(DataSourceProperties dataSourceProperties) {
-//    HikariConfig config = new HikariConfig();
-//    config.setJdbcUrl(dataSourceProperties.getUrl());
-//    config.setDataSourceClassName(dataSourceProperties.getDriverClassName());
-//    config.setUsername(dataSourceProperties.getUsername());
-//    config.setPassword(dataSourceProperties.getPassword());
-//    config.addDataSourceProperty("cachePrepStmts", dataSourceProperties.isCachePrepStmts());
-//    config.addDataSourceProperty("prepStmtCacheSize", dataSourceProperties.getPrepStmtCacheSize());
-//    config.addDataSourceProperty("prepStmtCacheSqlLimit", dataSourceProperties.getPrepStmtCacheSqlLimit());
-//
-//    return new HikariDataSource(config);
-//  }
 }
