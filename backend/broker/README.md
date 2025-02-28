@@ -1,5 +1,6 @@
 # TODOs
-### Review all WebModels for what data needs to be exposed to employees and non-employees. For employees check RCA desktop app
+### Save all documents response coming from Rca data 
+### Review all WebModels, for what data needs to be exposed to employees and non-employees. For employees check RCA desktop app, add web validation
 ### Integrate payments
 ### Integrate metrics and traces
 ### Integrate proper logging

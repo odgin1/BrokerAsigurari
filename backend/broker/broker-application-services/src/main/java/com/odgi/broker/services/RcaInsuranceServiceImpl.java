@@ -74,7 +74,7 @@ public class RcaInsuranceServiceImpl implements RcaInsuranceService {
 
     RcaInsuranceModel createdRcaInsuranceModel = rcaDataService.createRCAInsurance(rcaInsuranceModel);
     try {
-      personInsuranceRepository.save(PersonInsuranceDto.create(physicalPerson.id(), createdRcaInsuranceModel.getDocumentId()));
+      personInsuranceRepository.save(PersonInsuranceDto.create(physicalPerson.id(), createdRcaInsuranceModel.getBaseInsuranceModel().getDocumentId()));
     } catch (Exception e) {
       //TODO Add error logging
     }

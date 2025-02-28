@@ -26,10 +26,11 @@ public class PersonServiceImpl implements PersonService {
   @Override
   public PhysicalPersonModel createPerson(PhysicalPersonModel physicalPersonModel) throws NotExecutedOperationException {
     PersonDto personDto = toPersonDto(physicalPersonModel);
-    if (personRepository.createPerson(UUID.randomUUID().toString(), personDto) == 0) {
+    UUID id = UUID.randomUUID();
+    if (personRepository.createPerson(id.toString(), personDto) == 0) {
       throw new NotExecutedOperationException("person", physicalPersonModel.id(), "create");
     }
-    Optional<PersonDto> createdPersonDto = personRepository.getPersonById(physicalPersonModel.id());
+    Optional<PersonDto> createdPersonDto = personRepository.getPersonById(id);
     return toPerson(createdPersonDto.get());
   }
 

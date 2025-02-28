@@ -2,39 +2,11 @@ package com.odgi.broker.services.model;
 
 import java.time.LocalDateTime;
 
-public final class GreenCardInsuranceModel extends BaseInsuranceModel {
+public final class GreenCardInsuranceModel {
 
-  private final LocalDateTime startDate;
-  private final LocalDateTime paymentDate;
-  private final LocalDateTime expireDate;
   private final GreenCardZoneId greenCardZoneId;
   private final TermInsurancePeriod termInsurancePeriod;
-  private final CanceledModel canceledModel;
-
-  public GreenCardInsuranceModel(
-    long documentId,
-    String contractNr,
-    EmployeeModel employeeModel,
-    CompanyModel brokerModel,
-    CompanyModel companyModel,
-    PhysicalPersonModel physicalPersonModel,
-    JuridicalPersonModel juridicalPersonModel,
-    InsuredVehicleModel insuredVehicleModel,
-    LocalDateTime startDate,
-    LocalDateTime expireDate,
-    LocalDateTime paymentDate,
-    GreenCardZoneId greenCardZoneId,
-    TermInsurancePeriod termInsurancePeriod,
-    CanceledModel canceledModel
-  ) {
-    super(documentId, contractNr, employeeModel, brokerModel, companyModel, physicalPersonModel, juridicalPersonModel, insuredVehicleModel);
-    this.startDate = startDate;
-    this.paymentDate = paymentDate;
-    this.greenCardZoneId = greenCardZoneId;
-    this.termInsurancePeriod = termInsurancePeriod;
-    this.expireDate = expireDate;
-    this.canceledModel = canceledModel;
-  }
+  private final BaseInsuranceModel baseInsuranceModel;
 
   /**
    * Constructor used for request
@@ -96,12 +68,46 @@ public final class GreenCardInsuranceModel extends BaseInsuranceModel {
       startDate, expireDate, null, null, null, canceledModel);
   }
 
+  private GreenCardInsuranceModel(
+    long documentId,
+    String contractNr,
+    EmployeeModel employeeModel,
+    CompanyModel brokerModel,
+    CompanyModel companyModel,
+    PhysicalPersonModel physicalPersonModel,
+    JuridicalPersonModel juridicalPersonModel,
+    InsuredVehicleModel insuredVehicleModel,
+    LocalDateTime startDate,
+    LocalDateTime expireDate,
+    LocalDateTime paymentDate,
+    GreenCardZoneId greenCardZoneId,
+    TermInsurancePeriod termInsurancePeriod,
+    CanceledModel canceledModel
+  ) {
+    this.baseInsuranceModel = new BaseInsuranceModel(
+      documentId,
+      contractNr,
+      startDate,
+      expireDate,
+      paymentDate,
+      employeeModel,
+      brokerModel,
+      companyModel,
+      physicalPersonModel,
+      juridicalPersonModel,
+      insuredVehicleModel,
+      canceledModel
+    );
+    this.greenCardZoneId = greenCardZoneId;
+    this.termInsurancePeriod = termInsurancePeriod;
+  }
+
   public LocalDateTime getStartDate() {
-    return startDate;
+    return baseInsuranceModel.getStartDate();
   }
 
   public LocalDateTime getPaymentDate() {
-    return paymentDate;
+    return baseInsuranceModel.getPaymentDate();
   }
 
   public GreenCardZoneId getGreenCardZoneId() {
@@ -113,21 +119,23 @@ public final class GreenCardInsuranceModel extends BaseInsuranceModel {
   }
 
   public LocalDateTime getExpireDate() {
-    return expireDate;
+    return baseInsuranceModel.getExpireDate();
   }
 
   public CanceledModel getCanceledModel() {
-    return canceledModel;
+    return baseInsuranceModel.getCanceledModel();
+  }
+
+  public BaseInsuranceModel getBaseInsuranceModel() {
+    return baseInsuranceModel;
   }
 
   @Override
   public String toString() {
     return "GreenCardInsuranceModel{" +
-      "startDate=" + startDate +
-      ", paymentDate=" + paymentDate +
-      ", greenCardZoneId=" + greenCardZoneId +
+      "greenCardZoneId=" + greenCardZoneId +
       ", termInsurancePeriod=" + termInsurancePeriod +
-      "} " + super.toString();
+      ", baseInsuranceModel=" + baseInsuranceModel +
+      '}';
   }
-
 }

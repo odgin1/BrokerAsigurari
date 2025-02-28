@@ -2,37 +2,10 @@ package com.odgi.broker.services.model;
 
 import java.time.LocalDateTime;
 
-public final class RcaInsuranceModel extends BaseInsuranceModel {
+public final class RcaInsuranceModel {
 
-  private final LocalDateTime startDate;
-  private final LocalDateTime expireDate;
-  private final LocalDateTime paymentDate;
   private final Boolean isUnlimitedPersons;
-  private final CanceledModel canceledModel;
-
-  public RcaInsuranceModel(
-    long documentId,
-    String contractNr,
-    EmployeeModel employeeModel,
-    CompanyModel brokerModel,
-    CompanyModel companyModel,
-    PhysicalPersonModel physicalPersonModel,
-    JuridicalPersonModel juridicalPersonModel,
-    InsuredVehicleModel insuredVehicleModel,
-    LocalDateTime startDate,
-    LocalDateTime expireDate,
-    LocalDateTime paymentDate,
-    Boolean isUnlimitedPersons,
-    CanceledModel canceledModel
-  ) {
-    super(documentId, contractNr, employeeModel, brokerModel, companyModel, physicalPersonModel, juridicalPersonModel, insuredVehicleModel);
-    this.startDate = startDate;
-    this.expireDate = expireDate;
-    this.paymentDate = paymentDate;
-    this.isUnlimitedPersons = isUnlimitedPersons;
-    this.canceledModel = canceledModel;
-    //TODO add Trailer info???
-  }
+  private final BaseInsuranceModel baseInsuranceModel;
 
   /**
    * Constructor used for request
@@ -92,16 +65,49 @@ public final class RcaInsuranceModel extends BaseInsuranceModel {
       null, isUnlimitedPersons, canceledModel);
   }
 
+  private RcaInsuranceModel(
+    long documentId,
+    String contractNr,
+    EmployeeModel employeeModel,
+    CompanyModel brokerModel,
+    CompanyModel companyModel,
+    PhysicalPersonModel physicalPersonModel,
+    JuridicalPersonModel juridicalPersonModel,
+    InsuredVehicleModel insuredVehicleModel,
+    LocalDateTime startDate,
+    LocalDateTime expireDate,
+    LocalDateTime paymentDate,
+    Boolean isUnlimitedPersons,
+    CanceledModel canceledModel
+  ) {
+    this.baseInsuranceModel = new BaseInsuranceModel(
+      documentId,
+      contractNr,
+      startDate,
+      expireDate,
+      paymentDate,
+      employeeModel,
+      brokerModel,
+      companyModel,
+      physicalPersonModel,
+      juridicalPersonModel,
+      insuredVehicleModel,
+      canceledModel
+    );
+    this.isUnlimitedPersons = isUnlimitedPersons;
+    //TODO add Trailer info???
+  }
+
   public LocalDateTime getStartDate() {
-    return startDate;
+    return baseInsuranceModel.getStartDate();
   }
 
   public LocalDateTime getExpireDate() {
-    return expireDate;
+    return baseInsuranceModel.getExpireDate();
   }
 
   public LocalDateTime getPaymentDate() {
-    return paymentDate;
+    return baseInsuranceModel.getPaymentDate();
   }
 
   public Boolean getIsUnlimitedPersons() {
@@ -109,17 +115,18 @@ public final class RcaInsuranceModel extends BaseInsuranceModel {
   }
 
   public CanceledModel getCanceledModel() {
-    return canceledModel;
+    return baseInsuranceModel.getCanceledModel();
+  }
+
+  public BaseInsuranceModel getBaseInsuranceModel() {
+    return baseInsuranceModel;
   }
 
   @Override
   public String toString() {
     return "RcaInsuranceModel{" +
-      "startDate=" + startDate +
-      ", expireDate=" + expireDate +
-      ", paymentDate=" + paymentDate +
-      ", isUnlimitedPersons=" + isUnlimitedPersons +
-      ", canceledModel=" + canceledModel +
-      "} " + super.toString();
+      "isUnlimitedPersons=" + isUnlimitedPersons +
+      ", baseInsuranceModel=" + baseInsuranceModel +
+      '}';
   }
 }

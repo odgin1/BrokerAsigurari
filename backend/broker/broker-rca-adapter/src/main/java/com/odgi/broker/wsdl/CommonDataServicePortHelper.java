@@ -3,6 +3,7 @@ package com.odgi.broker.wsdl;
 import com.odgi.broker.services.model.BaseInsuranceModel;
 import com.odgi.broker.services.model.IDNX;
 import com.odgi.broker.services.model.InsuredVehicleModel;
+import md.rcaapi.generated.BaseDocumentModel;
 import md.rcaapi.generated.Company;
 import md.rcaapi.generated.CompanyModel;
 import md.rcaapi.generated.EmployeeInput;
@@ -11,10 +12,26 @@ import md.rcaapi.generated.Person;
 import md.rcaapi.generated.PhysicalPersonModel;
 import md.rcaapi.generated.Vehicle;
 import md.rcaapi.generated.VehicleModel;
+import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.Year;
 
 public class CommonDataServicePortHelper {
 
+  public static BaseDocumentModel fromBaseInsuranceModel(BaseInsuranceModel baseInsuranceModel,
+    BaseDocumentModel toBeFilled) {
+    toBeFilled.setEmployee(createEmployeeInput(baseInsuranceModel));
+    toBeFilled.setBroker(createBrokerModel(baseInsuranceModel));
+    toBeFilled.setCompany(createCompanyModel(baseInsuranceModel));
+    toBeFilled.setInsuredPhysicalPerson(createPhysicalPersonModel(baseInsuranceModel));
+    toBeFilled.setInsuredJuridicalPerson(createJuridicalPersonModel(baseInsuranceModel));
+    toBeFilled.setInsuredTrailer(null); //TODO add optional InsuredTrailer
+    toBeFilled.setInsuredVehicle(createVehicleModel(baseInsuranceModel));
+    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(baseInsuranceModel.getStartDate());
+    toBeFilled.setStartDate(startDate);
+    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(baseInsuranceModel.getPaymentDate());
+    toBeFilled.setPaymentDate(paymentDate);
+    return toBeFilled;
+  }
   public static EmployeeInput createEmployeeInput(BaseInsuranceModel insuranceModel) {
     EmployeeInput employeeInput = new EmployeeInput();
     employeeInput.setIDNP(insuranceModel.getEmployeeModel().idnp().value());

@@ -9,6 +9,7 @@ import com.odgi.broker.services.model.RcaInsuranceModel;
 import md.rcaapi.generated.ApiResponseOfRcaDocument;
 import md.rcaapi.generated.ArrayOfLong;
 import md.rcaapi.generated.ArrayOfString;
+import md.rcaapi.generated.BaseDocumentModel;
 import md.rcaapi.generated.CalculateRCAIPremiumRequest;
 import md.rcaapi.generated.CalculateRCAIPremiumResponseModel;
 import md.rcaapi.generated.ContractType;
@@ -29,16 +30,10 @@ import md.rcaapi.generated.TermInsuranceEnum;
 import md.rcaapi.generated.TerritoriesEnum;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.ZonedDateTime;
 import java.util.List;
 
-import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createBrokerModel;
-import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createCompanyModel;
-import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createEmployeeInput;
-import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createJuridicalPersonModel;
-import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createPhysicalPersonModel;
-import static com.odgi.broker.wsdl.CommonDataServicePortHelper.createVehicleModel;
+import static com.odgi.broker.wsdl.CommonDataServicePortHelper.fromBaseInsuranceModel;
 import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toCompany;
 import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toJuridical;
 import static com.odgi.broker.wsdl.CommonDataServicePortHelper.toPhysical;
@@ -157,23 +152,14 @@ public class RcaDataServicePort implements RcaDataService {
 
   @Override
   public RcaInsuranceModel createRCAInsurance(RcaInsuranceModel rcaInsuranceModel) {
-    RcaDocumentModel rcaDocumentModel = new RcaDocumentModel();
-    rcaDocumentModel.setEmployee(createEmployeeInput(rcaInsuranceModel));
-    rcaDocumentModel.setBroker(createBrokerModel(rcaInsuranceModel));
-    rcaDocumentModel.setCompany(createCompanyModel(rcaInsuranceModel));
-    rcaDocumentModel.setInsuredPhysicalPerson(createPhysicalPersonModel(rcaInsuranceModel));
-    rcaDocumentModel.setInsuredJuridicalPerson(createJuridicalPersonModel(rcaInsuranceModel));
-    rcaDocumentModel.setInsuredTrailer(null);//TODO add optional InsuredTrailer
-    rcaDocumentModel.setInsuredVehicle(createVehicleModel(rcaInsuranceModel));
-    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.getStartDate());
-    rcaDocumentModel.setStartDate(startDate);
-    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(rcaInsuranceModel.getPaymentDate());
-    rcaDocumentModel.setPaymentDate(paymentDate);
-    rcaDocumentModel.setTermInsurance(TermInsuranceEnum.M_12);
-    rcaDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
+    BaseDocumentModel baseDocumentModel = fromBaseInsuranceModel(rcaInsuranceModel.getBaseInsuranceModel(), new RcaDocumentModel());
+    baseDocumentModel.setTermInsurance(TermInsuranceEnum.M_12);
+    baseDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
+    baseDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
+    baseDocumentModel.setFiscalDocumentNumber("0014"); //TODO Where to take this from??? Cec de casa sau nr contului catre plata
+
+    RcaDocumentModel rcaDocumentModel = (RcaDocumentModel) baseDocumentModel;
     rcaDocumentModel.setOperatingMode(OperatingModeEnum.USUAL);
-    rcaDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
-    rcaDocumentModel.setFiscalDocumentNumber("0014"); //TODO Where to take this from??? Cec de casa sau nr contului catre plata
 
     RcaDocument rcaDocumentResponse = saveRcaDocument(rcaDocumentModel);
     return from(rcaDocumentResponse);

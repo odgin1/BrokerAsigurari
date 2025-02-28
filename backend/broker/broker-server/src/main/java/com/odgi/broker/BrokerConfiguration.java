@@ -65,39 +65,44 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @ConfigurationPropertiesScan
 public class BrokerConfiguration {
 
-  public static final int TOKEN_REFRESH_ATTEMPT_55_SECONDS = 3300;
+  //todo this one to be used
+  public static final int TOKEN_REFRESH_ATTEMPT_55_MINUTES = 3300;
+  public static final int TOKEN_REFRESH_ATTEMPT_55_SECONDS = 55;
   private static final Logger LOGGER = LoggerFactory.getLogger(BrokerConfiguration.class);
 
   @Bean
   public CommandLineRunner commandLineRunner(AuthenticationService authenticationService, RcaTokenHandler rcaTokenHandler) {
     return args -> {
-      try {
-        var admin = new RegisterRequest(
-          "Admin",
-          "Admin",
-          "admin@mail.com",
-          "password",
-          ADMIN
-        );
-
-        String accessToken = authenticationService.register(admin).accessToken();
-        LOGGER.info("Admin token: {}", accessToken);
-        var manager = new RegisterRequest(
-          "Admin",
-          "Admin",
-          "manager@mail.com",
-          "password",
-          MANAGER
-        );
-        accessToken = authenticationService.register(manager).accessToken();
-        LOGGER.info("Manager token: {}", accessToken);
-
-        rcaTokenHandler.startTokenManagement();
-
-      } catch (UserAlreadyExistException e) {
-        LOGGER.warn("User already exists: {}", e.getEmail());
-      }
+      registerMainUsers(authenticationService);
+      rcaTokenHandler.startTokenManagement();
+      rcaTokenHandler.startRenewal();
     };
+  }
+
+  private static void registerMainUsers(AuthenticationService authenticationService) {
+    try {
+      var admin = new RegisterRequest(
+        "Admin",
+        "Admin",
+        "admin@mail.com",
+        "password",
+        ADMIN
+      );
+
+      String accessToken = authenticationService.register(admin).accessToken();
+      LOGGER.info("Admin token: {}", accessToken);
+      var manager = new RegisterRequest(
+        "Admin",
+        "Admin",
+        "manager@mail.com",
+        "password",
+        MANAGER
+      );
+      accessToken = authenticationService.register(manager).accessToken();
+      LOGGER.info("Manager token: {}", accessToken);
+    } catch (UserAlreadyExistException e) {
+      LOGGER.warn("User already exists: {}", e.getEmail());
+    }
   }
 
   @Bean
@@ -221,7 +226,7 @@ public class BrokerConfiguration {
 
   @Bean
   public RcaTokenHandler rcaTokenHolder(RcaExportServiceSoap rcaServicePort) {
-    return new RcaTokenHandler(TOKEN_REFRESH_ATTEMPT_55_SECONDS, rcaServicePort, Executors.newScheduledThreadPool(1));
+    return new RcaTokenHandler(TOKEN_REFRESH_ATTEMPT_55_MINUTES, rcaServicePort, Executors.newScheduledThreadPool(1));
   }
 
   @Bean

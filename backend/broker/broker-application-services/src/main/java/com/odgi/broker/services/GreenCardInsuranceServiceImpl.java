@@ -78,7 +78,7 @@ public class GreenCardInsuranceServiceImpl implements GreenCardInsuranceService 
 
     GreenCardInsuranceModel createdGreenCardInsurance = greenCardDataService.createGreenCardInsurance(gcInsuranceModel);
     try {
-      personInsuranceRepository.save(PersonInsuranceDto.create(physicalPerson.id(), createdGreenCardInsurance.getDocumentId()));
+      personInsuranceRepository.save(PersonInsuranceDto.create(physicalPerson.id(), createdGreenCardInsurance.getBaseInsuranceModel().getDocumentId()));
     } catch (Exception e) {
       //TODO Add error logging
     }

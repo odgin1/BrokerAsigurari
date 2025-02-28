@@ -15,9 +15,9 @@ Authorization: Bearer {{auth-token-var}}
 Content-Type: application/json
 
 {
-"firstName" : "Vasea",
-"lastName" :  "Baba",
-"civilNumber" : "2002003100222",
+"firstName" : "Oleg",
+"lastName" :  "Dragomir",
+"civilNumber" : "2002003108639",
 "birthDate" :  "1986-12-30"
 }
 

@@ -12,7 +12,6 @@ import com.odgi.broker.services.model.TermInsurancePeriod;
 import md.rcaapi.generated.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import javax.xml.datatype.XMLGregorianCalendar;
 import java.time.ZonedDateTime;
 import java.util.List;
 
@@ -130,31 +129,23 @@ public class GreenCardDataServicePort implements GreenCardDataService {
 
   @Override
   public GreenCardInsuranceModel createGreenCardInsurance(GreenCardInsuranceModel greenCardInsuranceModel) {
-    GreenCardDocumentModel greenCardDocumentModel = new GreenCardDocumentModel();
-    greenCardDocumentModel.setEmployee(createEmployeeInput(greenCardInsuranceModel));
-    greenCardDocumentModel.setBroker(createBrokerModel(greenCardInsuranceModel));
-    greenCardDocumentModel.setCompany(createCompanyModel(greenCardInsuranceModel));
-    greenCardDocumentModel.setInsuredPhysicalPerson(createPhysicalPersonModel(greenCardInsuranceModel));
-    greenCardDocumentModel.setInsuredJuridicalPerson(createJuridicalPersonModel(greenCardInsuranceModel));
-    greenCardDocumentModel.setInsuredTrailer(null); //TODO add optional InsuredTrailer
-    greenCardDocumentModel.setInsuredVehicle(createVehicleModel(greenCardInsuranceModel));
-    XMLGregorianCalendar startDate = DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.getStartDate());
-    greenCardDocumentModel.setStartDate(startDate);
-    XMLGregorianCalendar paymentDate = DateUtils.toXMLGregorianCalendar(greenCardInsuranceModel.getPaymentDate());
-    greenCardDocumentModel.setPaymentDate(paymentDate);
+    BaseDocumentModel baseDocumentModel = fromBaseInsuranceModel(greenCardInsuranceModel.getBaseInsuranceModel(), new GreenCardDocumentModel());
     TermInsurancePeriod termInsurancePeriod = greenCardInsuranceModel.getTermInsurancePeriod();
     TermInsuranceEnum termInsurance = TermInsuranceEnum.fromValue(termInsurancePeriod.value());
-    greenCardDocumentModel.setTermInsurance(termInsurance);
-    greenCardDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
-    greenCardDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
+    baseDocumentModel.setTermInsurance(termInsurance);
+    baseDocumentModel.setPaymentMode(PaymentModeEnum.TRANSFER); //TODO cash?
+    baseDocumentModel.setPossessionBase(PossessionBaseEnum.PROPERTY);
+    baseDocumentModel.setFiscalDocumentNumber("0015");//TODO Where to take this from??? Cec de casa sau nr contului catre plata
+
     GreenCardZoneEnum greenCardZone = null;
     if (greenCardInsuranceModel.getGreenCardZoneId().equals(GreenCardZoneId.EU)) {
       greenCardZone = GreenCardZoneEnum.Z_3;
     } else if (greenCardInsuranceModel.getGreenCardZoneId().equals(GreenCardZoneId.UKRAINE)) {
       greenCardZone = GreenCardZoneEnum.Z_1;
     }
-    greenCardDocumentModel.setGreenCardZone(greenCardZone);
-    greenCardDocumentModel.setFiscalDocumentNumber("0015");//TODO Where to take this from??? Cec de casa sau nr contului catre plata
+
+    GreenCardDocumentModel greenCardDocumentModel = (GreenCardDocumentModel) baseDocumentModel;
+    (greenCardDocumentModel).setGreenCardZone(greenCardZone);
     GreenCardDocument greenCardDocument = saveGreenCardDocument(greenCardDocumentModel);
     return from(greenCardDocument);
   }

@@ -56,6 +56,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
       if (renewing && running) {
         createToken();
       }
+      LOGGER.debug("renewing token: {}, running: {}", renewing, running);
     }, tokenLifetime, tokenLifetime, TimeUnit.SECONDS);
   }
 
@@ -68,7 +69,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
       Holder<String> authenticationResult = new Holder<>();
       port.authenticate(new Holder<>(authorizationInfo), authenticationResult);
       token = authenticationResult.value;
-      LOGGER.info(String.format("Token created successfully, token: %s, thread: %s", token, Thread.currentThread().getName()));
+      LOGGER.debug(String.format("Token created successfully, token: %s, thread: %s", token, Thread.currentThread().getName()));
     } catch (Exception e) {
       LOGGER.error(String.format("Failed to generate new token, old token %s, thread: %s", token, Thread.currentThread().getName()), e);
       token = INVALID_TOKEN_UUID;
@@ -77,19 +78,19 @@ public class RcaTokenHandler implements RcaTokenHolder {
   }
 
   private void clearToken() {
-    LOGGER.info("Token cleared: {}", token);
+    LOGGER.debug("Token cleared: {}", token);
     token = INVALID_TOKEN_UUID; // Clear the expired token
   }
 
   public void stopRenewal() {
     renewing = false; // Stop renewing tokens
     clearToken();
-    LOGGER.info("Token renewal stopped.");
+    LOGGER.debug("Token renewal stopped.");
   }
 
   public void startRenewal() {
     renewing = true; // Start renewing tokens
-    LOGGER.info("Token renewal started.");
+    LOGGER.debug("Token renewal started.");
     createToken(); // Create a token immediately
   }
 
@@ -113,7 +114,7 @@ public class RcaTokenHandler implements RcaTokenHolder {
         if (input.equalsIgnoreCase("q")) {
           rcaTokenHandler.stopRenewal();
         } else if (input.equalsIgnoreCase("s")) {
-          rcaTokenHandler.startRenewal();
+            rcaTokenHandler.startRenewal();
         }
       }
       scanner.close();

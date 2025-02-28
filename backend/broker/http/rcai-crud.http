@@ -15,15 +15,17 @@ Content-Type: application/json
 Authorization: Bearer {{auth-token-var}}
 
 {
-"personId" : "20876fe7-620e-4e3c-837c-f20e51ba2b19",
+"personId" : "ffcf9c9c-5393-46ee-8131-2d583d3a60c8",
 "vehicleId" : "0f55485d-20a6-4959-bd80-94dce38b822d",
 "companyId" : "01f8a611-d469-4db9-8476-05e5c6bf3d25",
-"startDate" : "2025-02-26",
-"paymentDate" : "2025-02-26"
+"startDate" : "2025-02-28",
+"paymentDate" : "2025-02-28"
 }
 
+> {% client.global.set("documentId", response.body.documentId);  %}
+
 ###
-GET http://localhost:12000/api/v1/rca-insurance/{documentId}/file
+GET http://localhost:12000/api/v1/rca-insurance/{{documentId}}/file
 Authorization: Bearer {{auth-token-var}}
 
 
